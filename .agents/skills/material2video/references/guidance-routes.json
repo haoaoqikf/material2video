@@ -27,6 +27,11 @@
       "when": "修改已有作品，核对当前交付并定位影响"
     },
     {
+      "id": "sample",
+      "guide": "references/design-samples.md",
+      "when": "先看方案、原生图片或局部动态样品"
+    },
+    {
       "id": "review",
       "guide": "references/stage-production.md",
       "when": "独立评审、正式窗口或整片复核；读取媒体证据契约"
@@ -109,6 +114,11 @@
       "guide": "references/reference-video-analysis.md"
     },
     {
+      "id": "design-cases",
+      "when": "从观众理解问题定位可观察案例，按生效风格和专项用途借鉴",
+      "guide": "references/apple-design-style.md"
+    },
+    {
       "id": "component-research",
       "when": "需要为全片核心效果或共用实现选型，或者已有方案有本场实现缺口",
       "guide": "references/visual-components.md#成熟组件调研"
@@ -157,11 +167,6 @@
       "id": "production-template",
       "when": "填写推进回退记录",
       "guide": "references/production-workflow.md"
-    },
-    {
-      "id": "native-design-sample",
-      "when": "设计试制、先看图片、原生网页样品或扩展外部实现手段",
-      "guide": "references/design-samples.md"
     },
     {
       "id": "scene-design",

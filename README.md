@@ -71,7 +71,9 @@ pnpm run render
 
 ## 当前能力
 
-`m2v types` 列出每类的默认参考及修订。图文动效采用 IBM 动态排版，数据演化采用 Apple Keynote 演示，三维空间采用 NASA SVS 科学可视化。初始化把参考清单和发布摘要封存在工程的 `design/style-binding.json` 与 `design/style-release.json`。已有工程按本地修订校验；新准备包含绑定文件摘要。
+`m2v types` 列出每类的默认参考及修订。图文动效采用 IBM 动态排版，数据演化采用苹果风格（Apple Design Style），三维空间采用 NASA SVS 科学可视化。初始化把参考清单和发布摘要封存在工程的 `design/style-binding.json` 与 `design/style-release.json`。已有工程按固化修订校验。
+
+三类创作从观众要理解的结果出发，按实际案例确定画面和验证方法，再在现有评审中核对兑现情况。[制作入口](.agents/skills/material2video/SKILL.md) · [苹果风格与案例观察点](.agents/skills/material2video/references/apple-design-style.md)
 
 <!-- generated:type-catalog:start -->
 - `text-motion`：代码生成文字和图形，侧重排版与动效

@@ -54,7 +54,7 @@
       "description": "数据演化",
       "summary": "结构化数据的可视化变化",
       "plan": "结构化数据的可视化变化",
-      "skillGuide": "核对数据口径、可比尺度和变化过程。",
+      "skillGuide": "苹果风格（Apple Design Style）。核对信息层级、数据口径、可比尺度和变化过程。",
       "materials": [
         {
           "name": "storyboard",
@@ -92,9 +92,9 @@
       ],
       "defaultStyle": {
         "id": "apple-keynote-presentation",
-        "revision": 1,
-        "source": "references/apple-keynote-presentation-1.json",
-        "referenceDigest": "8a8b7f52530f2be77acf1912f467ee90c4dd708db4ae3eaf511a4e40f709f942"
+        "revision": 2,
+        "source": "references/apple-keynote-presentation-2.json",
+        "referenceDigest": "51f508e7f833b4443eb70e8c929c5ba194266e26d84710b0c499a7f0e4350a78"
       }
     },
     {

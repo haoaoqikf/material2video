@@ -59,9 +59,45 @@ def test_partial_override_preserves_other_scenes_and_roles(work):
     view = style_review.selection(root, project, req)
     window = view['items']['window-1']
     assert set(window['one']) - set(window['two']) == {'authorized-grid@1/'+refs[1]['id']}
-    assert len(set(window['two']) - set(window['one'])) == 1
+    assert len(window['two']) == 1
+    selection = style_review.selection(root, project, {
+        **req, 'referenceUses': {'window-1': [refs[1]['id']]},
+    })
+    selected = selection['items']['window-1']
+    assert len(set(selected['two']) - set(selected['one'])) == 1
+    assert {r['role'] for r in selection['references'].values()} == {'overall', 'specialist'}
     with pytest.raises(M2VError, match='当前范围外'):
         style_review.selection(root, project, {**req, 'referenceUses': {'window-1': ['unknown']}})
+
+
+@pytest.mark.parametrize('changed', [False, True])
+def test_fragmented_reference_is_published_only_with_matching_ordered_bytes(tmp_path, monkeypatch, changed):
+    urls = ['https://example.com/init.mp4', 'https://example.com/1.m4s', 'https://example.com/2.m4s']
+    fragments = dict(zip(urls, (b'init', b'first', b'second'), strict=True))
+    expected = tmp_path/'expected'
+    expected.write_bytes(b''.join(fragments.values()))
+    sha = digest(expected)
+    calls = []
+
+    class Network:
+        def download(self, url, path):
+            calls.append(url)
+            path.write_bytes(fragments[url])
+
+    monkeypatch.setattr(style_review, 'SafeHTTP', Network)
+    monkeypatch.setattr(style_review, 'REPOSITORY_ROOT', tmp_path/'no-repo-cache')
+    parts = urls[:0:-1] if changed else urls[1:]
+    row = {'evidence': {'url': urls[0], 'parts': parts, 'sha256': sha}, 'snapshot': None}
+    cache = outputs(tmp_path)/'style-evidence'/sha
+    if changed:
+        with pytest.raises(M2VError, match='发布摘要不符'):
+            style_review._obtain(tmp_path, row)
+        assert not cache.exists()
+    else:
+        assert style_review._obtain(tmp_path, row) == cache
+        assert cache.read_bytes() == expected.read_bytes()
+        assert style_review._obtain(tmp_path, row) == cache
+    assert calls == [urls[0], *parts]
 
 
 def test_missing_reference_or_conditions_cannot_authorize_pass(work, monkeypatch):

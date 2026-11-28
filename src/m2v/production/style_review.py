@@ -68,7 +68,8 @@ def selection(root, project, request, film=None):
             keys = []
             for style, ref in _references(binding, scene):
                 available.add(ref['id'])
-                if requested is not None and ref['role'] != 'overall' and ref['id'] not in requested:
+                selected = style is not binding['visualStyle'] if requested is None else ref['id'] in requested
+                if ref['role'] != 'overall' and not selected:
                     continue
                 key = f"{style['id']}@{style['revision']}/{ref['id']}"
                 row = {'role': ref['role'], 'scope': ref['scope'], 'evidence': ref['evidence'],
@@ -85,6 +86,26 @@ def selection(root, project, request, film=None):
             'referenceDigest': binding['referenceDigest'], 'items': scope, 'references': rows}
 
 
+def _download_evidence(evidence, path):
+    client = SafeHTTP()
+    url = evidence['url']
+    if 'parts' not in evidence:
+        client.download(url, path)
+        return
+    parts = evidence['parts']
+    if (not isinstance(parts, list) or not 1 <= len(parts) <= 32
+            or any(not isinstance(part, str) or not part.strip() for part in parts)):
+        raise M2VError('风格证据分片须登记有限的非空网址序列')
+    # 官方 fMP4 窗口由初始化段和顺序媒体分片组成，保留字节供统一摘要校验。
+    part_path = path.with_name('fragment')
+    with path.open('wb') as output:
+        for part in (url, *parts):
+            client.download(part, part_path)
+            with part_path.open('rb') as source:
+                shutil.copyfileobj(source, output)
+            part_path.unlink()
+
+
 def _obtain(root, row):
     ev = row['evidence']
     digest = ev['sha256']
@@ -98,7 +119,7 @@ def _obtain(root, row):
     cache.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=cache.parent) as directory:
         path = Path(directory)/'evidence'
-        SafeHTTP().download(ev['url'], path)
+        _download_evidence(ev, path)
         if styles.sha256(path) != digest:
             raise M2VError('远端证据与发布摘要不符')
         path.replace(cache)

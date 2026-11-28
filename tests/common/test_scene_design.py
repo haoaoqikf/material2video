@@ -1,20 +1,19 @@
 """设计检查只保护身份、局部范围与路径，不猜测设计质量。"""
 import json
-from pathlib import Path
 
 import pytest
 
 import check_scene_design as design
 from m2v.core.errors import M2VError
+from m2v.core.project import create_project
 
 
 @pytest.fixture
 def work(tmp_path):
+    create_project(tmp_path, 'text-motion', {'storyboard': 'storyboard.json'})
     (tmp_path / 'RESEARCH.md').write_text('# 研究\n当前研究假设，尚未完成外部观察。', encoding='utf-8')
-    (tmp_path / 'project.json').write_text(json.dumps(dict(schemaVersion=3, id='design-test',
-        type='text-motion', materials={'storyboard': 'storyboard.json'})), encoding='utf-8')
     (tmp_path / 'storyboard.json').write_text(json.dumps({'scenes': [{'id': 'a'}, {'id': 'b'}]}), encoding='utf-8')
-    (tmp_path / 'design/scenes').mkdir(parents=True)
+    (tmp_path / 'design/scenes/opening.md').unlink()
     (tmp_path / 'DESIGN.md').write_text('# 当前设计\n[a](design/scenes/a.md)\n[b](design/scenes/b.md)\n', encoding='utf-8')
     for scene_id in ('a', 'b'):
         (tmp_path / f'design/scenes/{scene_id}.md').write_text(f'# {scene_id}\n当前假设，效果未验证。', encoding='utf-8')

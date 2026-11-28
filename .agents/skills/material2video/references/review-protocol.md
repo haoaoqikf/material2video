@@ -6,9 +6,9 @@
 
 作品 `design/style-binding.json` 固定参考条目、版本、用途与证据位置。用户明确指定新目标后，在 `overrides` 登记 `target`、`referenceDigest`、`authorization`（`quote`、含时区的 `at` 与工程内原件 `source`）和 `scope`。`scenes` 取 `"all"` 或已有场景 ID 数组，`uses` 取 `"all"` 或被替换的默认参考条目 ID 数组。全片与逐场范围互斥。已登记失败的目标按改靶入口保留原结论。
 
-正式时间窗从准备时间轴确定适用场景。试制可在请求的 `sceneIds` 登记范围。可选 `referenceUses` 按观察项 ID 指定适用的参考条目 ID 数组，整体标杆始终参与。请求的 `conditions` 写本窗口和实际观看尺寸下要观察的效果，`references` 可补充本片专项媒体。默认参考只在盲审封存后的同轮对照或直接过程对照中提供。按 `style-references.json` 查适用窗口、角色及原件；同一原件只读一次，并在调用记录登记实际读取路径。
+正式时间窗从准备时间轴确定适用场景。试制可在请求的 `sceneIds` 登记范围。用 `referenceUses` 按观察项 ID 指定实际采用的专项或规范条目；省略时取整体标杆和适用的用户覆盖。整体标杆总在对照中出现。请求的 `conditions` 写本窗口、观看尺寸和应呈现的关系或读数，`references` 可补交互前后截图等本片专项原件。参考只在盲审封存后的同轮对照或直接过程对照中提供。按 `style-references.json` 查适用窗口、角色及原件；同一原件只读一次，并在调用记录登记实际读取路径。
 
-可将来自同一来源、逐字节匹配证据 SHA-256 的文件放入工程 `outputs/style-evidence/<sha256>` 供离线取证。带有显式快照的参考集用 `snapshot` 按条目 ID 登记工程内 `path` 和 `sha256`。制作管理端优先取已核验的本地证据，缺件时在对照取证阶段尝试原网址；缺证或缺少必要观察条件的项登记 `insufficient`。缺少默认绑定的旧通过不能授权当前交付。
+可将来自同一来源、逐字节匹配证据 SHA-256 的文件放入工程 `outputs/style-evidence/<sha256>` 供离线取证。带有显式快照的参考集用 `snapshot` 按条目 ID 登记工程内 `path` 和 `sha256`。制作管理端优先取已核验的本地证据，缺件时在对照取证阶段尝试原网址。存在 `evidence.parts` 时，在初始化段 `evidence.url` 后按登记顺序拼接原始视频分片，并核对整件 SHA-256。缺证或缺少必要观察条件的项登记 `insufficient`。缺少默认绑定的旧通过不能授权当前交付。
 
 ## 命令与周期
 
