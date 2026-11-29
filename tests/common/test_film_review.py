@@ -65,7 +65,7 @@ def film(work, monkeypatch):
 def _formal_still(work, video, frame, *, name="window-1"):
     root, project = work
     req = request()
-    req.update(film=True, sources=[], references=["trial.png"], conditions=["整体形象"],
+    req.update(film=True, sources=[], references=["trial.png"], conditions=["主体轮廓可辨"],
                items=[{"id": name, "path": video.relative_to(outputs(root)).as_posix(),
                        "window": [frame, frame + 1], "dynamic": False}])
     blind = reviews.import_report(root, project, report(work, reviews.package(root, project, req)))
@@ -85,9 +85,11 @@ def test_boundary_and_binding_to_actual_candidate(work, film):
     _preview(root, project, prepared, source, 0, 20)
     contrast = _formal_still(work, source, 8)
     questions = (contrast / "questions.md").read_text(encoding="utf-8")
-    assert "世界级成片完成度" in questions and "足以指导后续制作" not in questions
+    assert "正式关键帧核对当前实际合成" in questions
+    assert "不作为判定或补证依据" in questions
+    assert not any(term in questions for term in ("世界级", "艺术效果", "吸引力"))
     assert "试制对照逐项" not in questions
-    assert "试制通过须在实际观看条件下" not in questions
+    assert "试制关键帧核对当前实绘" not in questions
     assert "小屏减弱的非必要抽象细节" in questions
     assert "以各尺寸的完整画面作证" in questions
     assert "可直接观察的复查问题" in questions
@@ -181,6 +183,9 @@ def test_long_film_checks_each_composed_window_and_keeps_unaffected_evidence(wor
     req.update(conditions=[item["goal"] for item in windows], items=[
         first, {"id": "end", "path": "previews/video.mp4", "window": [0, 8], "dynamic": True}])
     pack = reviews.package(root, project, req)
+    questions = (pack / "questions.md").read_text(encoding="utf-8")
+    assert "完整动作" in questions and "参考只用于核对已登记的可观察条件" in questions
+    assert not any(term in questions for term in ("整体品质", "世界级", "吸引力"))
     reviews.import_report(root, project, report(work, pack))
     assert ledger.status(root, project)["complete"]
 
@@ -189,7 +194,9 @@ def test_long_film_checks_each_composed_window_and_keeps_unaffected_evidence(wor
     value.update(verdict="fail", adoption="reject")
     failed = value["coverage"][1]
     failed.update(status="fail", adoption="reject")
-    failed["assessment"]["presentation"]["status"] = "fail"
+    failed["assessment"]["presentation"] = {
+        "status": "fail", "observations": "结尾窗口的高光遮住必要读数",
+    }
     write(section_report, value)
     reviews.import_report(root, project, section_report)
     problem, = issues.load(root, required=True)

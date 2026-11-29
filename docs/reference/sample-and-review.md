@@ -18,7 +18,7 @@ uv run m2v sample deliver --project <作品> --id <采集ID> --blind-id <盲报�
 
 sample review 为同源关键帧自动派生来源、窗口、显示尺寸和只读隔离包，compare 根据封存目标生成同轮对照。静态和动态样品使用同一套关键帧报告参数交付。交付直接复制已有媒体。Windows 发布后恢复继承权限。
 
-关键帧在正常尺寸核对阶段艺术效果，在手机等小屏核对核心形象、关键关系和必要信息。抽象细节只在小屏减弱时可随通过记录，见[不同观看尺寸的职责](../../.agents/skills/material2video/references/visual-review-rubric.md#不同观看尺寸的职责)。
+关键帧在各登记尺寸核对可辨主体、关键关系、必要信息及登记的具体效果。抽象细节只在小屏减弱时可随通过记录。抽象审美偏好留在创作侧，见[不同观看尺寸的职责](../../.agents/skills/material2video/references/visual-review-rubric.md#不同观看尺寸的职责)。
 
 同轮对照回传可直接观察的复查问题。主代理用原尺寸的前后实绘回答同一个问题，凭实际效果决定是否复送，见[返工交接](../../.agents/skills/material2video/references/production-workflow.md#返工交接)。
 

@@ -558,7 +558,8 @@ def test_real_video_window_frames_and_metadata(tmp_path):
     )
     r = request()
     r.update(sources=[], displaySizes=[393, 160], purpose="process",
-             reviewType="blind", blindReason="核对完整状态变化与身份连续")
+             reviewType="blind", blindReason="核对完整状态变化与身份连续",
+             conditions=["核对当前时窗中测试图形的位置变化"])
     r["items"] = [dict(id="window-1", path="clip.mp4", window=[3, 9], dynamic=True)]
     pack = reviews.package(root, manifest, r)
     data = read(pack / "manifest.json")
@@ -573,8 +574,15 @@ def test_real_video_window_frames_and_metadata(tmp_path):
     assert not list((pack / "evidence-0000").glob("*-160.png"))
     assert ledger.evidence_valid_at(pack, data["files"])
     ffmpeg(["-i", str(pack / item["path"]), "-map", "0:a:0", "-f", "null", "-"])
+    blind = reviews.import_report(root, manifest, report((root, manifest), pack))
+    contrast = reviews.compare(root, manifest, blind["id"])
+    assert not (pack / "conditions.json").exists()
+    assert read(contrast / "conditions.json") == r["conditions"]
+    for phase in (pack, contrast):
+        questions = (phase / "questions.md").read_text(encoding="utf-8")
+        assert "不作为判定或补证依据" in questions
+        assert not any(term in questions for term in ("整体品质", "吸引力", "普通之处"))
     direct = {key: value for key, value in r.items() if key not in ("reviewType", "blindReason")}
-    direct["conditions"] = ["核对当前时窗中测试图形的位置变化"]
     process = reviews.package(root, manifest, direct)
     current = read(process / "manifest.json")
     assert current["reviewType"] == "process" and current["blindId"] is None

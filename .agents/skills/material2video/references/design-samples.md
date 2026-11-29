@@ -1,6 +1,6 @@
 # 网页原生设计样品
 
-本页维护实现、采集和交付操作。研究见[研究与试制](stage-research.md)，品质和审核职责分别见[视觉复核](visual-review-rubric.md)与[审核政策](review-contract.md)，机器字段见[工具协议](review-protocol.md)。
+本页维护实现、采集和交付操作。研究见[研究与试制](stage-research.md)，观察判据和审核职责分别见[视觉复核](visual-review-rubric.md)与[审核政策](review-contract.md)，机器字段见[工具协议](review-protocol.md)。
 
 ## 完成条件与持续打磨
 
@@ -43,7 +43,7 @@ uv run m2v sample review --project <作品> --id <采集ID> --purpose keyframe -
 目标文件只维护实际参考和中性条件；reference 路径相对 outputs：
 
 ```json
-{"references":["refs/quality.png"],"conditions":["原始要求：整体采用选中画面的空间与形体语言。","整体品质参考：主体尺度、空间层次与表面完成度；不采用品牌字形。"]}
+{"references":["refs/quality.png"],"conditions":["原始要求：整体采用选中画面的空间与形体语言。","整体参考的采用条件：主体轮廓与背景可分，前后两层的遮挡关系可辨。"]}
 ```
 
 capture 默认 static，至少一帧；motion 至少两帧。选帧为幕内索引，省略取末帧。时长只限定验证窗口，无统一创作时长；顺序模式推进必要前序状态，只保存指定静帧，不为静态编码。serve 提供同一 bundle 的受控预览，控制条在画面外；子帧积分及 SSAA 的最终质感以同次采集媒体判断，不宣称实时预览逐像素相同。

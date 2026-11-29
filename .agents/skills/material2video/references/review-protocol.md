@@ -6,7 +6,7 @@
 
 作品 `design/style-binding.json` 固定参考条目、版本、用途与证据位置。用户明确指定新目标后，在 `overrides` 登记 `target`、`referenceDigest`、`authorization`（`quote`、含时区的 `at` 与工程内原件 `source`）和 `scope`。`scenes` 取 `"all"` 或已有场景 ID 数组，`uses` 取 `"all"` 或被替换的默认参考条目 ID 数组。全片与逐场范围互斥。已登记失败的目标按改靶入口保留原结论。
 
-正式时间窗从准备时间轴确定适用场景。试制可在请求的 `sceneIds` 登记范围。用 `referenceUses` 按观察项 ID 指定实际采用的专项或规范条目；省略时取整体标杆和适用的用户覆盖。整体标杆总在对照中出现。请求的 `conditions` 写本窗口、观看尺寸和应呈现的关系或读数，`references` 可补交互前后截图等本片专项原件。参考只在盲审封存后的同轮对照或直接过程对照中提供。按 `style-references.json` 查适用窗口、角色及原件；同一原件只读一次，并在调用记录登记实际读取路径。
+正式时间窗从准备时间轴确定适用场景。试制可在请求的 `sceneIds` 登记范围。用 `referenceUses` 按观察项 ID 指定实际采用的专项或规范条目；省略时取整体标杆和适用的用户覆盖。整体标杆总在对照中出现，按已登记的可观察条件使用。请求的 `conditions` 写本窗口、观看尺寸和应呈现的关系或读数，`references` 可补交互前后截图等本片专项原件。参考只在盲审封存后的同轮对照或直接过程对照中提供。按 `style-references.json` 查适用窗口、角色及原件；同一原件只读一次，并在调用记录登记实际读取路径。
 
 可将来自同一来源、逐字节匹配证据 SHA-256 的文件放入工程 `outputs/style-evidence/<sha256>` 供离线取证。带有显式快照的参考集用 `snapshot` 按条目 ID 登记工程内 `path` 和 `sha256`。制作管理端优先取已核验的本地证据，缺件时在对照取证阶段尝试原网址。存在 `evidence.parts` 时，在初始化段 `evidence.url` 后按登记顺序拼接原始视频分片，并核对整件 SHA-256。缺证或缺少必要观察条件的项登记 `insufficient`。缺少默认绑定的旧通过不能授权当前交付。
 
@@ -40,7 +40,7 @@ start 显式建立 version=4 新周期，归档旧问题正文并保留旧报告
 
 按包内清单的 `sequence` 读取评审图片。`path` 指向净化后的原图，`displayPaths` 按请求顺序列出展示图。新包中，原生宽度的展示路径与原图路径相同，文件清单和收据只登记这一个 PNG；其他宽度仍按比例派生。
 
-conditions 列出中性原条件，不填写设计理由、标准答案、推荐、制作成本或完整设计。references 列出实际参考媒体路径，conditions 对应说明整体品质、专项表现、信息表达或备选/历史比较用途，不把整体目标缩成特征清单。提供非空 references 时必须同时提供非空 conditions，缺失则在创建包前拒绝；旧请求须补条件后重建，不改写历史。条件可以只核对事实，无目标媒体不代表验证了风格。文件相对 outputs，可为画面或完整片段；目标按对象、窗口和显示条件描述，不写“应当高级”等抽象评价。
+conditions 列出中性原条件，不填写设计理由、标准答案、推荐、制作成本或完整设计。references 列出实际参考媒体路径，conditions 说明对应参考用于核对的具体表现或信息，备选或历史媒体注明比较用途。提供非空 references 时必须同时提供非空 conditions，缺失则在创建包前拒绝；旧请求须补条件后重建，不改写历史。条件可以只核对事实。文件相对 outputs，可为画面或完整片段。目标按对象、窗口和显示条件写可复查的预期。原始要求中的抽象偏好仅作创作背景，不进入状态判定。
 
 `dynamic`标识编码视频媒体，不自动承诺运动。静止编码仅验证静态表现与一致性，不据此宣称动态或全片基线；动态目标的代表性仍须完整过程的有序帧、帧差/场景切分与信号量测，未提供的运动、停留时间、声音与正文保持未验证。
 
@@ -56,7 +56,7 @@ purpose 为 keyframe 或 process，round 为 trial。原生试制样品仅有关
 
 调用记录的 `inputPaths` 同样以 `outputs/` 为基准，例如 `review-pack/<包ID>/evidence-0000.png`（使用实际清单文件名）。`reviewerId` 使用真实身份的标签，只含英文字母、数字、下划线或连字符，最长 96 字符；例如将代理路径 `/root/reviewer` 记作 `root-reviewer`，同轮保持一致。修正路径或标签格式时保留原稿和修正原因，不改观察结论或调用时间。
 
-coverage 每项为 id、window、status、adoption、observations、limitations、assessment；assessment 含 understanding、presentation、representativeness，每项为 status 与 observations。状态 pass/fail/insufficient；代表性和表现须具体观察。工具只验证记录完整性，不自动评判审美。
+coverage 每项为 id、window、status、adoption、observations、limitations、assessment；assessment 含 understanding、presentation、representativeness，每项为 status 与 observations。状态 pass/fail/insufficient；understanding 核对实际传达的信息和关系，presentation 核对具体呈现和可定位缺陷，representativeness 核对当前证据是否覆盖所需状态和窗口、是否占位。工具校验结构、状态和证据绑定。
 
 ## 正式窗口与整片复核
 
@@ -144,7 +144,7 @@ uv run m2v sample review --project <作品> --id <采集ID> --purpose keyframe -
 
 compare 从有效当前盲报告的封存请求派生。sample review 从当前采集自动生成关键帧来源、窗口和显示尺寸，targets 只含 references 和 conditions。正式过程确需盲审时在请求中登记 blindReason。真实观察和调用由独立评审者完成。
 
-同轮对照严格保持帧率、显示尺寸和 sampleStep，独立复制已核验盲包的净化媒体并逐文件直读核对封存摘要，不重复编码或取帧。不得使用硬链接共享可写文件。正式独立评审须登记实际视觉参考及中性条件，只有音频不能充当视觉品质标杆。
+同轮对照严格保持帧率、显示尺寸和 sampleStep，独立复制已核验盲包的净化媒体并逐文件直读核对封存摘要，不重复编码或取帧。不得使用硬链接共享可写文件。正式独立评审须登记实际视觉参考及中性条件，视觉参考须提供可观察画面。
 
 从已封存的旧盲包创建新对照时，与同帧原图摘要相同的展示项使用新包自己的净化原图路径。原盲包及其评审记录保持原样。
 
