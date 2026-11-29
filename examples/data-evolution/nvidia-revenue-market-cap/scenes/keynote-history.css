@@ -1,0 +1,45 @@
+.keynote-history {
+  position:relative;
+  overflow:hidden;
+  color:#f2f3f1;
+  font-family:"M2V Sans",sans-serif;
+  background:radial-gradient(ellipse at 78% 47%,#171b19 0%,#121514 30%,transparent 70%),#101211;
+}
+.keynote-geometry {position:absolute;overflow:hidden;}
+.keynote-sheet {padding:178px 112px 0 86px;}
+.keynote-title {display:flex;justify-content:space-between;align-items:baseline;margin-bottom:166px;}
+.keynote-title h1 {margin:0;font-weight:740;font-size:113px;letter-spacing:-.075em;line-height:1;}
+.keynote-title time {
+  color:#b7bfbb;
+  font:520 43px "M2V Inter",sans-serif;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+.keynote-metric + .keynote-metric {margin-top:106px;}
+.keynote-metric-head {
+  display:flex;
+  min-height:100px;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:34px;
+}
+.keynote-metric h2 {margin:0;color:#d3dad6;font-weight:590;font-size:41px;white-space:nowrap;}
+.keynote-metric h2 span {color:#a8b2ac;font-weight:500;font-size:27px;}
+.keynote-amount {
+  color:#f3f5f2;
+  font:625 87px/1 "M2V Inter","M2V Sans",sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.065em;
+  white-space:nowrap;
+}
+.keynote-amount span {margin-left:13px;color:#c7ceca;font:580 30px "M2V Sans",sans-serif;letter-spacing:0;}
+.keynote-plot {display:block;width:100%;overflow:visible;}
+.keynote-axis {
+  fill:#9ba6a0;
+  font:530 27px "M2V Inter",sans-serif;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+
+.keynote-axis-limit {fill:#aab6af;font-size:31px;}
+.keynote-approx {margin-right:9px;font-size:.56em;font-weight:500;color:#aeb9b2;letter-spacing:0;}

@@ -61,7 +61,7 @@
   恢复，不得静默回退到系统字体。
 - **示例集合固定**：仓库 `examples/<type>/<slug>/` 保留三部示例：
   `data-evolution/compound-after-20`、
-  `data-evolution/global-market-cap-race-portrait`、
+  `data-evolution/nvidia-revenue-market-cap`、
   `spatial-3d/solar-system-journey`。
   新增或替换示例须同步名单、测试与文档。只有跨作品复用的能力进入共享 SDK；示例专属画面留在示例内。
 - 功能落地后同步更新 README 的当前能力，必要时更新项目规划，保持事实与规划一致。

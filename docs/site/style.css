@@ -93,7 +93,6 @@ figcaption {
   background: #090c15;
 }
 
-.card-portrait img { background: #0e1422; }
 .card-body { padding: 1.05rem clamp(1rem, 2.4vw, 1.6rem) 1.4rem; }
 .card h3 { font-size: 1.4rem; margin-block: .3rem; }
 .card-body > p:last-child, .work-intro > p:last-child { color: var(--muted); }
@@ -115,7 +114,6 @@ figcaption {
 .work-intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1.15; margin-block: .5rem .9rem; }
 .work-intro > p:last-child { max-width: 42em; font-size: 1.05rem; }
 .work-media { margin-block: 1.6rem 2.5rem; }
-.portrait-media { width: min(100%, 24rem); }
 .work-details {
   display: grid;
   gap: 1.5rem 2rem;

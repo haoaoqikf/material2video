@@ -15,7 +15,7 @@
 | 作品 | 类型 | 时长 | 看什么 |
 | --- | --- | ---: | --- |
 | [复利 40 年](examples/data-evolution/compound-after-20/README.md) | 数据演化 | 38.7 秒 | 年度利息柱从零线生长，前后二十年归为两塔，解释 6.73 倍的差距。 [成片页][video-compound-after-20] |
-| [全球市值前十](examples/data-evolution/global-market-cap-race-portrait/README.md) | 数据演化 | 107.13 秒 | 在竖屏上跟踪 2000–2026 年的排名变化，观察榜首交接与平台叠层留白。 [成片页][video-global-market-cap-race-portrait] |
+| [英伟达｜上市以来的营收与市值](examples/data-evolution/nvidia-revenue-market-cap/README.md) | 数据演化 | 60 秒 | 在同一条时间轴上看近四季营收和收盘市值，三次从局部拉远至上市以来的全景。 [作品页][work-nvidia-revenue-market-cap] |
 | [太阳系之旅](examples/spatial-3d/solar-system-journey/README.md) | 三维空间 | 120 秒 | 连续经过十五站，观察地月关系、土星环的视角揭示与外层尺度。 [成片页][video-solar-system-journey] |
 
 作品集提供静音片段及预览帧。也可以打开任一作品说明，查看它的分镜、设计材料和恢复步骤。 [本地查看作品集](docs/site/README.md)
@@ -108,5 +108,5 @@ Remotion 独立授权，其他另有许可标注的内容沿用各自声明。
 
 [video-gallery]: https://haoaoqikf.github.io/material2video/
 [video-compound-after-20]: https://haoaoqikf.github.io/material2video/work-compound.html
-[video-global-market-cap-race-portrait]: https://haoaoqikf.github.io/material2video/work-market-cap.html
+[work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html

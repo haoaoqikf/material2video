@@ -1,6 +1,5 @@
 """Extract the static gallery's assets from existing local example videos."""
 
-import json
 import subprocess
 from dataclasses import dataclass
 from io import BytesIO
@@ -36,9 +35,6 @@ WORKS = (
     # 19.6/22/24.5/27.5/34s: 19.6s is mostly empty. At 27.5s the gold
     # columns and bilingual subtitle are visible. 21–30s builds both halves.
     Work("compound", "data-evolution/compound-after-20/outputs/video.mp4", 27.5, 21),
-    # 0.2/0.9/1.6s within the 1.93s preview: 0.9s shows both leaders in
-    # their own cards. The preview is too short for a gallery clip.
-    Work("market-cap", "data-evolution/global-market-cap-race-portrait/outputs/previews/video.mp4", 0.9),
 )
 
 
@@ -89,14 +85,12 @@ def save_social_preview(directory: Path) -> None:
         (54, 213), "把文章、数据和\n素材做成可编辑的\n短视频。",
         font=headline, fill="#f5f4fa", spacing=13,
     )
-    for name, size, position, vertical_center in (
-        ("hero.jpg", (640, 360), (586, 42), 0.5),
-        # Keep both leaders visible when cropping the portrait poster.
-        ("poster-market-cap.jpg", (312, 176), (586, 418), 0.18),
-        ("poster-compound.jpg", (312, 176), (914, 418), 0.5),
+    for name, size, position in (
+        ("hero.jpg", (640, 360), (586, 42)),
+        ("poster-compound.jpg", (312, 176), (586, 418)),
     ):
         with Image.open(directory / name) as frame:
-            crop = ImageOps.fit(frame, size, Image.Resampling.LANCZOS, centering=(0.5, vertical_center))
+            crop = ImageOps.fit(frame, size, Image.Resampling.LANCZOS)
             canvas.paste(crop, position)
     canvas.save(directory / "social-preview.png", optimize=True)
 
@@ -125,7 +119,8 @@ def main() -> None:
             if (size := output.stat().st_size) > limit:
                 raise ValueError(f"{output.name}: {size:,} bytes exceeds {limit:,}")
         for output in outputs:
-            destination = ASSETS / output.name
+            destination = (ROOT / "outputs" if output.name == "social-preview.png" else ASSETS) / output.name
+            destination.parent.mkdir(parents=True, exist_ok=True)
             output.replace(destination)
             print(f"{destination.relative_to(ROOT).as_posix()}  {destination.stat().st_size:>9,} bytes")
 

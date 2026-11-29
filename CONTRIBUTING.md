@@ -32,4 +32,4 @@ CI 按目录切十个作业并联，单片用 `pytest -n 1 --dist loadfile --tim
 1. 在 `develop` 完成正式发布验证，把版本说明写入 [`docs/release-notes/`](docs/release-notes/)，再通过 PR 合并到 `main`。
 2. 在已验证的 `main` 提交打版本 tag（例如 `v0.1.0`），再在 GitHub 用同一 tag 创建 Release，以仓库内对应文件作为 Release 正文。
 3. 在 GitHub 的 Pages 设置中选 GitHub Actions。[现有工作流](.github/workflows/pages.yml)在 `main` 收到涉及 `docs/site/` 的推送后自动部署；如果没有触发，手动运行该工作流并检查五个作品页。
-4. 维护者在仓库 About 填写简介、已验证的作品集地址和 topics，并在仓库设置手动上传 [social preview](docs/site/assets/social-preview.png)。Pages 部署不会替换该图片设置。
+4. 维护者在仓库 About 填写简介、已验证的作品集地址和 topics，按[作品集维护说明](docs/site/README.md#重新生成展示资源)生成社交预览图，再到仓库设置上传。Pages 部署不会替换该图片设置。

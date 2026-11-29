@@ -1,0 +1,114 @@
+.nv-overview {
+  position: relative;
+  overflow: hidden;
+  color: #f4f6f4;
+  isolation: isolate;
+  font-family: "M2V Sans", sans-serif;
+  background:
+    radial-gradient(ellipse at 82% 12%, #273426 0%, transparent 44%),
+    radial-gradient(ellipse at 88% 63%, #1a2326 0%, transparent 58%),
+    linear-gradient(150deg, #151a18, #0c1010 72%);
+}
+.nv-overview::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  top: -257px;
+  right: -177px;
+  transform: rotate(-32deg);
+  border-radius: 128px;
+  border: 2px solid #a8c69d25;
+  box-shadow: 0 0 0 22px #a8c69d08, 0 0 0 44px #a8c69d05, 0 0 70px #9dc68e1a;
+  background: linear-gradient(132deg, transparent 30%, #a8c69d0b 100%);
+}
+.nv-body {padding: 126px 148px 0 84px;}
+.nv-company {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #d5ddda;
+  font-size: 37px;
+  font-weight: 600;
+}
+.nv-company span {
+  font: 560 29px "M2V Inter", sans-serif;
+  color: #adbbb4;
+  letter-spacing: .05em;
+}
+.nv-company::before {
+  content: "";
+  width: 9px;
+  height: 32px;
+  background: #a7ec64;
+  border-radius: 2px;
+}
+.nv-body h1 {
+  margin: 36px 0 65px;
+  font-size: 116px;
+  letter-spacing: -.067em;
+  line-height: 1.12;
+  font-weight: 800;
+}
+.nv-body h1 span {color: #b5c4bd;}
+.nv-panel {
+  border-top: 1px solid #c5d1c642;
+  padding-top: 25px;
+}
+.nv-panel + .nv-panel {margin-top: 49px;}
+.nv-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 122px;
+}
+.nv-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 43px;
+  line-height: 1.2;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nv-panel h2 i {display: block; flex: none;}
+.nv-revenue h2 i {width: 15px; height: 19px; background: #a8ee65; border-radius: 2px;}
+.nv-market h2 i {width: 19px; height: 3px; background: #d4e5ec; border-radius: 2px;}
+.nv-meta {
+  margin-top: 11px;
+  color: #b5c1bc;
+  font: 490 32px/1.2 "M2V Inter", "M2V Sans", sans-serif;
+  white-space: nowrap;
+}
+.nv-value {
+  font: 660 76px/.98 "M2V Inter", "M2V Sans", sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+  color: #dbe9ee;
+}
+.nv-revenue .nv-value {color: #b0ed76;}
+.nv-value span {
+  margin-left: 12px;
+  font: 590 30px/1.1 "M2V Sans", sans-serif;
+  letter-spacing: 0;
+}
+.nv-plot {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  overflow: visible;
+}
+.nv-tick {
+  font: 500 28px "M2V Inter", sans-serif;
+  fill: #a8b7b2;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.nv-sources {
+  margin-top: 36px;
+  color: #adbbb7;
+  font: 450 26px/1.4 "M2V Sans", sans-serif;
+  white-space: nowrap;
+}

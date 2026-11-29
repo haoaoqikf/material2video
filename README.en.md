@@ -15,7 +15,7 @@ Use a storyboard to organize the content and code to create the visuals. Keep th
 | Work | Type | Length | What to watch for |
 | --- | --- | ---: | --- |
 | [40 Years of Compound Interest](examples/data-evolution/compound-after-20/README.md) | Data evolution | 38.7 s | Interest bars grow from zero, then form two towers that explain the 6.73× difference between the two 20-year periods. [Video page][video-compound-after-20] |
-| [Global Top 10 by Market Cap](examples/data-evolution/global-market-cap-race-portrait/README.md) | Data evolution | 107.13 s | Follow rankings from 2000 to 2026 and see how the lead changes in a portrait layout with room for platform overlays. [Video page][video-global-market-cap-race-portrait] |
+| [NVIDIA: Revenue and Market Cap Since IPO](examples/data-evolution/nvidia-revenue-market-cap/README.md) | Data evolution | 60 s | Follow trailing four-quarter revenue and closing market cap on a shared timeline, with three zoom-outs to the full history. [Project page][work-nvidia-revenue-market-cap] |
 | [Solar System Journey](examples/spatial-3d/solar-system-journey/README.md) | Spatial 3D | 120 s | Travel through 15 stops, from the Earth–Moon relationship to a reveal of Saturn’s rings and the scale of the outer Solar System. [Video page][video-solar-system-journey] |
 
 The gallery includes silent excerpts and preview frames. Each example README includes its storyboard, design notes, and recovery steps. [View the gallery locally](docs/site/README.md)
@@ -68,5 +68,5 @@ See the [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies, fonts, m
 
 [video-gallery]: https://haoaoqikf.github.io/material2video/
 [video-compound-after-20]: https://haoaoqikf.github.io/material2video/work-compound.html
-[video-global-market-cap-race-portrait]: https://haoaoqikf.github.io/material2video/work-market-cap.html
+[work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html

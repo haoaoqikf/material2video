@@ -1,0 +1,25 @@
+.nv-history {position: relative; overflow: hidden; color: #f4f5f0; font-family: "M2V Sans", sans-serif;
+  background: radial-gradient(ellipse at 79% 40%,#203a2e 0%,#172c31 25%,transparent 61%),
+  radial-gradient(ellipse at 72% 65%,#20384b 0%,transparent 56%),#09111c;}
+.nv-history::before {content:""; position:absolute; width:900px; height:260px; left:338px; top:569px; pointer-events:none;
+  background: radial-gradient(ellipse at center,#7cbba039 0%,#54869014 47%,transparent 72%); transform:rotate(-18deg);}
+.nv-history-defs {position:absolute; overflow:hidden;}
+.nv-history-body {position:relative; padding:109px 132px 0 80px;}
+.nv-history-company {display:flex; gap:15px; align-items:center; font-weight:640; font-size:39px; color:#dfe9e1;}
+.nv-history-company::before {content:""; width:8px; height:35px; border-radius:2px; background:#c0f878;}
+.nv-history-company span {font:590 29px "M2V Inter", sans-serif; color:#adc4b9; letter-spacing:.05em;}
+.nv-history h1 {margin:12px 0 19px; font-size:111px; font-weight:780; line-height:1.1; letter-spacing:-.07em;}
+.nv-history-time {display:flex; justify-content:space-between; align-items:baseline; padding-bottom:25px; border-bottom:1px solid #9fb1bd5e;}
+.nv-history-time time {font:560 53px "M2V Inter",sans-serif; letter-spacing:-.035em; color:#cddfe3; font-variant-numeric:tabular-nums;}
+.nv-history-time span,.nv-history-head p,.nv-history-foot {color:#adc2c4; font-size:30px; font-weight:530;}
+.nv-history-panel {padding-top:23px;}
+.nv-history-panel + .nv-history-panel {margin-top:17px; border-top:1px solid #9fb1bd42;}
+.nv-history-head {display:flex; justify-content:space-between; align-items:center; min-height:108px;}
+.nv-history h2 {font-size:45px; font-weight:700; line-height:1.18; margin:0;}
+.nv-history-head p {margin:6px 0 0;}
+.nv-history-value {font:645 80px/.96 "M2V Inter","M2V Sans",sans-serif; letter-spacing:-.06em; color:#dff3fb; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.nv-history-value-green {color:#c3fa87;}
+.nv-history-value span {font:650 30px "M2V Sans",sans-serif; margin-left:12px; letter-spacing:0;}
+.nv-history-stage {display:block; overflow:visible; width:100%;}
+.nv-stage-scale {font:500 27px "M2V Inter","M2V Sans",sans-serif; fill:#a9c0c5; font-variant-numeric:tabular-nums;}
+.nv-history-foot {border-top:1px solid #a9c7cf42; padding-top:21px;}
