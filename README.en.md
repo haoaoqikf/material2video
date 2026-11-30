@@ -1,29 +1,31 @@
-# Material2Video
+<h1 align="center">Material2Video</h1>
 
-[中文](README.md)
+<p align="center"><strong>Turn articles, data, and media into editable short videos</strong></p>
+<p align="center">Plan the story in a storyboard and draw each scene with code. Every project has its own source, assets, and dependencies for standalone export.</p>
 
-**Turn articles, data, and media into editable short videos.**
+<p align="center">
+  <a href="https://haoaoqikf.github.io/material2video/"><strong>Watch the examples</strong></a> ·
+  <a href="#make-your-first-video"><strong>Quickstart</strong></a> ·
+  <a href="docs/agent-quickstart.md">Build with an AI assistant</a> ·
+  <a href="README.md">中文</a>
+</p>
 
-Use a storyboard to organize the content and code to create the visuals. Keep the media, subtitles, and finished video together in a project that can run on its own.
+| Spatial 3D | Data evolution |
+| :---: | :---: |
+| [![Saturn's golden rings opening into view][solar-frame]][video-solar-system-journey] | [![Gold bars visualizing compound interest][compound-frame]][video-compound-after-20] |
+| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[40 Years of Compound Interest][video-compound-after-20]** · [Source][compound-source] |
 
-![A frame from Solar System Journey showing Saturn's golden rings](docs/site/assets/hero.jpg)
+Select either cover to watch a nine-second silent clip. Explore the [portrait-format NVIDIA example][work-nvidia-revenue-market-cap] to see revenue and market cap on a shared timeline.
 
-**[Watch the examples][video-gallery]** · **[Make your first video](#make-your-first-video-in-three-minutes)** · **[Explore the source](ARCHITECTURE.md)**
+All three examples include storyboards, scene source, and local export steps. [Example projects and reproduction guide](examples/README.md)
 
-## Examples
+If these examples help you, consider giving the repository a [⭐ Star][repository].
 
-| Work | Type | Length | What to watch for |
-| --- | --- | ---: | --- |
-| [40 Years of Compound Interest](examples/data-evolution/compound-after-20/README.md) | Data evolution | 38.7 s | Interest bars grow from zero, then form two towers that explain the 6.73× difference between the two 20-year periods. [Video page][video-compound-after-20] |
-| [NVIDIA: Revenue and Market Cap Since IPO](examples/data-evolution/nvidia-revenue-market-cap/README.md) | Data evolution | 60 s | Follow trailing four-quarter revenue and closing market cap on a shared timeline, with three zoom-outs to the full history. [Project page][work-nvidia-revenue-market-cap] |
-| [Solar System Journey](examples/spatial-3d/solar-system-journey/README.md) | Spatial 3D | 120 s | Travel through 15 stops, from the Earth–Moon relationship to a reveal of Saturn’s rings and the scale of the outer Solar System. [Video page][video-solar-system-journey] |
+## Make your first video
 
-The gallery includes silent excerpts and preview frames. Each example README includes its storyboard, design notes, and recovery steps. [View the gallery locally](docs/site/README.md)
-All three examples can be restored and exported as standalone projects. [Example index and reproduction steps](examples/README.md)
+[Make a three-second title video](README.md#三分钟做出第一条视频) with the tested PowerShell and Bash walkthrough. It includes dependency versions, required fonts, and Windows 11 timings.
 
-## Make your first video in three minutes
-
-[Follow the tested three-second title video walkthrough](README.md#三分钟做出第一条视频) for the shared PowerShell and bash commands, exact font prerequisites, and measured Windows 11 timings. Linux and macOS were not verified in this run. [Copy a ten-second portrait video task for a coding assistant](docs/agent-quickstart.md).
+You can also [give your coding assistant a ten-second portrait video task](docs/agent-quickstart.md).
 
 ## How it works
 
@@ -35,7 +37,7 @@ Each project runs with its own source, dependency locks, and asset recovery scri
 
 ## Current capabilities
 
-Five video types share a standalone project foundation. Each project adopts the components and media it needs.
+Three video types share a standalone project foundation. Each project adopts the components and media it needs.
 
 - `text-motion` generates text and graphics in code for typography and motion.
 - `data-evolution` visualizes changes in structured data.
@@ -66,7 +68,11 @@ Original code, documentation, example source, and original scripts use the [MIT 
 Remotion is licensed separately. Other materials with licensing notices follow their stated terms.
 See the [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies, fonts, models, and example media.
 
-[video-gallery]: https://haoaoqikf.github.io/material2video/
+[repository]: https://github.com/haoaoqikf/material2video
+[solar-frame]: docs/site/assets/hero.jpg
+[compound-frame]: docs/site/assets/poster-compound.jpg
+[solar-source]: examples/spatial-3d/solar-system-journey/README.md
+[compound-source]: examples/data-evolution/compound-after-20/README.md
 [video-compound-after-20]: https://haoaoqikf.github.io/material2video/work-compound.html
 [work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html
