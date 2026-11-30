@@ -35,3 +35,6 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        env:
+          # 上游更新 artifact 依赖后移除此过滤。https://github.com/actions/deploy-pages/pull/433
+          NODE_OPTIONS: --disable-warning=DEP0040
