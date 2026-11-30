@@ -18,6 +18,20 @@ import psutil
 from m2v.core.errors import M2VError
 
 
+_TREE_EXIT_TIMEOUT = 30
+
+
+def _wait_for_group_exit(group_id: int, deadline: float) -> None:
+    while True:
+        try:
+            os.killpg(group_id, 0)
+        except ProcessLookupError:
+            return
+        if time.monotonic() >= deadline:
+            raise M2VError(f'委托进程组未在{_TREE_EXIT_TIMEOUT}秒内退出')
+        time.sleep(.02)
+
+
 def environment(root: Path) -> dict[str, str]:
     env = dict(os.environ)
     for key in ('PYTHONPATH', 'PYTHONHOME', 'NODE_PATH', 'NODE_OPTIONS', 'VIRTUAL_ENV',
@@ -50,17 +64,24 @@ def run(argv: list[str], root: Path, *, timeout: float, on_line: Callable[[str],
         nonlocal tree_stopped
         if tree_stopped:
             return
+        tree_stopped = True
         if job:
             job.close()
         elif process and os.name != 'nt':
+            deadline = time.monotonic() + _TREE_EXIT_TIMEOUT
             with contextlib.suppress(ProcessLookupError):
                 os.killpg(process.pid, signal.SIGKILL)
             for (pid, created), child in descendants.items():
                 with contextlib.suppress(psutil.NoSuchProcess, psutil.AccessDenied):
                     if child.create_time() == created:
                         child.kill()
-            psutil.wait_procs(list(descendants.values()), timeout=30)
-        tree_stopped = True
+            # 先回收启动器本身，再确认进程组已退出，覆盖两次子进程快照之间出现的后代。
+            process.wait(timeout=max(0, deadline - time.monotonic()))
+            _wait_for_group_exit(process.pid, deadline)
+            _, alive = psutil.wait_procs(list(descendants.values()),
+                                         timeout=max(0, deadline - time.monotonic()))
+            if alive:
+                raise M2VError(f'委托子进程未在{_TREE_EXIT_TIMEOUT}秒内退出')
 
     try:
         if os.name == 'nt':
@@ -118,7 +139,7 @@ def run(argv: list[str], root: Path, *, timeout: float, on_line: Callable[[str],
             if process:
                 if process.poll() is None:
                     process.kill()
-                process.wait(timeout=30)
+                process.wait(timeout=_TREE_EXIT_TIMEOUT)
                 if reader:
                     reader.join(timeout=5)
                 if process.stdout:
