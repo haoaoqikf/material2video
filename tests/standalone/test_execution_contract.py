@@ -7,6 +7,7 @@ import pytest
 from film_runtime.core.errors import VideoError
 from film_runtime.core.execution import command
 from film_runtime.core.project import load_project
+from m2v.standalone.scaffold import install_default_style
 
 
 def write_project(root: Path, **changes):
@@ -28,6 +29,7 @@ def test_old_or_non_integer_project_contract_is_rejected(tmp_path, version):
 def test_independent_project_does_not_need_parent_layout_or_management_protocol(tmp_path):
     root = tmp_path / 'a folder' / 'renamed-project'
     value = write_project(root)
+    install_default_style(root, value)
     assert load_project(root) == (root.resolve(), value)
     assert command(root, value) is None
     with pytest.raises(VideoError, match='runtime'):
