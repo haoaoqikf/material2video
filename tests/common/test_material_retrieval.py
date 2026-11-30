@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from m2v.materials import indexing, retrieval
-from m2v.materials.contracts import (Artifact, EmbeddingSpec, Media, MediaData, Probe, Requirement,
+from m2v.materials.contracts import (EmbeddingSpec, Media, MediaData, Probe, Requirement,
                                      RequirementData, Source, SourceData, TimeBase, TimeRange, fingerprint)
 from m2v.materials.errors import MaterialError
 from m2v.materials.model_manager import ModelManager
@@ -173,7 +173,7 @@ def test_metadata_filters_limit_media_without_touching_indexes(tmp_path):
 def test_find_reuses_ad_hoc_requirement_and_does_not_build_indexes(tmp_path):
     with MaterialStore(tmp_path / 'library') as store:
         source = _source(store)
-        media = _video_media(store, source)
+        _video_media(store, source)
         before = len(store.documents('material.index'))
         empty = retrieval.find(store, query='城市夜景', channels=('lexical',), top_k=5)
         assert empty.candidates == [] and empty.channels['lexical'] == 0

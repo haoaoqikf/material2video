@@ -1,7 +1,6 @@
 """管理工具不把退出码或自报路径当作有效产物。"""
 import hashlib
 import json
-from pathlib import Path
 
 import pytest
 

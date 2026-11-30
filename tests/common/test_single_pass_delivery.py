@@ -1,7 +1,6 @@
 """验证调用次数，而非仅断言生成成功。"""
 import json
 from pathlib import Path
-from types import SimpleNamespace
 import pytest
 from m2v.core import delivery
 from m2v.core.errors import M2VError

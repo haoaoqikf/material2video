@@ -8,7 +8,7 @@ from m2v.core.delivery import digest, outputs
 from m2v.core.errors import M2VError
 from m2v.production import reviews, style_review
 from m2v.production.storage import read, write
-from common.test_media_reviews import report, request, work  # noqa: F401
+from common.test_media_reviews import report, request, work as work
 
 
 @pytest.mark.parametrize('omission', ['reference', 'candidate'])

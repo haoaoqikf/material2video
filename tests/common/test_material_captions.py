@@ -1,8 +1,6 @@
 """字幕/章节解析：重叠、越界、混语与空语音边界。"""
 from __future__ import annotations
 
-from pathlib import Path
-
 from m2v.materials.captions import chapters_to_records, cue_records, language_of, parse_captions
 from m2v.materials.contracts import Chapter, TimeRange
 

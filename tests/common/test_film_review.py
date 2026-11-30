@@ -11,7 +11,7 @@ from m2v.core.fingerprints import fingerprint
 from m2v.production import film_review, issues, ledger, reuse, reviews
 from m2v.production.model import ffmpeg
 from m2v.production.storage import read, receipt, write
-from common.test_media_reviews import report, request, work  # noqa: F401
+from common.test_media_reviews import report, request, work as work
 
 
 def _preview(root, project, prepared, path, start, frames):

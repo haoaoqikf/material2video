@@ -9,7 +9,7 @@ import pytest
 
 from m2v.cli import main
 from m2v.core.errors import M2VError
-from m2v.core.project import create_project, load_project, load_current_prepared
+from m2v.core.project import create_project, load_project
 from m2v.type_system.catalog import catalog
 
 # 这些用例需要恢复不入库的字体，默认排除；本地恢复字体后用 --full 运行。

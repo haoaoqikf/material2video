@@ -42,7 +42,7 @@ pnpm run video:prepare
 
 普通声音生成命令属于作者重新登记，会写出音轨及新配方；固定版本恢复必须使用`--restore`或`assets/fetch.py`。量测脚本实际合成并记录十五段旁白，不代写音色选择理由。生成器校验文本、音色、语速与语音参数，过期或超预算时失败；`--merge`保留claims和扩展材料，文本不一致时拒绝静默替换。无`--merge`时只在outputs写提案。
 
-真实相机按绝对帧无状态求值；逐帧诊断检查有限数值、穿模余量、转向、加速度和主体尺度，`observation=not-evaluated`表示技术量测，不代表审美通过。原生试制通过`m2v sample capture`采集，读取正式分镜及完整动作窗口；设计与评审范围见场景文档。本轮不使用存量`render-rough.py`或`render-risk.py`作为制作入口。
+相机按绝对帧求值。逐帧诊断检查有限数值、穿模余量、转向、加速度和主体尺度，`observation=not-evaluated`表示技术量测。用 `m2v sample capture` 按正式分镜采集完整动作窗口，设计与评审范围见场景文档。
 
 ## 管理入口与验收
 

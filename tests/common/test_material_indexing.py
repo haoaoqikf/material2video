@@ -1,7 +1,6 @@
 """索引构建、增量复用、向量分片与依赖注入；真实模型推理另见评测记录。"""
 from __future__ import annotations
 
-import json
 import subprocess
 import sys
 import types
@@ -12,8 +11,8 @@ import numpy as np
 import pytest
 
 from m2v.materials import fetch, indexing
-from m2v.materials.contracts import (Artifact, EmbeddingSpec, Index, IndexData, Source, SourceData,
-                                     TimeRange, fingerprint)
+from m2v.materials.contracts import (EmbeddingSpec, Index, IndexData, Source, SourceData,
+                                     fingerprint)
 from m2v.materials.errors import MaterialError
 from m2v.materials.model_manager import ModelManager
 from m2v.materials.store import MaterialStore
@@ -193,7 +192,7 @@ def test_vector_shards_reject_pickle_and_wrong_shape(tmp_path):
     with MaterialStore(tmp_path / 'library') as store:
         source = Source(id='source-1', data=SourceData(provider='local', title='x'))
         store.put(source)
-        from m2v.materials.contracts import CaptionTrack, Media, MediaData, Probe
+        from m2v.materials.contracts import Media, MediaData, Probe
         media_artifact = store.publish_bytes(b'fake-image-bytes')
         media = Media(id='media-1', data=MediaData(sourceId=source.id, artifact=media_artifact,
             fetchIdentity='a' * 64, probe=Probe(kind='image', container='png', width=4, height=4)))

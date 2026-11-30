@@ -1,12 +1,10 @@
 """固定版本平台 worker 的离线契约、网络纵深与真实子进程通信测试。"""
 from __future__ import annotations
 
-from dataclasses import asdict
 from email.message import Message
 import io
 import json
 import os
-from pathlib import Path
 import socket
 import subprocess
 import sys

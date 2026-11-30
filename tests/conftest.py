@@ -17,10 +17,6 @@ sys.path.insert(0, str(SCRIPT_TOOLS_DIR))
 TEMPLATE_RUNTIME = Path(__file__).resolve().parents[1] / "templates" / "standalone" / "runtime" / "python"
 sys.path.insert(0, str(TEMPLATE_RUNTIME))
 
-from m2v.core.workspace import PROJECT_MARKER
-
-SKILL_MARKER = PROJECT_MARKER
-
 #: 默认不收集的慢速层。日常验证只跑纯单元与契约用例；需要分层时显式选择。
 DEFAULT_EXCLUDED_MARKERS = ("slow", "media", "restored")
 

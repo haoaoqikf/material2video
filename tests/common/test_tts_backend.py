@@ -11,7 +11,6 @@ from m2v.core.errors import M2VError
 from m2v.core.project import load_project
 from m2v.engine import tts
 from m2v.types.scene_film import adapter
-from conftest import create_typed_project
 
 pytestmark = pytest.mark.media
 

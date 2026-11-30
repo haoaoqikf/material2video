@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import hashlib
-from datetime import date
 from pathlib import Path
 from m2v.types.financial import financial
 
