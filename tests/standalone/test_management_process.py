@@ -48,7 +48,9 @@ def test_entire_process_tree_is_gone_before_return(tmp_path, mode):
     assert time.monotonic() - start < 5
 
 
-def test_log_callback_failure_also_cleans_tree(tmp_path):
+def test_log_callback_failure_also_cleans_tree(tmp_path, monkeypatch):
+    # 子进程可能发出日志后才进入下一次快照。清理不能依赖它已被记录。
+    monkeypatch.setattr(psutil.Process, 'children', lambda *args, **kwargs: [])
     argv = tree(tmp_path, orphan=False)
     def observe(line):
         raise M2VError('invalid protocol')
