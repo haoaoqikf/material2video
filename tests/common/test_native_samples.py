@@ -10,13 +10,14 @@ from m2v.core.errors import M2VError
 from m2v.core.project import create_project, load_project
 from m2v.production import dependencies, issues, ledger, media_evidence, reviews, samples
 from m2v.production.storage import read, write
-from common.test_media_reviews import report
+from common.test_media_reviews import install_test_style, report
 
 
 @pytest.fixture
 def native(tmp_path, monkeypatch):
     root = tmp_path / 'work'
     create_project(root, 'text-motion', {'storyboard': 'storyboard.json'})
+    install_test_style(root)
     project = load_project(root)[1]
     (root / 'scenes').mkdir(exist_ok=True)
     (root / 'scenes/main.tsx').write_text('export default 1;', encoding='utf-8')
@@ -79,16 +80,16 @@ def test_delivery_reuses_the_reviewed_media_without_encoding(native, monkeypatch
     assert samples.deliver(root, project, identity, **args)['reused']
 
 
-def test_trial_keyframes_use_art_direction_and_keep_targets_in_comparison(native):
+def test_trial_keyframes_check_observable_targets_without_grading_preferences(native):
     root, project, identity = native
     Image.new('RGB', (640, 360), 'red').save(outputs(root) / 'target.png')
-    conditions = ['局部逆光承担主体分离']
+    conditions = ['原始偏好：画面要有高级感']
     blind_pack = samples.review(root, project, identity, targets={
         'references': ['target.png'], 'conditions': conditions,
     })
     questions = (blind_pack / 'questions.md').read_text(encoding='utf-8')
-    assert '足以指导后续制作' in questions and '世界级成片完成度' not in questions
-    assert '试制通过须在实际观看条件下' in questions
+    assert '试制关键帧核对当前实绘' in questions
+    assert '主体轮廓' in questions
     assert '小屏减弱的非必要抽象细节' in questions
     assert '对照各尺寸登记的职责' not in questions
     assert '本帧登记的可观察通过效果' not in questions
@@ -107,16 +108,30 @@ def test_trial_keyframes_use_art_direction_and_keep_targets_in_comparison(native
     assert '可直接观察的复查问题' in comparison_questions
     assert '可直接观察的复查问题' not in questions
     assert '实际证据' in comparison_questions and '观看尺寸' in comparison_questions
+    for prompt in (questions, comparison_questions):
+        assert '不作为判定或补证依据' in prompt
+        assert not any(term in prompt for term in ('吸引力', '高级感', '世界级', '普通之处'))
+    comparison = reviews.import_report(root, project, report((root, project), contrast))
+    assert samples.deliver(
+        root, project, identity, blind_id=blind['id'], comparison_id=comparison['id'],
+        basis='手机宽度下可以区分主体轮廓和背景',
+    )['sampleId'] == identity
 
 
 @pytest.mark.parametrize('options', [dict(verdict='fail'), dict(verdict='insufficient'),
-                                     dict(isolation='self-review'), dict(refs=False)])
+                                     dict(isolation='self-review')])
 def test_incomplete_or_nonindependent_review_cannot_deliver(native, options):
     root, project, identity = native
     args = pair(native, **options)
     with pytest.raises(M2VError):
         samples.deliver(root, project, identity, **args)
     assert not (outputs(root) / 'sample-deliveries' / identity).exists()
+
+
+def test_default_reference_supports_delivery_without_extra_media(native):
+    root, project, identity = native
+    pair_args = pair(native, refs=False)
+    assert samples.deliver(root, project, identity, **pair_args)['sampleId'] == identity
 
 
 @pytest.mark.parametrize('change', ['source', 'artifact', 'receipt', 'cycle', 'project'])

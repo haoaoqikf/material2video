@@ -5,7 +5,7 @@
 - 始终用中文与用户交流，项目说明文档优先使用中文。
 - 仅修改当前任务所需内容；不要把未来规划描述为已经实现的能力。
 - **制作视频时同步优化流程**：制作视频的过程中，凡是可优化的环节
-  都要一并优化，包括但不限于流程编排、命令与工具、校验与技术验证、审美判断与视觉规范、评审与
+  都要一并优化，包括但不限于流程编排、命令与工具、校验与技术验证、画面表达与视觉规范、评审与
   记录方式、文档与示例；发现后就在本次制作中直接改进并验证，能优化的都优化，不要只记录下来
   留待以后。优化须与当前契约一致，并保证其他类型与示例不回归。确实超出本轮合理范围的部分，
   按 OpenSpec 工作流登记到 `openspec/changes/` 或写入 `docs/PROJECT_PLAN.md`，并说明未在本轮
@@ -17,13 +17,7 @@
 - `README.md`：项目定位、当前能力与文档导航。
 - `ARCHITECTURE.md`：共享模块职责、依赖方向与架构边界。
 - `docs/PROJECT_PLAN.md`：未来功能、处理链路与阶段路线的权威来源。
-- `.agents/skills/material2video/SKILL.md`：制作流程的操作手册，Codex 与 DSH 会自动识别该目录。
-- `.agents/skills/material2video/references/material-sourcing.md`：素材检索、候选评估、许可判断与台账整理的操作手册，含 `assets report`/`contact-sheet` 用法。
-- `.agents/skills/material2video/references/stage-research.md`：研究与创意试制的主指南，衔接全片案例调研、全片组件调研、代表性试制与目标对照。
-- `.agents/skills/material2video/references/scene-design.md`：全片与场景设计分工、四问及深化模板、逐场开发与对应检查的唯一权威。总设计先组织全片骨架，详细编排按既有 scene.id 归场景文档，执行参数保留单一来源。
-- `.agents/skills/material2video/references/reference-video-analysis.md`：优秀案例调研，维护实际查看、构图、动效、节奏与视觉表达拆解、本片转化及证据边界。
-- `.agents/skills/material2video/references/visual-components.md`：成熟组件调研，维护内部查找入口、外部缺口调研、组件选型与小试。
-- `.agents/skills/material2video/references/code-scene-runtime.md#运动实现约定`：运动时间换算、共享曲线、显式缓动、确定性与数据联动的技术入口。
+- [制作 Skill](.agents/skills/material2video/SKILL.md)提供新作、修订、样品入口。Codex 与 DSH 会自动识别该目录。实际任务按[阅读路由](.agents/skills/material2video/references/guidance-routes.json)进入对应权威指南。
 - `openspec/config.yaml`：OpenSpec 的项目语境；`openspec/specs/` 保存已归档能力规格，`openspec/changes/` 保存进行中的变更。
 
 ## OpenSpec 工作流
@@ -44,15 +38,14 @@
 - **画面注释从紧**：除素材边界及必要署名、口径/方法解释与用户明确要求外，画面不添加注释、小字说明或片尾制作说明；文字只承担主题、对象名称与结论。普通配图默认省略公开署名。关键权威证据在使用窗口标发布机构或文件，许可或用户明确要求时按相应条件署名。档案标注和片尾处理见[素材采用与署名](.agents/skills/material2video/references/material-sourcing.md#5-采用政策与署名)。
 - **人物素材默认无标注**：普通人物照片、视频、采访近景和群像直接出画，人物身份可由口播交代。若照片或视频与当前叙事的时间、地点、事件或现场关系容易混淆，在需要解释的镜头上标「资料画面」，只补写消除误读所需的信息。素材出处留在台账，证据标识和必要署名按各自用途呈现。
 - **必要注释使用小字**：确有必要的画面注释一律使用小字，字号明显小于主体文字，置于次要位置；不得遮挡主体、关键数据、字幕或关键动作，不得争夺视觉焦点。示意／实拍等边界标注是次要标记，设计目标为大屏原尺寸可辨、手机横屏不可辨，不要求手机尺寸可读；承载必要信息的口径与其他注释仍须在其出现窗口中可读。权威证据标识在使用窗口应清楚可读；许可署名按适用条件呈现。完整作者、链接、日期与许可保留在作品台账。空间不足时优先精简或调整位置。主题、对象名称、结论和正常字幕按主体信息设计，不归为注释；不设置所有画幅通用的固定像素字号。
-- **字幕默认自适应柔光**：五类作品有字幕时统一按实绘背景切换浅字或深字并使用羽化柔光，详见[双语字幕与自适应柔光](.agents/skills/material2video/references/prepared-and-subtitles.md#双语字幕与自适应柔光)。
+- **字幕默认自适应柔光**：三类作品有字幕时统一按实绘背景切换浅字或深字并使用羽化柔光，详见[双语字幕与自适应柔光](.agents/skills/material2video/references/prepared-and-subtitles.md#双语字幕与自适应柔光)。
 - **人物不设默认限制**：可辨认人物、肖像、正脸或人物主导构图都可以直接作为画面主体，不再默认回避，也不需要记录人物例外。
 - **素材未明确禁止即可采用**：只有权利人明确禁止当前用途时才不用；平台服务条款、登录墙、付费墙与反爬限制一律不算禁止，只记风险。社交媒体截图、引用其他图文或音视频都可以直接使用；引用不设时长或比例上限，保留可追溯记录，引用不冒充原创、不歪曲原意。无需逐件征求确认，也无需以取得明确授权为前提。把核查依据和实际许可状态如实记入台账，具体见[素材采用政策](.agents/skills/material2video/references/material-sourcing.md#5-采用政策与署名)。
 - **素材与使用一律从宽**：本约定与素材手册未写明或存在多种解释的素材问题，一律按更宽松、更有利于采用的方式处理，不新增禁止、额外核查或审批要求。一切从宽。
 - **同一画面素材默认只用一次**：同一成片内，同一张原图或同一段原始视频默认只出现一次。换文件名、裁切、调色、镜像或另截同一连续镜头，仍按同一素材核对；连续展示中的推进和细节放大计为一次。只有需要观众回看原画面才能理解的前后对照或回放可以例外，在对应场景设计中记录原片、各次成片时间窗和理由。选材、排镜与整片复核按[同一成片内的素材使用](.agents/skills/material2video/references/material-sourcing.md#同一成片内的素材使用)执行。
 - **设计样品持续打磨并原生交付**：按[网页原生样品](.agents/skills/material2video/references/design-samples.md)执行。总体探索不设工作时长或尝试次数上限，单个方案按[暂停送审规则](.agents/skills/material2video/references/production-workflow.md#试制暂停送审与重新选案)判断是否继续。独立失败、证据不足、缺失或失效保持未完成。图片必须来自可复现的实际网页；纯静态不要求视频编码，动态须完整过程验证，不直接交付 AI 图或整图贴面包装。
 - **视频检查用抽帧和信号**：参考研究、素材筛选、试制、评审和交付均不要求播放视频来观看，也不要求实际试听。可用静帧、按时间排列的抽帧、自动解码、帧差、字幕时序和适用音频信号；只报告证据覆盖的结论。
-- **制作与交付评审**：按[审核策略](.agents/skills/material2video/references/review-contract.md)判断关键样片适用范围，并完成正式关键帧、技术 QA 与总代理整片证据复核。
-- **固定设计材料与品质责任**：固定保留 RESEARCH.md、DESIGN.md 和每个正式场景文档。默认四问、按机制深化，详见场景指南。试制及正式关键帧均独立盲审并做目标对照。试制动态样片由总代理用帧与信号核验，正式关键片段按审核政策独立对照。每项和整体明确通过或不通过。总代理核对证据、初筛并负责选案及交付。具体标准及职责见审核政策和视觉复核。
+- **设计材料与交付**：按[场景设计](.agents/skills/material2video/references/scene-design.md#分工与对应)维护固定材料，按[审核策略](.agents/skills/material2video/references/review-contract.md)完成适用核查与独立评审。总代理负责初筛、选案、整片复核与交付。
 - **评审独立**：适用审核必须由独立子代理执行；用途、风险触发与失败复查统一按[审核策略](.agents/skills/material2video/references/review-contract.md)派生，不在其他入口重写策略。评审包隔离、执行与降级遵守[独立子代理评审](.agents/skills/material2video/references/subagent-review.md)，视觉判断按[视觉复核](.agents/skills/material2video/references/visual-review-rubric.md)；降级自审须显著披露，不得据此关闭独立评审项。
 - 新增代码必须加入 Git 管理；新增或修改的交付文档也必须纳入版本控制。
 - **文章内容不入库**：`videos/` 下的作品目录（原文、分镜、专属网页）是作品内容，已在 `.gitignore`
@@ -66,11 +59,10 @@
 - **字体二进制不入库**：字体来源、版本、摘要、许可与恢复目标登记在 `fonts/registry.json`，
   由 `fonts/fetch.py` 恢复并校验；许可文本仍入库。字体缺失时构建、准备与渲染明确失败并提示
   恢复，不得静默回退到系统字体。
-- **示例集合固定**：仓库 `examples/<type>/<slug>/` 保留五部示例：
+- **示例集合固定**：仓库 `examples/<type>/<slug>/` 保留三部示例：
   `data-evolution/compound-after-20`、
-  `data-evolution/global-market-cap-race-portrait`、
-  `principle-metaphor/luck-on-stage`、
-  `spatial-3d/solar-system-journey`、`documentary-edit/american-science-milestones`。
+  `data-evolution/nvidia-revenue-market-cap`、
+  `spatial-3d/solar-system-journey`。
   新增或替换示例须同步名单、测试与文档。只有跨作品复用的能力进入共享 SDK；示例专属画面留在示例内。
 - 功能落地后同步更新 README 的当前能力，必要时更新项目规划，保持事实与规划一致。
 - 不因文档中列出候选技术或组件而擅自扩大当前开发范围。

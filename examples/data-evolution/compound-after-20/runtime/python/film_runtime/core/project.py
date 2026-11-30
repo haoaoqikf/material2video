@@ -7,6 +7,8 @@ import hashlib
 import json
 import re
 from pathlib import Path
+
+from . import style_binding
 from typing import Any
 
 from .errors import VideoError
@@ -77,7 +79,7 @@ def load_project(directory: str | Path) -> tuple[Path, dict[str, Any]]:
     if "style" in data:
         raise VideoError("project.style 已移除；请用新版场景组件重新编排")
     if "category" in data:
-        raise VideoError("project.category 类别层已移除；请只保留五类 type")
+        raise VideoError("project.category 类别层已移除；请只保留三类 type")
     if not isinstance(data.get("type"), str) or not data["type"].strip():
         raise VideoError("project.json 必须声明非空的视频类型 type")
     from film_runtime.catalog import catalog
@@ -101,6 +103,10 @@ def load_project(directory: str | Path) -> tuple[Path, dict[str, Any]]:
         validate_fps(output["fps"], "output.fps")
     from .execution import command
     command(root, data)
+    try:
+        style_binding.load_binding(root, data)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise VideoError(f"作品风格绑定无效：{exc}") from exc
     return root, data
 
 
@@ -146,9 +152,11 @@ def load_current_prepared(root: Path, project: dict[str, Any]) -> dict[str, Any]
         raise VideoError("准备记录损坏或被修改；请重新 prepare")
     prepared["preparedFingerprint"] = expected
     if type(prepared.get("contractVersion")) is not int or prepared["contractVersion"] != 3 or "style" in prepared:
-        raise VideoError("旧准备记录不能用于五类视频；请重新 prepare")
+        raise VideoError("旧准备记录不能用于三类视频；请重新 prepare")
     if prepared.get("projectId") != project["id"] or prepared.get("type") != project["type"]:
         raise VideoError("准备记录与当前作品不匹配；请重新 prepare")
+    if 'file:' + style_binding.BINDING not in prepared['inputs']:
+        raise VideoError("准备缺少当前风格绑定；请重新 prepare")
     expected_fps = project_fps(root, project)
     if type(prepared.get("fps")) is not int or prepared["fps"] != expected_fps:
         raise VideoError(f"准备记录帧率与当前 {expected_fps} fps 不匹配；请重新 prepare")
@@ -181,7 +189,8 @@ def load_current_prepared(root: Path, project: dict[str, Any]) -> dict[str, Any]
 
 
 def file_inputs(root: Path, project: dict[str, Any]) -> dict[str, str]:
-    inputs = {}
+    inputs = {'file:' + style_binding.BINDING: style_binding.sha256(
+        _local_reference(root, style_binding.BINDING))}
     for name, reference in project["materials"].items():
         file = _local_reference(root, reference)
         if not file.is_file():

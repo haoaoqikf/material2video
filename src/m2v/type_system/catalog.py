@@ -4,10 +4,10 @@
 （注册表、作品契约的类型白名单与材料映射、命令行的初始化模板）和三份文档里，
 且没有任何一致性检查；现在统一入口、作品初始化与文档都从这里派生。
 
-规范作品位置只有 ``videos/<type>/<slug>/``，目录只接受五个当前类型，
+规范作品位置只有 ``videos/<type>/<slug>/``，目录只接受三个当前类型，
 不解析类别或旧类型。
 
-本模块负责读取与校验类型目录；五类行为由统一适配器提供。
+本模块负责读取与校验类型目录；三类行为由统一适配器提供。
 
 目录是数据而不是行为，因此允许不方便放进数据里的东西（正则、类）留在这里，
 但**任何一个类型的名称、说明、材料文件名或文档文案都不允许在本模块之外再写
@@ -29,8 +29,8 @@ from m2v.core.video_config import default_fps
 CATALOG_PATH = Path(__file__).with_name("catalog.json")
 
 #: 目录结构版本。字段含义变化时必须递增，并同步校验规则。
-SCHEMA_VERSION = 3
-FIVE_TYPES = frozenset({"text-motion", "data-evolution", "principle-metaphor", "spatial-3d", "documentary-edit"})
+SCHEMA_VERSION = 4
+SUPPORTED_TYPES = frozenset({"text-motion", "data-evolution", "spatial-3d"})
 
 #: 类型名与作品 id 同规则：小写字母、数字与连字符。
 _NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
@@ -66,13 +66,14 @@ class Entry:
     plan: str
     skill_guide: str
     materials: tuple[Material, ...]
+    default_style: dict[str, Any]
 
     def material_map(self) -> dict[str, str]:
         """作品契约使用的「材料名 → 默认文件名」映射。"""
         return {material.name: material.file for material in self.materials}
 
     def workspace_parts(self) -> tuple[str, ...]:
-        """作品在 ``videos/`` 下只按五类身份分层。"""
+        """作品在 ``videos/`` 下只按三类身份分层。"""
         return (self.name,)
 
     def initial_dimensions(self) -> dict[str, int]:
@@ -164,7 +165,15 @@ def _parse_entry(raw: Any, index: int, seen: set[str]) -> Entry:
     files = [material.file for material in materials]
     if len(set(files)) != len(files):
         raise M2VError(f"类型目录 types[{name}].materials 的文件名重复：{'、'.join(files)}")
-    return Entry(name=name, materials=materials, **texts)
+    style = raw.get("defaultStyle")
+    if (not isinstance(style, dict) or set(style) != {"id", "revision", "source", "referenceDigest"}
+            or not isinstance(style["id"], str) or not _NAME_RE.fullmatch(style["id"])
+            or type(style["revision"]) is not int or style["revision"] < 1
+            or style["source"] != f"references/{style['id']}-{style['revision']}.json"
+            or not isinstance(style["referenceDigest"], str)
+            or not re.fullmatch(r"[a-f0-9]{64}", style["referenceDigest"])):
+        raise M2VError(f"类型目录 {name} 的默认风格修订记录无效")
+    return Entry(name=name, materials=materials, default_style=style, **texts)
 
 
 def _parse(data: Any) -> Catalog:
@@ -179,8 +188,8 @@ def _parse(data: Any) -> Catalog:
         raise M2VError("类型目录顶层只允许 schemaVersion 和 types")
     seen: set[str] = set()
     entries = tuple(_parse_entry(raw, index, seen) for index, raw in enumerate(raw_types))
-    if {entry.name for entry in entries} != FIVE_TYPES:
-        raise M2VError("类型目录必须恰好登记指定的五类视频")
+    if {entry.name for entry in entries} != SUPPORTED_TYPES:
+        raise M2VError("类型目录必须恰好登记指定的三类视频")
     return Catalog(entries)
 
 

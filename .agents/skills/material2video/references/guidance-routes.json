@@ -27,6 +27,11 @@
       "when": "修改已有作品，核对当前交付并定位影响"
     },
     {
+      "id": "sample",
+      "guide": "references/design-samples.md",
+      "when": "先看方案、原生图片或局部动态样品"
+    },
+    {
       "id": "review",
       "guide": "references/stage-production.md",
       "when": "独立评审、正式窗口或整片复核；读取媒体证据契约"
@@ -40,9 +45,7 @@
   "types": {
     "text-motion": "references/stage-design.md",
     "data-evolution": "references/stage-design.md",
-    "principle-metaphor": "references/stage-design.md",
-    "spatial-3d": "references/stage-design.md",
-    "documentary-edit": "references/stage-design.md"
+    "spatial-3d": "references/stage-design.md"
   },
   "conditional": [
     {
@@ -96,6 +99,11 @@
       "guide": "references/material-sourcing.md"
     },
     {
+      "id": "material-library",
+      "when": "跨作品建库、批量索引、语义检索或精裁已有候选时按需使用",
+      "guide": "references/material-sourcing.md#完整工作层发现获取索引检索预览选择"
+    },
+    {
       "id": "voice",
       "when": "存在旁白且首次选音或旁白变化",
       "guide": "references/voice-and-rhythm.md"
@@ -104,6 +112,11 @@
       "id": "case-research",
       "when": "新作或实质性视听修订需要在全片层调研或补查表达案例，或用户要求借鉴参考",
       "guide": "references/reference-video-analysis.md"
+    },
+    {
+      "id": "design-cases",
+      "when": "从观众理解问题定位可观察案例，按生效风格和专项用途借鉴",
+      "guide": "references/apple-design-style.md"
     },
     {
       "id": "component-research",
@@ -154,11 +167,6 @@
       "id": "production-template",
       "when": "填写推进回退记录",
       "guide": "references/production-workflow.md"
-    },
-    {
-      "id": "native-design-sample",
-      "when": "设计试制、先看图片、原生网页样品或扩展外部实现手段",
-      "guide": "references/design-samples.md"
     },
     {
       "id": "scene-design",

@@ -1,0 +1,220 @@
+{
+  "id": "apple-keynote-presentation",
+  "revision": 2,
+  "references": [
+    {
+      "id": "apple-event-2026-performance",
+      "role": "overall",
+      "url": "https://podcasts.apple.com/us/podcast/apple-event-september-9/id1473854035?i=1000788729530",
+      "scope": "散热机制到三代持续性能对比的叙事，焦点交接、图表登场和稳定读数",
+      "observed": "原片由散热结构回到讲者，经现场屏幕揭示三代横条，再切全屏并留出读数时间。",
+      "evidence": {
+        "url": "https://events-delivery.apple.com/7297ElpSMNn2LZPPl9vkFV7w9WXbjB5s/vod/vod_main_JeyvV5ESJWYBatM/sdr_avc_540p_2000/sdr_avc_540p_2000_0.mp4",
+        "locator": "Apple 2026-09-09 发布会原片 17:31–17:49；本地片段从原片约 17:31 起，观察相对 00:00–00:18；约 00:10 现场显示器，约 00:14 全屏。",
+        "sha256": "ea128f993bc8065c08e379114d23003d7765dfeff1dd9f8c0883f5a63551767d",
+        "artifact": "Apple 官方视频初始化段与连续分片",
+        "status": 206,
+        "parts": [
+          "https://events-delivery.apple.com/7297ElpSMNn2LZPPl9vkFV7w9WXbjB5s/vod/vod_main_JeyvV5ESJWYBatM/sdr_avc_540p_2000/sdr_avc_540p_2000_176.m4s",
+          "https://events-delivery.apple.com/7297ElpSMNn2LZPPl9vkFV7w9WXbjB5s/vod/vod_main_JeyvV5ESJWYBatM/sdr_avc_540p_2000/sdr_avc_540p_2000_177.m4s",
+          "https://events-delivery.apple.com/7297ElpSMNn2LZPPl9vkFV7w9WXbjB5s/vod/vod_main_JeyvV5ESJWYBatM/sdr_avc_540p_2000/sdr_avc_540p_2000_178.m4s",
+          "https://events-delivery.apple.com/7297ElpSMNn2LZPPl9vkFV7w9WXbjB5s/vod/vod_main_JeyvV5ESJWYBatM/sdr_avc_540p_2000/sdr_avc_540p_2000_179.m4s"
+        ]
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-ultrafusion",
+      "role": "specialist",
+      "url": "https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/",
+      "scope": "复杂结构中从组成到连接的连续表达",
+      "observed": "官方讲解动画把两片 M1 Max 晶粒与居间的连接区域组成一个整体。",
+      "evidence": {
+        "url": "https://images.apple.com/newsroom/videos/apple-m1-ultra-ultrafusion/large_2x.mp4",
+        "locator": "Groundbreaking UltraFusion Architecture 的官方视频，观察完整组成、连接和成形。",
+        "sha256": "9c720b251368598c13c9f1c9f56b843650c1c0a8f125f09ca614a1389782f098",
+        "artifact": "官网原动画",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-environment-layout",
+      "role": "specialist",
+      "url": "https://www.apple.com/environment/",
+      "scope": "核心主张、大幅主体与分段阅读的顺序",
+      "observed": "运营页面先以减排主张和森林建立主题，再沿产品生命周期分段交付信息。",
+      "evidence": {
+        "url": "https://www.apple.com/environment/",
+        "locator": "Apple Environment 原页的 Innovation is up. Emissions are down. 与 A comprehensive approach 区段；视觉对照补实际页面截图。",
+        "sha256": "7218b18c6d64f9a0e8c05b92c08d3dab41c9af79fc82df82e86d6629e3b1dfb6",
+        "artifact": "官网页面原件",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-macbook-performance-chart",
+      "role": "specialist",
+      "url": "https://www.apple.com/macbook-pro/proled-xdr-display/",
+      "scope": "指标切换时保持比较对象和基线的可辨性",
+      "observed": "14 英寸 M5 Pro 的测试间切换时机型顺序和强调色持续，横条按当前指标使用新的映射。",
+      "evidence": {
+        "url": "https://images.apple.com/macbook-pro/proled-xdr-display/",
+        "locator": "Explore M5 Pro and M5 Max → M5 Pro → 14-inch，操作 LLM prompt processing 与 Code compiling；视觉对照补操作前后截图。",
+        "sha256": "5dc53abe1aa3cfe2eed3ea9d8bcb5b19f9e325ed2440c53699f4cd813c22584a",
+        "artifact": "含两组数据的官网原页",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-environment-progress",
+      "role": "specialist",
+      "url": "https://www.apple.com/environment/",
+      "scope": "历史、未来情景与模型不确定性在同一图上的区分",
+      "observed": "第 10 页在共同排放单位下显示历史值，并以图例、纹理、标签和误差棒说明不同证据。",
+      "evidence": {
+        "url": "https://images.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+        "locator": "2026 Environmental Progress Report 第 10 页，Apple’s progress toward carbon neutrality。",
+        "sha256": "294587a989beb1bd2c1688e0bf67d18c601b55dcf582343ca87e917dc2aec38a",
+        "artifact": "官方 PDF",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-iphone-a20-light",
+      "role": "specialist",
+      "url": "https://www.apple.com/iphone-18-pro/",
+      "scope": "局部高光如何建立焦点并带出周边结构",
+      "observed": "芯片持续居中，反光向外展开，周边轮廓变清楚。",
+      "evidence": {
+        "url": "https://images.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/anim/performance/large.mp4",
+        "locator": "Performance 开头 Welcome to the mother chip，官方可见窗口 00:00–00:03。",
+        "sha256": "9eae34dcb2561aa86ddc05ae5e075ec3aeef746f51878af9da84232ba39537c6",
+        "artifact": "官网原动画",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-watch-sensor-lights",
+      "role": "specialist",
+      "url": "https://www.apple.com/apple-watch-series-12/",
+      "scope": "稳定轮廓中的局部亮起与状态反馈",
+      "observed": "绿色传感器依次亮起，邻近散射光强调激活位置，表背轮廓持续可辨。",
+      "evidence": {
+        "url": "https://www.apple.com/105/media/us/apple-watch-series-12/2026/d1e8480b-cebf-43a2-abc8-748767c2e122/anim/watch-lights/large.mp4",
+        "locator": "Advanced Health and Fitness Tracking 的 Heartcore innovation，00:00–00:03。",
+        "sha256": "88dc7b02aed5c404e823b58d2739efdc1082c1a111350565329da539de810d2e",
+        "artifact": "官网原动画",
+        "status": 206
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-macbook-proled-layers",
+      "role": "specialist",
+      "url": "https://www.apple.com/macbook-pro/proled-xdr-display/",
+      "scope": "从局部到整体的尺度转换与叠层显现",
+      "observed": "由局部像素亮起退到完整屏幕，再展示屏幕叠层。",
+      "evidence": {
+        "url": "https://images.apple.com/105/media/us/macbook-pro/proled-xdr-display/2026/6d28dc1b-b32e-419e-8706-47639678b6da/anim/display-tandem/large.mp4",
+        "locator": "Display 的 Tandem OLED 卡，00:00–00:06.4。",
+        "sha256": "8cd37616e5fb5d28f904b042053598be25fe82d1ce0c59bc479850553a44b375",
+        "artifact": "官网原动画",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-wwdc-effective-chart",
+      "role": "specialist",
+      "url": "https://developer.apple.com/videos/play/wwdc2022/110340/",
+      "scope": "坐标先建立、数据随后出现的图表揭示",
+      "observed": "演示从讲者与标题分区切到黑底独立图形，并在讲解示例中先呈现空坐标框，再在同一图区揭示白色点列。",
+      "evidence": {
+        "url": "https://devstreaming-cdn.apple.com/videos/wwdc/2022/110340/3/B5BDA6B6-597F-460B-A88C-959265B6715D/downloads/wwdc2022-110340_sd.mp4",
+        "locator": "官方 SD 视频 · 200，续传 206，定位点 01:10、03:40、04:35、05:02、09:20、12:13",
+        "sha256": "2cfed6bdbe20b2165aa4348cff063137a8dff1c2bd1684122224b5bd57c81c31",
+        "artifact": "SD 原片",
+        "status": 200
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-hig-charts",
+      "role": "standard",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/charts",
+      "scope": "图形标记、尺度、坐标轴、刻度及图表说明",
+      "observed": "规范解释记号、坐标与标签如何提供读数和比较依据。",
+      "evidence": {
+        "url": "https://developer.apple.com/design/human-interface-guidelines/charts.md",
+        "locator": "Anatomy、Marks、Axes、Descriptive content。",
+        "sha256": "0ebc57b531afb305b5e7cf1b4325fece56d10a36506b2c6258bcb0ebe7039a81",
+        "artifact": "Apple 官方 Markdown",
+        "status": 206
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-hig-motion",
+      "role": "standard",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "scope": "用精确、短且有目的的运动提示状态和变化",
+      "observed": "规范的 Best practices 与 Providing feedback 联系变化目的、运动方向及反馈。",
+      "evidence": {
+        "url": "https://developer.apple.com/design/human-interface-guidelines/motion.md",
+        "locator": "Best practices 与 Providing feedback。",
+        "sha256": "52843d680c67f4170114591e5fa1af30baf4db5b025d602527869ecd04fe5bac",
+        "artifact": "Apple 官方 Markdown",
+        "status": 206
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-hig-typography",
+      "role": "standard",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "scope": "字重、字号、颜色和字型数量如何支撑层级",
+      "observed": "官方规范从可读性和视觉层级解释不同尺寸下的文本取值。",
+      "evidence": {
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography.md",
+        "locator": "Ensuring legibility 与 Conveying hierarchy。",
+        "sha256": "53e5383e159a513660aaee4ff9bd79a8da502f8ba50bb4f5d9c190e5d0a66a43",
+        "artifact": "Apple 官方 Markdown",
+        "status": 206
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    },
+    {
+      "id": "apple-hig-accessibility",
+      "role": "standard",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "scope": "对比、小屏可读性，以及颜色和运动之外的提示",
+      "observed": "规范给出跨观看条件的无障碍建议。",
+      "evidence": {
+        "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
+        "locator": "Vision 的文字、对比和色彩建议，Cognitive 的快速与闪烁动画建议。",
+        "sha256": "f8c005133f7904491aa785510232389c77fed493fb1b3ae0fb00411a1005c873",
+        "artifact": "Apple 官方 Markdown",
+        "status": 206
+      },
+      "accessedAt": "2026-11-28",
+      "sourceStatus": 200
+    }
+  ]
+}

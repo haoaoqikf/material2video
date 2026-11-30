@@ -10,7 +10,7 @@ from pathlib import Path
 
 from m2v.core.delivery import digest, outputs
 from m2v.core.errors import M2VError
-from . import ledger, dependencies, media_evidence, review_blobs
+from . import ledger, dependencies, media_evidence, review_blobs, style_review
 from .model import (
     VERSION,
     ROUNDS,
@@ -31,11 +31,6 @@ MEDIA = {".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm", ".wav", ".mp3"}
 VIDEO = {".mp4", ".webm"}
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 logger = logging.getLogger(__name__)
-
-
-def has_visual_target(request: dict) -> bool:
-    return any(isinstance(path, str) and Path(path).suffix.lower() in IMAGES | VIDEO
-               for path in request.get('references', []))
 
 
 def build_manifest(
@@ -73,7 +68,7 @@ def validate_request(request):
     fields(
         request,
         {"version", "round", "purpose", "fps", "items", "sources", "sceneIds", "displaySizes"},
-        {"reviewType", "blindId", "references", "conditions", "sampleStep", "blindReason", "film"},
+        {"reviewType", "blindId", "references", "referenceUses", "conditions", "sampleStep", "blindReason", "film"},
     )
     if (
         request["version"] != VERSION
@@ -92,8 +87,7 @@ def validate_request(request):
     if review_type == "process":
         if purpose != "process" or request.get("blindId") is not None or request.get("blindReason"):
             raise M2VError("过程直接对照不得伪造盲看身份或混用其他用途")
-        if not request.get("references") or not request.get("conditions"):
-            raise M2VError("过程对照必须提供实际参考和中性 conditions")
+
     elif purpose == "process":
         text(request.get("blindReason"))
     elif "blindReason" in request:
@@ -121,8 +115,7 @@ def validate_request(request):
     # 只验证已声明目标的配套输入；研究深度与效果兑现仍须实际观察。
     if request.get("references") and not request.get("conditions"):
         raise M2VError("references 目标媒体必须配套非空 conditions，说明中性可观察采用特征")
-    if request.get("film") and not has_visual_target(request):
-        raise M2VError("正式评审须登记实际视觉参考")
+
     seen = set()
     for item in request["items"]:
         fields(item, {"id", "path", "window", "dynamic"})
@@ -187,8 +180,7 @@ def package(root: Path, manifest: dict, request: dict) -> Path:
             or prior_binding["request"]["items"] != request["items"]
         ):
             raise M2VError("对照必须复用同轮盲看的相同媒体、来源和观察范围")
-        if not request.get("references") and not request.get("conditions"):
-            raise M2VError("对照包缺少目标媒体或中性原条件")
+
     elif blind_id is not None:
         raise M2VError("盲看不能引用旧报告")
     else:
@@ -293,7 +285,9 @@ def package(root: Path, manifest: dict, request: dict) -> Path:
             }
         )
     if review_type in ("consistency", "process"):
-        write(target / "conditions.json", request.get("conditions", []))
+        conditions = list(dict.fromkeys(request.get("conditions", [])))
+        write(target / "conditions.json", conditions)
+        style_review.supply(root, target, binding['style'], conditions)
         for index, reference in enumerate(request.get("references", [])):
             source = local(base, reference)
             if source.suffix.lower() not in MEDIA:
@@ -308,60 +302,44 @@ def package(root: Path, manifest: dict, request: dict) -> Path:
                 ]
             )
     questions = (
-        "只读取本包。先保存实际看见的对象、变化、理解、视觉表现和疑问；"
-        "记录查看窗口、显示尺寸、帧序列/声音信号覆盖与限制。不能确认则 insufficient。"
-        "dynamic标识视频媒体，不自动承诺运动；静止编码只判断静态表现与一致性，"
+        "只读取本包及任务允许的本人同轮盲报告。先保存实际看见的对象、信息、变化和疑问。"
+        "记录查看窗口、显示尺寸、帧序列与声音信号的适用覆盖和限制。"
+        "dynamic 标识视频媒体。静止编码只判断静态表现与一致性。"
         "未提供的运动、停留时间、声音或全片保持未验证，不把局部静态通过扩成动态基线。"
-        "分别观察 understanding、presentation、representativeness；表现须具体观察构图、主体、排版及适用材质光影，"
-        "代表性判断当前所给局部的实际形象与完整过程是否充分、是否占位。"
-        "不能仅凭清楚可读或无技术错误判定视觉品质。作者解释不能补足实际效果。\n"
+        "understanding 核对实际传达的信息和关系，presentation 核对具体呈现和可定位的缺陷，"
+        "representativeness 核对所需状态或过程是否由当前媒体覆盖、是否占位。"
+        "作者解释不能补足实际效果。\n"
         "按完整画面区分抽象意象与精确信息职责：形体、空间或动作可与清晰文字/读数协作，"
-        "抽象主体不默认承担逐层字形读取或逐物具象辨认。整体形象与表达成立、必要信息清楚时，"
-        "局部辨认代价作为打磨限制，不仅因此fail；关键误导、唯一读数不可读、核心形象失效仍须阻断。"
+        "抽象主体不默认承担逐层字形读取或逐物具象辨认。主体可辨、必要信息和关键关系清楚时，"
+        "记录局部辨认限制；关键误导、唯一读数不可读、承担必要信息的主体无法辨认仍须阻断。"
         "未知意图记录疑问供对照核原条件，不臆定更高要求，也不因抽象标签自动通过。\n"
     )
-    if review_type == 'blind':
-        questions += "盲看不能仅因隔离未见目标而自动insufficient；目标兑现由同轮对照另验。\n"
+    if review_type == "blind":
+        questions += "盲看不能仅因隔离未见目标而自动 insufficient；目标兑现由同轮对照另验。\n"
     if review_type in ("consistency", "process"):
         questions += (
-            "先核对 conditions 中相关原始要求、媒体对应关系及适用范围，与作者转化是否一致；"
-            "作者自写例外不能授权缩小原要求。原始依据缺失则对应目标未验证，"
-            "发现整体风格被限为单场或另一套核心视觉载体时，不按放宽条件确认通过。"
-            "构图可随内容变化；同色同字体不等于整体形体、材质、空间、光影及适用运动一致。"
-            "选中、赞许或历史通过不提示本轮应通过。\n"
-        )
-        questions += (
-            "按 conditions 区分整体品质标杆、专项目标与备选/历史比较媒体的用途；"
-            "对照实际目标的整体效果及采用特征，记录兑现情况、主要差距、收益/损失及证据限制。"
-            "局部特征齐全不等于整体品质成立，相对备选或旧版更好也不等于达到目标；"
-            "不能用理解通过替代视觉表现或代表性。\n"
-            if request.get("references") else
-            "本包仅核对中性条件，没有目标媒体；不得据此验证未提供的风格目标。\n"
+            "先核对 conditions 中与具体目标相关的原始要求、原件和适用范围，再核对当前媒体兑现情况。"
+            "不得因作者转化缩小具体要求的适用范围。登记的具体目标缺少原始依据时，指出缺口。"
+            "参考只用于核对已登记的可观察条件；选中、赞许或历史通过不提示本轮应通过。\n"
+            "按 conditions 区分整体标杆、专项、规范与备选或历史媒体的用途。"
+            "按 style-references.json 读取登记原件，缺少该窗口的必要证据或条件时记录 insufficient。\n"
         )
         if request["purpose"] == "keyframe":
             questions += (
-                "按已登记的画面职责使用参考，兼顾全作共同的艺术目标和该帧承担的表达。"
-                "说明实际取得的效果，造型、光色和材质可用适合本片的方式实现。\n"
-                "对照各尺寸登记的职责并以各尺寸的完整画面作证。"
-                "明确哪些是小屏的次要细节损失，哪些使核心形象、关键关系或必要信息受损。\n"
+                "按已登记的画面职责与具体条件使用参考。对照各尺寸登记的职责并以各尺寸的完整画面作证。"
+                "明确哪些是小屏的次要细节损失，哪些影响主体辨认、关键关系或必要信息。\n"
                 "在逐项 observations 中交接核心阻断。关联原职责、参考用途、帧位、观看尺寸、画面位置及实际影响，"
                 "写出可直接观察的复查问题与通过时可见的现象。"
-                "分别记录已经成立的核心效果与精修余量。原目标或证据不足时指出缺口。\n"
+                "分别记录已兑现的具体目标和发现的问题。\n"
             )
             if not request.get("film"):
                 questions += (
                     "试制对照逐项指出所用参考、在本帧采用的效果，以及完整画面中的实际证据。"
-                    "按各观看尺寸核对本帧登记的可观察通过效果，记录已成立的效果、核心阻断与后续精修建议。"
-                    "整体品质标杆用于判断创意、焦点、空间和材质怎样在本片形成有吸引力的画面。"
-                    "按本阶段选择制作基线，成片精修余量与参考自身的造型差异记录为观察。"
-                    "判 fail 时说明在哪个观看尺寸和画面位置，哪项已登记核心效果没有成立，"
-                    "以及观众会怎样误读或无法感受到该帧承担的艺术效果。"
-                    "关键帧的代表性核对当前实绘主体和所选状态，运动、停留及整段连续性由过程证据核验。\n"
+                    "按各观看尺寸核对本帧登记的可观察通过效果、拟采用表达所需的代表状态及缺证范围。"
+                    "运动、停留及整段连续性由过程证据核验。\n"
                 )
     if not request.get("film"):
         questions += (
-            "在 observations 中说明具体吸引力、普通之处及当前最大差距；"
-            "区分值得继续打磨与足以作为后续标准的依据，允许全部不值得继续，不强制选赢家。"
             "候选排名或本范围 pass 不能自动授权展开全片；未覆盖的目标与制作链路保持未验证。"
             "所有 items 仍须如实覆盖，淘汰不免除已导入失败的复查要求。\n"
         )
@@ -382,9 +360,7 @@ def package(root: Path, manifest: dict, request: dict) -> Path:
         review_type=review_type,
         purpose=request["purpose"],
         blind_id=blind_id,
-        requires_comparison=review_type != "process" and bool(
-            request.get("references") or request.get("conditions")
-        ),
+        requires_comparison=review_type == "blind",
     )
     write(target / "manifest.json", pack)
     private_path = ledger.directory(root) / "packages" / f"{rid}.json"
@@ -529,7 +505,8 @@ def still_current_film_items(root, manifest, report_id):
     binding = private["binding"]
     request = private["request"]
     film = binding.get("film")
-    if not film or ledger.sources(root, request) != binding["sources"]:
+    if (not film or ledger.sources(root, request) != binding["sources"]
+            or binding.get('style') != style_review.selection(root, manifest, request, film)):
         return None
     samples.validate_current_sources(root, manifest, request)
     retained = {}
@@ -711,6 +688,20 @@ def import_report(root, manifest, path):
             raise M2VError("不能把理解、表现或代表性不足合并成通过")
         if item["adoption"] != adoption(item["status"]):
             raise M2VError("每个观察项必须给出与状态一致的明确采用结论")
+    seen_inputs = {local(outputs(root), p, exists=False).relative_to(pack_dir).as_posix()
+                   for p in invocation['inputPaths']}
+    for item in report['coverage']:
+        if item['status'] == 'insufficient':
+            continue
+        candidate = by_id[item['id']]
+        display_paths = {path for frame in candidate['sequence'] for path in frame['displayPaths']}
+        # 过程也允许评审者从完整视频解码并量测。
+        video_read = candidate['dynamic'] and candidate['path'] in seen_inputs
+        if not video_read and not display_paths <= seen_inputs:
+            raise M2VError('观察项缺少候选实际画面或登记观看尺寸的读取证据，应记录 insufficient')
+    if pack['reviewType'] in ('process', 'consistency'):
+        index = read(local(pack_dir, 'style-references.json'))
+        style_review.verify_coverage(index, report, seen_inputs, pack)
     states = [x["status"] for x in report["coverage"]]
     expected = "fail" if "fail" in states else "insufficient" if "insufficient" in states else "pass"
     if seen != set(by_id) or report["verdict"] != expected:
@@ -721,7 +712,7 @@ def import_report(root, manifest, path):
         cycleId=ledger.cycle(root)["cycleId"],
         requiresComparison=pack["requiresComparison"],
         purpose=pack["purpose"],
-        hasVisualTarget=has_visual_target(private["request"]),
+        hasVisualTarget=bool(private["binding"]["style"]["references"]),
     )
     target = ledger.directory(root) / "reports" / f"{rid}.json"
     write(target, report)

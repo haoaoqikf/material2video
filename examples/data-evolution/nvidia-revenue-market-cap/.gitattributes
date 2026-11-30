@@ -1,0 +1,5 @@
+# 准备记录按文件字节绑定运行时、场景与资料，跨平台检出时保留原换行。
+* -text whitespace=cr-at-eol
+*.md text eol=lf
+# 本地运行时与已验证快照保持同一摘要，保留模板文件末尾的空行。
+runtime/python/film_runtime/engine/assets_audit.py whitespace=cr-at-eol,-blank-at-eof

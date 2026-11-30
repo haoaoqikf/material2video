@@ -1,0 +1,22 @@
+.nv-window {
+  position: relative;
+  overflow: hidden;
+  color: #f2f6f2;
+  font-family: "M2V Sans", sans-serif;
+  background: radial-gradient(ellipse at 91% 10%, #2b3b2b, transparent 45%),
+    radial-gradient(ellipse at 71% 66%, #1c292a, transparent 62%), #111615;
+}
+.nv-window-inner {padding: 121px 132px 0 80px;}
+.nv-window-company {display: flex; gap: 15px; align-items: center; font-weight: 650; font-size: 38px; color: #d3e0d7;}
+.nv-window-company::before {content: ""; width: 8px; height: 34px; border-radius: 2px; background: #b9f382;}
+.nv-window-company span {font: 580 29px "M2V Inter", sans-serif; color: #aabbb2; letter-spacing: .04em;}
+.nv-window h1 {margin: 32px 0 54px; font-weight: 800; font-size: 100px; line-height: 1.16; letter-spacing: -.064em;}
+.nv-window h1 span {color: #bbcfc5;}
+.nv-window-graph {display: block; width: 100%; overflow: visible;}
+.nv-window-metric {font-size: 47px; font-weight: 720; fill: #f2f6f2;}
+.nv-window-detail {font: 525 32px "M2V Inter", "M2V Sans", sans-serif; fill: #b8c9c0;}
+.nv-window-number {font: 670 84px "M2V Inter", "M2V Sans", sans-serif; letter-spacing: -.07em; font-variant-numeric: tabular-nums;}
+.nv-window-units {font: 650 32px "M2V Sans", sans-serif; letter-spacing: 0;}
+.nv-window-tick {font: 520 30px "M2V Inter", "M2V Sans", sans-serif; fill: #abbbb4;}
+.nv-window-marker {font: 640 36px "M2V Inter", sans-serif; paint-order: stroke; stroke: #182221; stroke-width: 6px;}
+.nv-window-change {font: 650 36px "M2V Inter", "M2V Sans", sans-serif;}

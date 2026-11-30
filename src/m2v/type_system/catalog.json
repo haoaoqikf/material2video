@@ -1,12 +1,12 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "types": [
     {
       "name": "text-motion",
       "description": "图文动效",
       "summary": "代码生成文字和图形，侧重排版与动效",
       "plan": "代码生成文字和图形，侧重排版与动效",
-      "skillGuide": "[制作流程](references/production-workflow.md)：研究、设计、制作与验收。",
+      "skillGuide": "看文字层级、揭示节拍和阅读窗口。",
       "materials": [
         {
           "name": "storyboard",
@@ -41,14 +41,20 @@
             ]
           }
         }
-      ]
+      ],
+      "defaultStyle": {
+        "id": "ibm-2x-kinetic-type",
+        "revision": 1,
+        "source": "references/ibm-2x-kinetic-type-1.json",
+        "referenceDigest": "fdcf100ddfff220ebf4727ef58ffe2ef4257828ad677a5ea88d130133d378a4b"
+      }
     },
     {
       "name": "data-evolution",
       "description": "数据演化",
       "summary": "结构化数据的可视化变化",
       "plan": "结构化数据的可视化变化",
-      "skillGuide": "[制作流程](references/production-workflow.md)：研究、设计、制作与验收。",
+      "skillGuide": "苹果风格（Apple Design Style）。核对信息层级、数据口径、可比尺度和变化过程。",
       "materials": [
         {
           "name": "storyboard",
@@ -83,56 +89,20 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "principle-metaphor",
-      "description": "原理隐喻",
-      "summary": "程序生成物体和场景，说明抽象原理",
-      "plan": "程序生成物体和场景，说明抽象原理",
-      "skillGuide": "[制作流程](references/production-workflow.md)：研究、设计、制作与验收。",
-      "materials": [
-        {
-          "name": "storyboard",
-          "file": "storyboard.json",
-          "template": {
-            "version": 9,
-            "schemaVersion": 9,
-            "fps": 30,
-            "width": 1920,
-            "height": 1080,
-            "title": "新作品",
-            "input": {
-              "kind": "topic",
-              "topic": "新作品"
-            },
-            "targetSeconds": 3,
-            "scenes": [
-              {
-                "id": "opening",
-                "template": "code",
-                "content": {
-                  "title": "开场",
-                  "entry": "scenes/opening.tsx",
-                  "props": {}
-                },
-                "narrationSegments": [],
-                "keywords": [
-                  "新作品"
-                ],
-                "durationFrames": 90
-              }
-            ]
-          }
-        }
-      ]
+      ],
+      "defaultStyle": {
+        "id": "apple-keynote-presentation",
+        "revision": 2,
+        "source": "references/apple-keynote-presentation-2.json",
+        "referenceDigest": "51f508e7f833b4443eb70e8c929c5ba194266e26d84710b0c499a7f0e4350a78"
+      }
     },
     {
       "name": "spatial-3d",
       "description": "三维空间",
       "summary": "三维模型和场景的空间渲染",
       "plan": "三维模型和场景的空间渲染",
-      "skillGuide": "[制作流程](references/production-workflow.md)：研究、设计、制作与验收。",
+      "skillGuide": "看空间尺度、相机路径和关键对象的揭示。",
       "materials": [
         {
           "name": "storyboard",
@@ -167,49 +137,13 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "documentary-edit",
-      "description": "纪实素材剪辑",
-      "summary": "真实视频、照片与档案的叙事剪辑",
-      "plan": "真实视频、照片与档案的叙事剪辑",
-      "skillGuide": "[制作流程](references/production-workflow.md)：研究、设计、制作与验收。",
-      "materials": [
-        {
-          "name": "storyboard",
-          "file": "storyboard.json",
-          "template": {
-            "version": 9,
-            "schemaVersion": 9,
-            "fps": 30,
-            "width": 1920,
-            "height": 1080,
-            "title": "新作品",
-            "input": {
-              "kind": "topic",
-              "topic": "新作品"
-            },
-            "targetSeconds": 3,
-            "scenes": [
-              {
-                "id": "opening",
-                "template": "code",
-                "content": {
-                  "title": "开场",
-                  "entry": "scenes/opening.tsx",
-                  "props": {}
-                },
-                "narrationSegments": [],
-                "keywords": [
-                  "新作品"
-                ],
-                "durationFrames": 90
-              }
-            ]
-          }
-        }
-      ]
+      ],
+      "defaultStyle": {
+        "id": "nasa-svs-scientific-visualization",
+        "revision": 1,
+        "source": "references/nasa-svs-scientific-visualization-1.json",
+        "referenceDigest": "e1ec9bfcaff51cc8e1be10ef41a26d22e4d39b76af6bf0a4c6b537cd553c7d61"
+      }
     }
   ]
 }

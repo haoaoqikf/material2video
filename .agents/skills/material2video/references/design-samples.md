@@ -1,12 +1,14 @@
 # 网页原生设计样品
 
-本页维护实现、采集和交付操作。研究见[研究与试制](stage-research.md)，品质和审核职责分别见[视觉复核](visual-review-rubric.md)与[审核政策](review-contract.md)，机器字段见[工具协议](review-protocol.md)。
+本页维护实现、采集和交付操作。研究见[研究与试制](stage-research.md)，观察判据和审核职责分别见[视觉复核](visual-review-rubric.md)与[审核政策](review-contract.md)，机器字段见[工具协议](review-protocol.md)。
 
 ## 完成条件与持续打磨
 
 原生样品 v2 使用作品自身的构建、字体资源、宿主和受控时钟，不需要完整分镜、旁白或全片准备。主工具只复核来源、实际配置和媒体绑定，不分发第二套采集实现；本地也可运行 pnpm run sample。
 
 static 生成网页和选定关键帧，motion 再生成完整局部视频。两种样品的关键帧均须独立盲审和同轮实际目标对照通过。动态用途的完整过程由总代理以有序帧、完整解码及适用信号核验。交付前关闭适用必改。
+
+先定样品要回答的一个主要表达问题。从生效参考与[案例索引](apple-design-style.md)选实际证据。静态样品可用[构图参考](apple-design-style.md#构图与阅读层级)检查主体与阅读顺序；动态样品可查[对象连续](apple-design-style.md#动效与对象连续)或[光影状态](apple-design-style.md#光影与材质)，以本片起点、变化和结果对应实际观察窗口。
 
 fail、insufficient、缺失、失效或降级自审均不可交付。持续研究、实现、查看、比较与修复，总体工作时长、候选数或轮次不设上限。同一个问题两次修改无明显改善时，按[暂停送审规则](production-workflow.md#试制暂停送审与重新选案)保留原失败并重新选案。阻塞或中断保留未完成，不能以探索稿结束。
 
@@ -41,7 +43,7 @@ uv run m2v sample review --project <作品> --id <采集ID> --purpose keyframe -
 目标文件只维护实际参考和中性条件；reference 路径相对 outputs：
 
 ```json
-{"references":["refs/quality.png"],"conditions":["原始要求：整体采用选中画面的空间与形体语言。","整体品质参考：主体尺度、空间层次与表面完成度；不采用品牌字形。"]}
+{"references":["refs/quality.png"],"conditions":["原始要求：整体采用选中画面的空间与形体语言。","整体参考的采用条件：主体轮廓与背景可分，前后两层的遮挡关系可辨。"]}
 ```
 
 capture 默认 static，至少一帧；motion 至少两帧。选帧为幕内索引，省略取末帧。时长只限定验证窗口，无统一创作时长；顺序模式推进必要前序状态，只保存指定静帧，不为静态编码。serve 提供同一 bundle 的受控预览，控制条在画面外；子帧积分及 SSAA 的最终质感以同次采集媒体判断，不宣称实时预览逐像素相同。

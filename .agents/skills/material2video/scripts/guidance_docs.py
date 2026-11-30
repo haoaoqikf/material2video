@@ -10,12 +10,13 @@ from m2v.core.errors import M2VError
 
 SKILL = Path('.agents/skills/material2video')
 STAGES = {'research', 'design', 'production'}
-TASKS = {'new', 'revision', 'review', 'diagnose'}
+TASKS = {'new', 'revision', 'sample', 'review', 'diagnose'}
 OWNERS = {'事实许可', '字体确定性', '独立隔离', '证据完成', '失败回退', '讲解机制', '实际表达',
           '运动实现', '过程证据容量'}
 RESEARCH_ROUTES = {
     'design-research': 'references/stage-research.md',
     'case-research': 'references/reference-video-analysis.md',
+    'design-cases': 'references/apple-design-style.md',
     'component-research': 'references/visual-components.md#成熟组件调研',
     'scene-design': 'references/scene-design.md',
 }
@@ -116,7 +117,7 @@ def validate(root: Path, routes: dict | None = None) -> dict[str, int]:
         if {r['id'] for r in stages} != STAGES or len({r['guide'] for r in stages}) != len(STAGES):
             raise M2VError('三阶段必须各有唯一主指南')
         if {r['id'] for r in tasks} != TASKS:
-            raise M2VError('任务路由必须覆盖 new/revision/review/diagnose')
+            raise M2VError(f'任务路由必须覆盖 {"/".join(sorted(TASKS))}')
         actual = {row['id']: row['guide'] for row in conditional}
         if any(actual.get(key) != guide for key, guide in RESEARCH_ROUTES.items()):
             raise M2VError('研究与调研路由必须保留并指向各自权威指南')

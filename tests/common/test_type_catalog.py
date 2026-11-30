@@ -1,19 +1,22 @@
-"""五类目录与初始化模板的单一来源。"""
+"""三类目录与初始化模板的单一来源。"""
 from __future__ import annotations
 
 import json
 
 import pytest
 
-from m2v.cli import _register_builtins
+from m2v.cli import main
 from m2v.core.errors import M2VError
-from m2v.type_system import catalog as directory, registry
+from m2v.type_system import catalog as directory
 
 
-def test_catalog_matches_registry_and_has_no_category():
-    _register_builtins()
+def test_types_lists_catalog_entries_and_has_no_category(capsys):
     entries = directory.catalog().entries()
-    assert {entry.name for entry in entries} == {item.name for item in registry.all_types()}
+    assert main(["types"]) == 0
+    assert json.loads(capsys.readouterr().out) == [
+        {"type": entry.name, "description": entry.description, "defaultStyle": entry.default_style}
+        for entry in sorted(entries, key=lambda entry: entry.name)
+    ]
     assert all(entry.workspace_parts() == (entry.name,) for entry in entries)
     assert all(entry.material_map() == {"storyboard": "storyboard.json"} for entry in entries)
 
@@ -30,4 +33,4 @@ def test_catalog_rejects_category_old_schema_and_wrong_count(tmp_path):
     check(lambda value: value.update(categories=[]), "只允许")
     check(lambda value: value["types"][0].update(category="old"), "类别")
     check(lambda value: value.update(schemaVersion=2), "schemaVersion")
-    check(lambda value: value["types"].pop(), "五类")
+    check(lambda value: value["types"].pop(), "三类")

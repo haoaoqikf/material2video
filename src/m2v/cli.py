@@ -1,8 +1,6 @@
 """Unified ``m2v`` command line entry point.
 
-这里只做三件事：UTF-8 输出、内置类型注册、参数解析与错误到退出码的映射。各命令的
-实现见 :mod:`m2v.commands`；两者分开是因为命令实现各自加载作品、取适配器并打印结果，
-与「解析 + 分发」是两件独立的事。
+负责 UTF-8 输出、参数解析和退出码映射。命令实现在 :mod:`m2v.commands`。
 """
 from __future__ import annotations
 
@@ -11,8 +9,6 @@ import sys
 
 from m2v import commands
 from m2v.core.errors import M2VError
-from m2v.type_system import registry
-from m2v.type_system import catalog
 
 
 def _force_utf8_output() -> None:
@@ -25,16 +21,8 @@ def _force_utf8_output() -> None:
                 pass
 
 
-def _register_builtins() -> None:
-    if registry.all_types():
-        return
-    from m2v.types.scene_film.adapter import make_type
-    for name in catalog.catalog().names():
-        registry.register(make_type(name))
-
-
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="m2v", description="五类视频统一制作工具")
+    parser = argparse.ArgumentParser(prog="m2v", description="三类视频统一制作工具")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("types", help="列出内置视频类型")
     from m2v.production.cli import add_parsers
@@ -124,8 +112,8 @@ def _parser() -> argparse.ArgumentParser:
     ref.add_argument("--user-authorized", dest="user_authorized",
                      help="ref audio 必填：用户明确要求复用该参考作品音频的说明原文")
 
-    author = sub.add_parser("author", help="五类作品的语义审查、候选稿与素材操作")
-    author.add_argument("workflow", choices=("status", "input-review", "candidate", "adopt-candidate", "keyframes", "assets", "sounds"))
+    author = sub.add_parser("author", help="三类作品的语义审查、候选稿与素材操作")
+    author.add_argument("workflow", choices=("status", "input-review", "candidate", "adopt-candidate", "keyframes", "assets"))
     author.add_argument("options", nargs=argparse.REMAINDER)
     data = sub.add_parser("data", help="结构化数据来源编排")
     data.add_argument("workflow", choices=("financial-plan",))
@@ -136,7 +124,6 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     _force_utf8_output()
-    _register_builtins()
     args = _parser().parse_args(argv)
     try:
         return commands.dispatch(args)

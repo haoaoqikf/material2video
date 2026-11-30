@@ -1,0 +1,38 @@
+{
+  "version": 9,
+  "schemaVersion": 9,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "title": "英伟达｜上市以来的营收与市值",
+  "input": {
+    "kind": "topic",
+    "topic": "从1999年1月22日上市至2026年11月27日的近四季营收与收盘市值"
+  },
+  "targetSeconds": 60,
+  "scenes": [
+    {
+      "id": "full-history",
+      "keywords": [
+        "英伟达",
+        "营收",
+        "市值"
+      ],
+      "template": "code",
+      "content": {
+        "title": "英伟达｜营收与市值",
+        "entry": "scenes/keynote-history.tsx",
+        "props": {
+          "fullHistory": true,
+          "capture": {
+            "mode": "pure-time",
+            "jobs": 2,
+            "blockFrames": 90
+          }
+        }
+      },
+      "narrationSegments": [],
+      "durationFrames": 1800
+    }
+  ]
+}
