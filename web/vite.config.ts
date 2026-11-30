@@ -37,6 +37,9 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: { contract: `${here}contract.html` },
+      output: {
+        manualChunks: { 'react-runtime': ['react', 'react-dom/client'] },
+      },
     },
   },
   server: {

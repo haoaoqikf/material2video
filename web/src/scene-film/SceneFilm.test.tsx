@@ -70,12 +70,19 @@ describe('通用作品合成层', () => {
     expect(wide).toContain(`font-size:${landscape.subtitle.fontSize}px`);
   });
 
-  it('字幕用不透明深色底板与白字，不读取作品配色', () => {
-    const wide = render(0, {width: 1920, height: 1080, subtitle: landscape.subtitle});
-    expect(wide).toContain(`background:${landscape.subtitle.plateColor}`);
-    expect(wide).toContain(`color:${landscape.subtitle.textColor}`);
-    expect(landscape.subtitle.plateColor).toBe('#0b0d12');
-    expect(landscape.subtitle.textColor).toBe('#ffffff');
+  it('采用当前字幕的柔光与字色，缺少柔光数据时使用画幅默认字色', () => {
+    const backing = {color: '#ece7dc', opacity: 0.65, background: 'light', textColor: '#20180f'};
+    const markup = render(0, {
+      subtitleCues: [{startFrame: 0, endFrame: 30, text: '第一句字幕', backing}],
+    });
+    expect(markup).toContain('radial-gradient(');
+    expect(markup).toContain(backing.color);
+    expect(markup).toContain(`opacity:${backing.opacity}`);
+    expect(markup).toContain(`color:${backing.textColor}`);
+
+    const fallback = render(0);
+    expect(fallback).toContain(`color:${landscape.subtitle.textColor}`);
+    expect(fallback).not.toContain('radial-gradient(');
   });
 
   it('合成直接采用准备样式中的作品字号，且不修改画幅默认值', () => {
