@@ -9,7 +9,6 @@ import pytest
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
-from m2v.core.delivery import outputs
 REPO = Path(__file__).resolve().parents[2]
 from m2v.core.project import create_project, load_project
 from m2v.production import samples

@@ -13,17 +13,17 @@
 
 | 依赖 | 版本 | 说明 |
 | --- | --- | --- |
-| Node.js | ≥ 20（本机实测 22.23.2） | Remotion 与 Vite 都要求 |
-| pnpm | ≥ 10 | 仓库用 pnpm；`node_modules/` 不入库，`pnpm-lock.yaml` 入库 |
+| Node.js | 22.12+（本机实测 22.23.2） | 供 Remotion 与 Vite 使用 |
+| pnpm | 10.15.0 | 使用随附的 `pnpm-lock.yaml` |
 
 首次执行：
 
 ```bash
 cd web
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
-`pnpm install` 之后不需要再手动批准构建脚本：`pnpm-workspace.yaml` 已把 `esbuild` 列进 `onlyBuiltDependencies`。首次 `remotion render` 会下载 Remotion 自带的 Chrome Headless Shell（约 113MB），这一步需要联网；装好之后渲染期完全离线。
+`package.json` 的 `pnpm.onlyBuiltDependencies` 已登记 `esbuild`。如使用参考渲染脚本，按当前 Remotion 安装提示准备对应的浏览器。
 
 ## 常用命令
 
@@ -65,14 +65,4 @@ node scripts/remotion-render.mjs --bundle <打包目录> --props <分镜> [--out
 
 ## 许可证
 
-| 依赖 | 许可 | 越界条件 |
-| --- | --- | --- |
-| Remotion | 个人与 ≤3 人公司**免费，可商用** | 4 人以上组织协作，或对外提供渲染服务（属「Remotion for Automators」，$0.01/render、$100/月下限）时须升级 |
-| `@remotion/animation-utils` | MIT | 随附许可证与版权声明 |
-| `d3-shape` | ISC | 随附许可证与版权声明 |
-| `perfect-freehand` | MIT | 随附许可证与版权声明 |
-| `svg-path-properties` | ISC | 随附许可证与版权声明 |
-| React / Tailwind / Vite | MIT | 随附许可证与版权声明 |
-| Inter、Noto Sans SC | SIL OFL 1.1 | 随附许可证、不得单独售卖字体、不得用保留字体名发布修改版；本项目不做修改 |
-
-Remotion 的免费额度按**组织规模与用途**判定，不按渲染量。个人内容生产落在免费范围内；一旦这个项目变成对外服务或多人协作，**升级许可是使用前提**。
+Remotion、前端依赖和字体的版本及许可见[第三方声明](../THIRD_PARTY_NOTICES.md)。

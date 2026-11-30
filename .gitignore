@@ -24,9 +24,7 @@ web/.remotion/
 # 历史代码场景生成目录与误在工作区根运行留下的派生产物：都不含源信息，忽略以防误提交。
 web/.gen/
 .gen/
-# 字体在构建前从 web/src/assets/fonts/ 同步到这里（唯一真源由
-# web/src/assets/fonts.json 声明），因此这是生成物：
-# 提交它等于让仓库里多出一份 18MB 的重复内容。
+# 构建前按 web/src/assets/fonts.json 从 fonts/files/ 同步字体到这里。
 web/public/fonts/
 
 # Secrets and local configuration
@@ -60,12 +58,11 @@ work/
 # 公共字体的许可文本仍入库。示例按作品类型分层。
 examples/*/*/assets/media/
 
-# 示例的合成音效同理：`assets/sound-recipe.json` 是生成配方（入库），
-# 生成的 wav 与按摘要索引的 `sound-sources.json` 是产物（不入库），
-# 用 `uv run m2v author sounds import --project <示例> --manifest assets/sound-recipe.json` 恢复。
+# 示例音效配方入库，生成的 WAV 和 sound-sources.json 按各例 README 恢复。
 examples/*/*/assets/sound/*
 !examples/*/*/assets/sound/*.py
 !examples/*/*/assets/sound/LICENSE.md
+!examples/*/*/assets/sound/recipe.json
 examples/*/*/assets/sound-sources.json
 
 # 字体二进制不入库：来源、摘要、许可与恢复目标见 fonts/registry.json，

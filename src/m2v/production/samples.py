@@ -10,7 +10,6 @@ from pathlib import Path
 from m2v.core.delivery import outputs
 from m2v.core.errors import M2VError
 from m2v.core import security
-from m2v.core.fingerprints import fingerprint
 from m2v.engine import design_sample
 from . import dependencies, issues, ledger, reuse
 from .model import VERSION as REVIEW_VERSION, fields, identifier, now, text

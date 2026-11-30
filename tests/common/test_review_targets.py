@@ -9,7 +9,7 @@ from m2v.core.delivery import outputs
 from m2v.core.errors import M2VError
 from m2v.production import dependencies, issues, ledger, reviews, samples, targets
 from m2v.production.storage import read
-from common.test_native_samples import native, pair  # noqa: F401
+from common.test_native_samples import native as native, pair
 from common.test_media_reviews import report
 
 

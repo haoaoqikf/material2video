@@ -8,8 +8,8 @@ from m2v.core.delivery import outputs
 from m2v.core.errors import M2VError
 from m2v.production import issues, ledger, reviews, samples
 from m2v.production.storage import read, write
-from common.test_media_reviews import work, request, report  # noqa: F401
-from common.test_native_samples import native, pair  # noqa: F401
+from common.test_media_reviews import request, report, work as work
+from common.test_native_samples import native as native, pair
 
 
 def test_old_request_and_mixed_keyframe_process_are_rejected(work):

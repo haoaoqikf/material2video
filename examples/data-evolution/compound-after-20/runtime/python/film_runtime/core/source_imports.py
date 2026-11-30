@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import re
-import json
 from pathlib import Path
 
 #: 引用写法。只认「会真的把另一个文件拉进构建」的那几种。

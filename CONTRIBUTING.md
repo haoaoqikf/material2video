@@ -17,7 +17,7 @@
 
 `restored` 层的用例需要先恢复不入库的二进制：字体用 `uv run python fonts/fetch.py`（缺下载地址的字体按 `fonts/registry.json` 自备摘要一致的文件），示例用各自 README 的 `pnpm install` 与素材恢复。恢复后再用 `uv run pytest --full` 跑全量。
 
-CI 按目录切十个作业并联，单片用 `pytest -n 1 --dist loadfile --timeout=60`，单次全量约一分多钟。需要真实 ffmpeg 编解码、真实 Node 会话或等待超时的用例不要放回默认层，否则会把 runner 的内存和时长顶穿。
+CI 将默认 Python 测试层分成十份并联。每份用 `pytest -n 1 --dist loadfile --timeout=60`，执行后上传该分片的 pytest 日志。另一个作业运行 Web 参考工程的类型检查与单元测试。需要真实媒体、浏览器或本地恢复资源的专项验证按改动范围执行。
 
 ## 提交与 OpenSpec
 
@@ -31,5 +31,5 @@ CI 按目录切十个作业并联，单片用 `pytest -n 1 --dist loadfile --tim
 
 1. 在 `develop` 完成正式发布验证，把版本说明写入 [`docs/release-notes/`](docs/release-notes/)，再通过 PR 合并到 `main`。
 2. 在已验证的 `main` 提交打版本 tag（例如 `v0.1.0`），再在 GitHub 用同一 tag 创建 Release，以仓库内对应文件作为 Release 正文。
-3. 在 GitHub 的 Pages 设置中选 GitHub Actions。[现有工作流](.github/workflows/pages.yml)在 `main` 收到涉及 `docs/site/` 的推送后自动部署；如果没有触发，手动运行该工作流并检查五个作品页。
+3. 按[作品集部署说明](docs/site/README.md#github-pages)确认 Pages 工作流及公开作品页。
 4. 维护者在仓库 About 填写简介、已验证的作品集地址和 topics，按[作品集维护说明](docs/site/README.md#重新生成展示资源)生成社交预览图，再到仓库设置上传。Pages 部署不会替换该图片设置。

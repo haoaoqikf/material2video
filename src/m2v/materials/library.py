@@ -5,12 +5,11 @@
 """
 from __future__ import annotations
 
-from pathlib import Path
-
 from .contracts import Artifact, fingerprint, utc_now
 from .errors import MaterialError
+from .scanning import scan_directory as scan_directory
 from .store import MaterialStore
-from .scanning import MAX_SCAN_FILES, scan_directory
+
 
 def stats(store: MaterialStore) -> dict:
     counts = {kind: store.connection.execute('SELECT count(*) FROM documents WHERE kind=?', (kind,)).fetchone()[0]

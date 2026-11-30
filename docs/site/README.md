@@ -24,4 +24,4 @@ python scripts/build-site-assets.py
 
 ## GitHub Pages
 
-[部署工作流](../../.github/workflows/pages.yml)直接上传 `docs/site`。在 GitHub 仓库的 Settings → Pages 中将发布来源选为 GitHub Actions。仓库 Settings 的 Social preview 区域可上传本地生成的 `outputs/social-preview.png`。
+在 GitHub 仓库的 Settings → Pages 中选择 GitHub Actions。合并到 `main` 时，`docs/site/` 或 [Pages 工作流](../../.github/workflows/pages.yml)有变动便会自动部署。也可以在 Actions 中选择 `main` 手动运行。部署后打开[公开作品集](https://haoaoqikf.github.io/material2video/)，检查首页、三个作品页及其中两段静音片段。

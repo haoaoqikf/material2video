@@ -1,17 +1,14 @@
 """统一素材许可与原生尺寸审计，不用三维贴图配额替代实际用途复核。"""
 from __future__ import annotations
 
-import argparse
-import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 from imageio_ffmpeg import get_ffmpeg_exe
 
 from film_runtime.core.errors import VideoError
-from film_runtime.core.project import _write_json, load_project
+from film_runtime.core.project import _write_json
 from film_runtime.core import media_policy
 
 ROLES = ("color", "normal", "roughness", "emissive", "ring", "alpha", "other")

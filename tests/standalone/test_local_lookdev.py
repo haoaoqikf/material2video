@@ -1,5 +1,4 @@
 """作品本地 lookdev 静帧的合成 props 与路径边界。"""
-from pathlib import Path
 
 import pytest
 

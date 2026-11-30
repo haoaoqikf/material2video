@@ -26,21 +26,13 @@ if str(REPO_ROOT / "src") not in sys.path:
 
 from m2v.core.errors import M2VError  # noqa: E402  依赖上面的 sys.path 处理
 
-START_MARK = "<!-- generated:type-catalog:start -->"
-END_MARK = "<!-- generated:type-catalog:end -->"
-
 README = "README.md"
 SKILL = ".agents/skills/material2video/SKILL.md"
 PLAN = "docs/PROJECT_PLAN.md"
 
 
-def _grouped_lines(catalog, render_entry, *, with_description: bool = False) -> list[str]:
-    """按目录顺序列出当前类型。"""
-    return [render_entry(entry) for entry in catalog.entries()]
-
-
 def _readme_lines(catalog) -> list[str]:
-    return _grouped_lines(catalog, lambda entry: f"- `{entry.name}`：{entry.summary}", with_description=True)
+    return [f"- `{entry.name}`：{entry.summary}" for entry in catalog.entries()]
 
 
 def _skill_lines(catalog) -> list[str]:
@@ -50,10 +42,10 @@ def _skill_lines(catalog) -> list[str]:
 
 
 def _plan_lines(catalog) -> list[str]:
-    return _grouped_lines(catalog, lambda entry: f"- `{entry.name}`：{entry.plan}", with_description=True)
+    return [f"- `{entry.name}`：{entry.plan}" for entry in catalog.entries()]
 
 
-#: （相对路径，渲染函数）。渲染结果先按类别登记顺序、再按类型登记顺序输出。
+#: （相对路径，渲染函数）。渲染结果按类型目录的登记顺序输出。
 TARGETS = ((README, _readme_lines), (SKILL, _skill_lines), (PLAN, _plan_lines))
 
 
@@ -111,11 +103,10 @@ def build_outputs(catalog=None, *, include_production=True) -> dict[str, str]:
         from m2v.type_system import catalog as catalog_module
 
         catalog = catalog_module.catalog()
-    entries = catalog
     outputs: dict[str, str] = {}
     for relative, render in TARGETS:
         text, _ = read_text(relative)
-        outputs[relative] = _inject(relative, text, render(entries))
+        outputs[relative] = _inject(relative, text, render(catalog))
     if include_production:
         text, _ = read_text(REVIEWS)
         outputs[REVIEWS] = _inject(REVIEWS, text, review_manifest_lines(), section='review-manifest')

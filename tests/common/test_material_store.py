@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-from pathlib import Path
 
 import pytest
 
@@ -146,7 +145,6 @@ def _indexed_video(store):
 
 
 def test_completed_index_records_bind_exact_immutable_artifact_set(tmp_path):
-    from m2v.materials.contracts import IndexRecord
     with MaterialStore(tmp_path) as store:
         _, index, record = _indexed_video(store)
         with pytest.raises(MaterialError, match='未完整发布'):

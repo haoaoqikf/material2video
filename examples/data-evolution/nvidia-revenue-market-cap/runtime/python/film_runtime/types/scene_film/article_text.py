@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from film_runtime.core.text import count_characters
+from film_runtime.core.text import count_characters as count_characters
 
 
 def extract_body(text: str) -> str:

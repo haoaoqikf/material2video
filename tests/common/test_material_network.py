@@ -6,7 +6,6 @@ import gzip
 import hashlib
 import io
 import json
-from pathlib import Path
 import socket
 import threading
 
@@ -14,7 +13,7 @@ import pytest
 
 from m2v.materials.errors import MaterialError
 from m2v.materials import network
-from m2v.materials.network import NetworkBudget, SafeHTTP, public_ip, public_url, resolve_public, validate_url
+from m2v.materials.network import NetworkBudget, SafeHTTP, public_ip, public_url, validate_url
 
 PUBLIC = "93.184.216.34"
 

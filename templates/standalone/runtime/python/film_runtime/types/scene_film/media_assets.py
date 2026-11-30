@@ -1,22 +1,19 @@
 """作品本地媒体登记、复制或下载、实测及摘要复核；渲染只使用已登记本地资源。"""
 from __future__ import annotations
 
-import argparse
 import json
 import logging
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from imageio_ffmpeg import get_ffmpeg_exe
 from film_runtime.core.errors import VideoError
-from film_runtime.core.project import _write_json, load_project, _local_reference
+from film_runtime.core.project import _write_json, _local_reference
 from film_runtime.core import security, media_policy
-from film_runtime.core import frames
 from film_runtime.engine import media_probe
 from film_runtime.core.media_policy import MEDIA_ROLES as ROLES
 from film_runtime.engine.http_transport import HttpTransport, MAX_DOWNLOAD_BYTES

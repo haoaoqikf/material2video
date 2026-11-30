@@ -1,5 +1,4 @@
 """作品内资源登记不能借父目录跳到作品外。"""
-from pathlib import Path
 
 import pytest
 

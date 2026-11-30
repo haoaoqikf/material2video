@@ -1,6 +1,5 @@
 """三类初始化生成完整、无开发机依赖的作品。"""
 import json
-from pathlib import Path
 
 import pytest
 
@@ -50,7 +49,7 @@ def test_template_inventory_excludes_binaries_caches_and_links():
 
 
 def test_explicit_init_location_does_not_require_type_in_parent_directory(tmp_path):
-    from m2v import cli, commands
+    from m2v import cli
     root = tmp_path / 'videos' / 'renamed folder'
     assert cli.main(['init', '--type', 'text-motion', '--project', str(root)]) == 0
     assert load_project(root)[1]['type'] == 'text-motion'

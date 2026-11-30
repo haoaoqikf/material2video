@@ -1,5 +1,4 @@
 """真实委托进程必须隔离环境，并回收超时、取消及正常退出后的后代。"""
-import json
 import os
 from pathlib import Path
 import sys

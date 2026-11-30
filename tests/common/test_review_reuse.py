@@ -9,8 +9,8 @@ from m2v.core.delivery import outputs, digest
 from m2v.core.errors import M2VError
 from m2v.production import cli, dependencies, issues, ledger, reviews, reuse, samples, storage
 from m2v.production.storage import read, write
-from common.test_media_reviews import work, report, request
-from common.test_native_samples import native, pair
+from common.test_media_reviews import report, request, work as work
+from common.test_native_samples import native as native, pair
 
 
 def generic_pair(work, *, verdict='pass', who='first'):
