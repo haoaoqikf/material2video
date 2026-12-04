@@ -222,7 +222,7 @@ function useMediaAsset(id: string) {
 {"version":9,"schemaVersion":9,"fps":30,"width":1920,"height":1080,"title":"反馈帮助改进","input":{"kind":"article"},"targetSeconds":60,"scenes":[{"id":"opening","template":"code","content":{"title":"开场","entry":"scenes/opening.tsx"},"narrationSegments":[{"id":"line","text":"观察结果，根据反馈修正下一次的做法。"}]}]}
 ```
 
-完整示例：[复利 40 年](../../../../examples/data-evolution/compound-after-20/storyboard.json)、
+完整示例：[中日韩人均国民收入](../../../../examples/data-evolution/china-japan-korea-gni-per-capita/storyboard.json)、
 [太阳系之旅](../../../../examples/spatial-3d/solar-system-journey/storyboard.json)。当前规格见
 [three-video-types](../../../../openspec/specs/three-video-types/spec.md)。
 

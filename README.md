@@ -12,10 +12,10 @@
 
 | 三维空间 | 数据演化 |
 | :---: | :---: |
-| [![侧面展开的金色土星环][solar-frame]][video-solar-system-journey] | [![描绘复利的金色柱形图][compound-frame]][video-compound-after-20] |
-| **[太阳系之旅][video-solar-system-journey]** · [源码][solar-source] | **[复利 40 年][video-compound-after-20]** · [源码][compound-source] |
+| [![侧面展开的金色土星环][solar-frame]][video-solar-system-journey] | 1980–2025 年三国同轴比较 · 15 秒横屏 |
+| **[太阳系之旅][video-solar-system-journey]** · [源码][solar-source] | **[中日韩人均国民收入][work-gni-per-capita]** · [源码][gni-source] |
 
-点封面可观看 9 秒静音片段。也可以查看[英伟达营收与市值的竖屏示例][work-nvidia-revenue-market-cap]，沿同一条日期轴对照两组数据。
+点土星封面可观看 9 秒静音片段。也可以查看[英伟达营收与市值的竖屏示例][work-nvidia-revenue-market-cap]，沿同一条日期轴对照两组数据。
 
 三部示例均提供分镜、场景源码和本地导出说明。[示例工程与复现步骤](examples/README.md)
 
@@ -113,9 +113,8 @@ Remotion 独立授权，其他另有许可标注的内容沿用各自声明。
 
 [repository]: https://github.com/haoaoqikf/material2video
 [solar-frame]: docs/site/assets/hero.jpg
-[compound-frame]: docs/site/assets/poster-compound.jpg
 [solar-source]: examples/spatial-3d/solar-system-journey/README.md
-[compound-source]: examples/data-evolution/compound-after-20/README.md
-[video-compound-after-20]: https://haoaoqikf.github.io/material2video/work-compound.html
+[gni-source]: examples/data-evolution/china-japan-korea-gni-per-capita/README.md
+[work-gni-per-capita]: https://haoaoqikf.github.io/material2video/work-gni.html
 [work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "examples"
 TYPE_EXAMPLES: dict[str, tuple[str, ...]] = {
     "text-motion": (),
-    "data-evolution": ("compound-after-20", "nvidia-revenue-market-cap"),
+    "data-evolution": ("china-japan-korea-gni-per-capita", "nvidia-revenue-market-cap"),
     "spatial-3d": ("solar-system-journey",),
 }
 EXAMPLE_PATHS: dict[str, Path] = {

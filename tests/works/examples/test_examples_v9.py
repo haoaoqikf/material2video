@@ -50,6 +50,4 @@ def test_example_materials_and_scene_imports(slug, tmp_path):
 @pytest.mark.parametrize("slug", sorted(EXAMPLE_PATHS))
 def test_restored_example_validates(slug):
     root = EXAMPLE_PATHS[slug]
-    if slug == "compound-after-20" and not (root / "models/qwen3-tts/registry.json").is_file():
-        pytest.skip("需先按示例 README 恢复使用者本地提供的原音色")
     assert main(["validate", "--project", str(root)]) == 0

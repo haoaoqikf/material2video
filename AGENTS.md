@@ -60,7 +60,7 @@
   由 `fonts/fetch.py` 恢复并校验；许可文本仍入库。字体缺失时构建、准备与渲染明确失败并提示
   恢复，不得静默回退到系统字体。
 - **示例集合固定**：仓库 `examples/<type>/<slug>/` 保留三部示例：
-  `data-evolution/compound-after-20`、
+  `data-evolution/china-japan-korea-gni-per-capita`、
   `data-evolution/nvidia-revenue-market-cap`、
   `spatial-3d/solar-system-journey`。
   新增或替换示例须同步名单、测试与文档。只有跨作品复用的能力进入共享 SDK；示例专属画面留在示例内。

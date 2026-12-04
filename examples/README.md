@@ -4,7 +4,7 @@
 
 | 类型 | 示例 |
 |---|---|
-| 数据演化 `data-evolution` | [compound-after-20](data-evolution/compound-after-20/README.md)（38.7 秒，本地恢复原克隆音色）、[nvidia-revenue-market-cap](data-evolution/nvidia-revenue-market-cap/README.md)（60 秒，静音竖屏双图表） |
+| 数据演化 `data-evolution` | [中日韩人均国民收入](data-evolution/china-japan-korea-gni-per-capita/README.md)（15 秒，横屏三国同轴比较）、[nvidia-revenue-market-cap](data-evolution/nvidia-revenue-market-cap/README.md)（60 秒，静音竖屏双图表） |
 | 三维空间 `spatial-3d` | [solar-system-journey](spatial-3d/solar-system-journey/README.md)（120秒连续旅程编排） |
 
 先按各示例 README 安装依赖并恢复素材与字体，然后在作品目录直接运行：
@@ -20,7 +20,7 @@ pnpm run preview --limit-frames 30
 pnpm run render
 ```
 
-《复利 40 年》还需安装 `qwen3-tts` 可选依赖，在 `setup` 前恢复本地音色，按[该例 README](data-evolution/compound-after-20/README.md)执行。字体由各作品的 `uv run python fonts/fetch.py` 恢复，已有文件摘要不一致时拒绝覆盖。主项目入口可委托同一本地实现，例如 `uv run m2v render --project examples/spatial-3d/solar-system-journey`。
+字体由各作品的 `uv run python fonts/fetch.py` 恢复，已有文件摘要不一致时拒绝覆盖。主项目入口可委托同一本地实现，例如 `uv run m2v render --project examples/spatial-3d/solar-system-journey`。
 
 ## 维护示例的运行时
 
@@ -28,7 +28,7 @@ pnpm run render
 
 | 示例 | 同步时需核对的差异（忽略换行符） |
 |---|---|
-| 复利 40 年 | `types/scene_film/code_scenes/capture.py` 为路径追踪场景设置了更长的浏览器导航超时。 |
+| 中日韩人均国民收入 | 三国时间轴、共用柱图与冻结数据在示例内维护。 |
 | 英伟达｜上市以来的营收与市值 | Python 运行时与模板一致。图表、时间模型和数据重建脚本在示例内维护。 |
 | 太阳系之旅 | `cli.py`、`core/assets.py`、`core/fonts.py`、`engine/` 下的音频、节奏、字幕和 TTS，以及 `types/scene_film/explainer.py`、`explainer_prepare.py` 带有本地实现差异。该例的旁白路径只携带自身使用的后端，未携带 Kokoro 与 Qwen3-TTS 模块。 |
 
@@ -38,7 +38,7 @@ pnpm run render
 
 | 场景 | 预期操作与可观察结果 |
 |---|---|
-| 为 `data-evolution/compound-after-20` 调整年柱生长 | 核对柱脚零线、年份错峰与读数时机，对比代表性过程，并检查第三幕终态到第四幕起态的柱体身份与位置 |
+| 为 `data-evolution/china-japan-korea-gni-per-capita` 调整年份推进 | 核对三国使用同一年份与尺度、纵轴只升不降，以及起止停留的数值 |
 | 为 `data-evolution/nvidia-revenue-market-cap` 调整一次拉远 | 核对两个图共享日期轴、当前读数与图形同步、视野拉远后可辨认历史峰谷 |
 | 为 `spatial-3d/solar-system-journey` 改空间表现 | 拆解实际参考的尺度、光向、镜头和主体层次，在正式链路验证代表画面及相机过程；准确的模型数据不自动证明美术效果 |
 

@@ -1,0 +1,29 @@
+{
+  "version": 9,
+  "schemaVersion": 9,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "title": "中日韩人均国民收入 1980–2025",
+  "input": {
+    "kind": "topic",
+    "topic": "中日韩人均国民收入 1980–2025"
+  },
+  "targetSeconds": 15,
+  "scenes": [
+    {
+      "id": "film",
+      "template": "code",
+      "content": {
+        "title": "中日韩人均国民收入",
+        "entry": "scenes/gni-film.tsx",
+        "props": {}
+      },
+      "narrationSegments": [],
+      "keywords": [
+        "人均国民收入"
+      ],
+      "durationFrames": 450
+    }
+  ]
+}

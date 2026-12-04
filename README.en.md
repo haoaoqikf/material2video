@@ -12,10 +12,10 @@
 
 | Spatial 3D | Data evolution |
 | :---: | :---: |
-| [![Saturn's golden rings opening into view][solar-frame]][video-solar-system-journey] | [![Gold bars visualizing compound interest][compound-frame]][video-compound-after-20] |
-| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[40 Years of Compound Interest][video-compound-after-20]** · [Source][compound-source] |
+| [![Saturn's golden rings opening into view][solar-frame]][video-solar-system-journey] | 1980–2025 on a shared timeline · 15 seconds, landscape |
+| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[GNI per Capita in China, Japan, and Korea][work-gni-per-capita]** · [Source][gni-source] |
 
-Select either cover to watch a nine-second silent clip. Explore the [portrait-format NVIDIA example][work-nvidia-revenue-market-cap] to see revenue and market cap on a shared timeline.
+Select the Saturn cover to watch a nine-second silent clip. Explore the [portrait-format NVIDIA example][work-nvidia-revenue-market-cap] to see revenue and market cap on a shared timeline.
 
 All three examples include storyboards, scene source, and local export steps. [Example projects and reproduction guide](examples/README.md)
 
@@ -70,9 +70,8 @@ See the [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies, fonts, m
 
 [repository]: https://github.com/haoaoqikf/material2video
 [solar-frame]: docs/site/assets/hero.jpg
-[compound-frame]: docs/site/assets/poster-compound.jpg
 [solar-source]: examples/spatial-3d/solar-system-journey/README.md
-[compound-source]: examples/data-evolution/compound-after-20/README.md
-[video-compound-after-20]: https://haoaoqikf.github.io/material2video/work-compound.html
+[gni-source]: examples/data-evolution/china-japan-korea-gni-per-capita/README.md
+[work-gni-per-capita]: https://haoaoqikf.github.io/material2video/work-gni.html
 [work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html
