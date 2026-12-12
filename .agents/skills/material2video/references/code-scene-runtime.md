@@ -288,9 +288,9 @@ pure 场景必须通过两道闸门：
 
 WebGPU 使用 `RectAreaLight` 时，按 [Three 官方说明](https://threejs.org/docs/pages/RectAreaLight.html) 初始化 `RectAreaLightTexturesLib` 并调用 `RectAreaLightNode.setLTC()`；路径追踪仍可能经过栅格预览或辅助缓冲，不能忽略这些路径的控制台错误。变形几何在送入 BVH 前检查有限坐标，浮点挤出端点先夹紧再做分数次幂；GPU 积分与最终输出完成后再 `ready()`。以上为现有确定性与资源就绪语义的适配注意事项，具体美术和平台范围仍逐场验证。
 
-### 结构化来源
+### 本地数据
 
-分镜 `sources` 与幕内 `content.sourceIds` 在准备阶段校验。画面从 `../src/code-scene/sources` 引入 `FinancialSeriesScene`、`ConstructionScene`、`VehicleScene`，或用同一模块的 `useSceneSource(id)` 读取本幕已准备的数据。来源文件和计算实现进入准备指纹。未声明的 ID 与旧 `m2v/style` 导入明确拒绝。
+场景用相对路径导入作品内的数据快照，例如 [GNI 场景](../../../../examples/data-evolution/china-japan-korea-gni-per-capita/scenes/gni-view.tsx)从同目录读取 JSON。数据文件与绘制实现随场景进入准备指纹，登记的媒体继续通过 `useMediaAsset` 读取。
 
 ## 运动实现约定
 
@@ -339,7 +339,7 @@ WebGPU 使用 `RectAreaLight` 时，按 [Three 官方说明](https://threejs.org
 
 ### 共享动效组件
 
-从已采用的参考开始核对。可用 [`arcPath`](../../../../web/src/code-scene/motion-components/gauge.tsx) 绘制仪表弧线，或用 [CSS 变换](../../../../web/src/code-scene/motion-components/styles.ts) 组织章节与字幕之外的画面。金融来源参考使用 [曲线几何](../../../../web/src/code-scene/chart-geometry.ts)。图示、公式、图标与合成转场见[表达组件与转场](visual-components.md)。
+从已采用的参考开始核对。可用 [`arcPath`](../../../../web/src/code-scene/motion-components/gauge.tsx) 绘制仪表弧线，用 [CSS 变换](../../../../web/src/code-scene/motion-components/styles.ts) 组织章节与字幕之外的画面，或用[曲线几何](../../../../web/src/code-scene/chart-geometry.ts)绘制图表与图示。图示、公式、图标与合成转场见[表达组件与转场](visual-components.md)。
 
 - SVG 轴线、标注、路径显示范围和时间轴由作品按实际图形与数据组织。相互比较的元素应共用坐标与数据映射。
 - 排版在采用的字体就绪后核对，按作品实际文字验证中文断行、长标签和手机尺寸表现。
@@ -430,8 +430,6 @@ frame.layer({alpha: progress, at: [x, y], rotate: angle, scale: 1.2}, layer => {
 离屏层保持实际变换、裁剪与合成；边界、遮挡与可读性通过当前媒体复核。逻辑尺寸和采集密度自动匹配，包括 2 倍采集。
 
 `painter.keyframeAt([{at, value}, ...], time, mode?)` 为任意有限数值提供纯求值；`mode` 支持 `linear`、`hold` 和非均匀时间 Catmull-Rom `smooth`。关键帧至少一项且时间严格递增，非法值明确失败；首尾之外保持端点。平滑曲线不夹断过冲，有限量值由调用方显式约束。相机仍使用专用 `cameraAt`，不要把相机尺度换成线性数值曲线。
-
-开发用能力货架在仓库根目录的 `web/gallery.html`：运行 `pnpm -C web dev` 后打开 `http://localhost:5178/gallery.html`。它展示真实 painter API、相机、轨道与固定种子模拟，提供播放/暂停、进度拖动、复位和最小调用代码；Vite 正式构建只含 `contract.html`，货架不会进入生产包。
 
 ### 讲解机制与已有能力的映射
 

@@ -79,7 +79,7 @@ def test_cleanup_rejects_external_protection_before_deleting_files(tmp_path: Pat
     assert failures and old.is_file() and current.is_file()
 
 
-def test_financial_cleanup_can_preserve_bound_preview(tmp_path: Path) -> None:
+def test_cleanup_can_preserve_bound_preview(tmp_path: Path) -> None:
     outputs = tmp_path / "outputs"
     outputs.mkdir()
     current = outputs / "final.mp4"

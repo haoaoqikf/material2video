@@ -10,7 +10,7 @@ import re
 import threading
 
 from m2v.core.errors import M2VError
-from m2v.core.project import load_current_prepared
+from m2v.core.project import _local_reference, load_current_prepared
 from .protocol import command
 from .process import run
 
@@ -42,11 +42,35 @@ def read_json(path: Path) -> dict:
     return value
 
 
+def _reject_retired_storyboard_sources(root: Path, project: dict) -> None:
+    reference = project.get('materials', {}).get('storyboard')
+    if reference is None:
+        return
+    path = _local_reference(root, reference)
+    try:
+        storyboard = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return  # 作品入口负责报告分镜的读取和格式错误。
+    if not isinstance(storyboard, dict):
+        return
+    if 'sources' in storyboard:
+        raise M2VError('storyboard.sources 已退役，请改用作品内数据导入')
+    scenes = storyboard.get('scenes')
+    if not isinstance(scenes, list):
+        return
+    for index, scene in enumerate(scenes):
+        content = scene.get('content') if isinstance(scene, dict) else None
+        if isinstance(content, dict) and 'sourceIds' in content:
+            raise M2VError(f'storyboard.scenes[{index}].content.sourceIds 已退役，请改用作品内数据导入')
+
+
 def _execute(root: Path, project: dict, action: str, arguments: list[str] | None = None, *,
              timeout: float = 3600, cancelled: threading.Event | None = None) -> tuple[dict, dict | None]:
     if action not in STATES:
         raise M2VError(f'不支持的作品委托命令：{action}')
     argv = command(root, project, required=True)
+    if action != 'setup':
+        _reject_retired_storyboard_sources(root, project)
     messages = []
     tail = deque(maxlen=20)
 

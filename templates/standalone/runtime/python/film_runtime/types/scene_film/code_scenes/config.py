@@ -130,7 +130,7 @@ def scene_config(scene: dict, frame: dict, media: dict, *, fps: int = DEFAULT_FP
               "subtitleSafeArea": frame["subtitle"]["safeArea"],
               "segmentWindows": {key: {name: value - scene["startFrame"] for name, value in window.items()}
                                  for key, window in scene["segmentWindows"].items()},
-              "media": media, "sources": scene["content"].get("preparedSources", {})}
+              "media": media}
     if settings["timebase"] == "global":
         start = scene.get("startFrame", 0)
         duration = scene["durationInFrames"]

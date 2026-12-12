@@ -10,7 +10,7 @@ videos/<type>/<slug>/
 ├── storyboard.json           # v9；三类共用
 ├── scenes/                   # 本作品 TSX 入口及专属画面组件
 ├── article.md                # input.kind=article 时的源文
-├── assets/                   # 登记媒体、声音和结构化来源文件
+├── assets/                   # 登记媒体、声音和作品本地资源
 └── outputs/
     ├── prepared.json         # contractVersion 3 的当前准备记录
     ├── previews/video.mp4    # 可选短预演

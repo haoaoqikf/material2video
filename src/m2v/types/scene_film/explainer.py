@@ -122,7 +122,7 @@ def validate(data: dict, root: Path, project: dict | None = None) -> dict:
                 if part_index == len(parts) - 1 and hold:
                     fail(f"{path}.narrationSegments[{part_index}].holdFrames",
                          "最后一段不能声明段间留白；收尾请使用 tailFrames")
-        content = obj(scene.get("content"), path + ".content", {"title", "entry", "props", "sourceIds"})
+        content = obj(scene.get("content"), path + ".content", {"title", "entry", "props"})
         if "title" in content:
             text(content.get("title"), path + ".content.title")
         props = content.get("props", {})
@@ -162,8 +162,6 @@ def validate(data: dict, root: Path, project: dict | None = None) -> dict:
                 fail(path + ".content.props.shots", f"重复镜头 ID：{shot['id']}")
             shot_ids.add(shot["id"])
             all_shots.append(shot)
-    from . import sources
-    sources.validate(root, data, (project or {}).get("type", ""))
     soundtrack.validate(data, root)
     return data
 

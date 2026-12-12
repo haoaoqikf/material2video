@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -12,11 +13,12 @@ import pytest
 from m2v.core.errors import M2VError
 from film_runtime.core.errors import VideoError
 from m2v.core.project import load_current_prepared, load_project
+from m2v.standalone import executor
 from m2v.types.scene_film import adapter, explainer
 from film_runtime.types.scene_film import code_scenes
 from film_runtime.types.scene_film.code_scenes import workspace
 from helpers.scene_film import (
-    SOURCE, board, code_scene, fake_tts, prepare_build, project, requires_node,
+    ENTRY, SOURCE, board, code_scene, fake_tts, prepare_build, project, requires_node,
     scene_page, scene_root, write_source,
 )
 
@@ -169,24 +171,32 @@ def test_build_rejects_unapproved_imports(tmp_path, source, match):
 
 @pytest.mark.slow
 @requires_node
-def test_prepare_records_code_scene_and_reuses_the_accepted_clip(tmp_path, monkeypatch, chromium_ready):
+def test_prepare_records_code_scene_and_reuses_the_accepted_clip(tmp_path, chromium_ready):
     """准备录制真实片段；重复准备复用缓存，源码变化让旧准备失效。"""
-    root, manifest = project(tmp_path, storyboard(code_scene(durationFrames=30)))
-    write_source(root, "scenes/demo.tsx")
-    fake_tts(monkeypatch)
+    pnpm = shutil.which("pnpm")
+    if pnpm is None:
+        pytest.skip("需要 pnpm 安装临时作品的本地依赖")
+    root, manifest = project(tmp_path, storyboard(code_scene(entry=ENTRY, durationFrames=30)))
+    subprocess.run([pnpm, "install", "--frozen-lockfile"], cwd=root, check=True, timeout=120)
+
+    def materialize():
+        result = executor.execute(root, manifest, "materialize")
+        return executor.read_json(root / result["path"])
+
     prepared = adapter.prepare(root, manifest)
     assert not (root / "outputs/code-cache").exists()
-    prepared = code_scenes.materialize(root, prepared, 0, prepared["durationInFrames"])
-    relative = prepared["props"]["compiledScenes"][-1]["mediaPath"]
+    relative = materialize()["props"]["compiledScenes"][-1]["mediaPath"]
     clip = root / relative
     assert clip.is_file() and clip.parent.name == "code-cache"
     assert "file:" + relative not in prepared["inputs"]
-    assert recorded(root, manifest)["props"]["compiledScenes"][-1]["mediaPath"] == relative
+    assert materialize()["props"]["compiledScenes"][-1]["mediaPath"] == relative
     assert len(list((root / "outputs/code-cache").glob("*.mp4"))) == 1
-    write_source(root, "scenes/demo.tsx", SOURCE + "// 变化\n")
-    with pytest.raises(VideoError, match="文件已变化"):
+    entry = root / ENTRY
+    entry.write_text(entry.read_text(encoding="utf-8") + "\n// 变化\n", encoding="utf-8")
+    with pytest.raises(M2VError, match="文件已变化"):
         load_current_prepared(root, manifest)
-    assert recorded(root, manifest)["props"]["compiledScenes"][-1]["mediaPath"] != relative
+    adapter.prepare(root, manifest)
+    assert materialize()["props"]["compiledScenes"][-1]["mediaPath"] != relative
     assert len(list((root / "outputs/code-cache").glob("*.mp4"))) == 2
 
 

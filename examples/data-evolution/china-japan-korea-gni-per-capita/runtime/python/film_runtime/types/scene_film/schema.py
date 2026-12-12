@@ -37,5 +37,4 @@ class Storyboard(StrictModel):
     input: Any = None
     targetSeconds: Any = None
     soundtrack: Any = None
-    sources: Any = None
     scenes: list[Scene]

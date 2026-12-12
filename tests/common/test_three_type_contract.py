@@ -84,7 +84,8 @@ def test_old_project_storyboard_style_and_prepared_are_rejected(tmp_path):
 
 
 def test_removed_commands_are_not_registered(capsys):
-    for command in (["general"], ["styles"], ["migrate"], ["relocate"], ["financial"], ["author", "sounds", "import"]):
+    for command in (["general"], ["styles"], ["migrate"], ["relocate"], ["financial"],
+                    ["data", "financial-plan"], ["author", "sounds", "import"]):
         with pytest.raises(SystemExit):
             main(command)
         assert "invalid choice" in capsys.readouterr().err

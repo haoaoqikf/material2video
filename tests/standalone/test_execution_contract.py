@@ -59,21 +59,34 @@ def test_material_reference_cannot_escape_project(tmp_path):
         load_project(root)
 
 
-def test_adopted_source_module_must_exist_in_the_project(tmp_path):
-    """基础模板不预装业务来源；声明来源但缺本地模块时明确失败。"""
-    import pytest
-    from film_runtime.core.errors import VideoError
-    from film_runtime.types.scene_film import sources
+@pytest.mark.parametrize('field', ['sources', 'sourceIds'])
+def test_retired_storyboard_source_fields_are_rejected(tmp_path, field):
+    from film_runtime.types.scene_film import explainer as runtime
+    from m2v.cli import main
+    from m2v.core.errors import M2VError
+    from m2v.standalone import executor
+    from m2v.standalone.scaffold import create
+    from m2v.types.scene_film import explainer
 
     root = tmp_path / 'project'
-    root.mkdir()
-    for name in ('request.json', 'prices.json', 'plan.json'):
-        (root / name).write_text('{}', encoding='utf-8')
-    board = {'sources': {'finance': {'kind': 'financial-series', 'files': {
-        'request': 'request.json', 'prices': 'prices.json', 'plan': 'plan.json'}}},
-        'scenes': [{'id': 'a', 'content': {'sourceIds': ['finance']}}]}
-    with pytest.raises(VideoError, match='尚未采用financial-series'):
-        sources.prepare(root, board, 'data-evolution')
+    manifest_path = create(root, 'data-evolution')
+    project = json.loads(manifest_path.read_text(encoding='utf-8'))
+    board = json.loads((root / project['materials']['storyboard']).read_text(encoding='utf-8'))
+    if field == 'sources':
+        board['sources'] = {}
+    else:
+        board['scenes'][0]['content']['sourceIds'] = []
+
+    with pytest.raises(M2VError, match=field):
+        explainer.validate(board, root, project)
+    with pytest.raises(VideoError, match=field):
+        runtime.validate(board, root, project)
+
+    (root / project['materials']['storyboard']).write_text(json.dumps(board), encoding='utf-8')
+    with pytest.raises(M2VError, match=field):
+        executor.execute(root, project, 'validate')
+    assert main(['validate', '--project', str(root)]) == 1
+    assert not (root / 'outputs/prepared.json').exists()
 
 
 @pytest.mark.parametrize('argv', [

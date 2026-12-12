@@ -22,12 +22,9 @@
 
 旧类型名、`project.style`、project v1/v2、分镜 v8 及旧准备记录明确拒绝。升级后的材料需重新编排并重新准备；没有兼容入口或迁移命令，旧实现从 Git 历史追溯。
 
-### 按需采用结构化来源
+### 作品本地数据
 
-分镜实际使用 `sources` 时，随作品携带准备模块、数据快照和绘制实现，幕内以 `content.sourceIds` 选择来源。[分镜的来源契约](../../.agents/skills/material2video/references/storyboard-schema.md#结构化来源v9)规定文件与帧绑定边界。
-
-- 金融序列项目可用 `m2v data financial-plan` 编排计划，入口要求恰好声明一个 `financial-series` 来源。详见[金融来源](../../.agents/skills/material2video/references/financial-timeseries-video.md)。
-- 三维作品按采用的来源查[建筑构件与步骤](../../.agents/skills/material2video/references/building-construction-video.md)或[车辆模型与镜头](../../.agents/skills/material2video/references/vehicle-showcase-video.md)。
+数据快照随作品保存，场景用相对路径导入。取数脚本和数据口径也归作品，准备与渲染读取已保存的本地数据。声明方式及退役字段见[分镜契约](../../.agents/skills/material2video/references/storyboard-schema.md#本地数据与资源)。
 
 ## 恢复与运行
 
@@ -47,6 +44,6 @@ uv run m2v preview --project videos/text-motion/demo --limit-frames 30
 
 ## 命令与维护
 
-运行 `uv run m2v --help` 查看入口与参数。类型目录通过 `m2v types` 查询；制作辅助操作使用 `m2v author`，金融来源计划使用 `m2v data financial-plan`。旧命令不保留别名。
+运行 `uv run m2v --help` 查看入口与参数。用 `m2v types` 查询类型目录，用 `m2v author` 执行制作辅助操作。
 
 日常验证只跑受影响的测试与真实媒体节点；正式全量回归仅在用户明确要求或人工发布验证时执行。文档投影可用 `uv run python .agents/skills/material2video/scripts/sync_docs.py --check` 检查。

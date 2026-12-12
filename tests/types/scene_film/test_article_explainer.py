@@ -9,7 +9,9 @@ from m2v.core import frames
 from m2v.types.scene_film import adapter, explainer, explainer_review as review
 from film_runtime.types.scene_film import explainer_prepare as prepare
 
-from helpers.scene_film import ENTRY, WEB, board, fake_record, fake_tts, project, scene, scene_root
+from helpers.scene_film import (
+    ENTRY, WEB, bind_fixture_implementation, board, fake_record, fake_tts, project, scene, scene_root,
+)
 
 # 这些用例需要恢复不入库的字体或示例媒体，默认排除；本地用 --full 运行。
 pytestmark = pytest.mark.restored
@@ -210,9 +212,10 @@ def test_prepare_binds_frame_subtitle_and_media(tmp_path, monkeypatch, size, fon
     root, manifest = project(tmp_path, data)
     if font_size is not None:
         manifest["output"]["subtitle"] = {"fontSize": font_size}
+    bind_fixture_implementation(root, monkeypatch)
     fake_tts(monkeypatch)
     calls = fake_record(monkeypatch)
-    result = adapter.prepare(root, manifest)
+    result = prepare.prepare(root, manifest)
     expected = frames.spec(*size)["subtitle"]
     if font_size is not None:
         expected["fontSize"] = font_size
