@@ -13,7 +13,7 @@
 | Spatial 3D | Data evolution |
 | :---: | :---: |
 | [![Saturn's golden rings opening into view][solar-frame]][video-solar-system-journey] | 1980–2025 on a shared timeline · 15 seconds, landscape |
-| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[GNI per Capita in China, Japan, and Korea][work-gni-per-capita]** · [Source][gni-source] |
+| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[GDP per Capita in China, the US, and Russia][gdp-source]** |
 
 Select the Saturn cover to watch a nine-second silent clip. Explore the [portrait-format NVIDIA example][work-nvidia-revenue-market-cap] to see revenue and market cap on a shared timeline.
 
@@ -73,7 +73,6 @@ See the [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies, fonts, m
 [repository]: https://github.com/haoaoqikf/material2video
 [solar-frame]: docs/site/assets/hero.jpg
 [solar-source]: examples/spatial-3d/solar-system-journey/README.md
-[gni-source]: examples/data-evolution/china-japan-korea-gni-per-capita/README.md
-[work-gni-per-capita]: https://haoaoqikf.github.io/material2video/work-gni.html
+[gdp-source]: examples/data-evolution/china-us-russia-gdp-per-capita-glass/README.md
 [work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html

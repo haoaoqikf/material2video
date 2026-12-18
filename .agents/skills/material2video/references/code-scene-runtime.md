@@ -290,7 +290,7 @@ WebGPU 使用 `RectAreaLight` 时，按 [Three 官方说明](https://threejs.org
 
 ### 本地数据
 
-场景用相对路径导入作品内的数据快照，例如 [GNI 场景](../../../../examples/data-evolution/china-japan-korea-gni-per-capita/scenes/gni-view.tsx)从同目录读取 JSON。数据文件与绘制实现随场景进入准备指纹，登记的媒体继续通过 `useMediaAsset` 读取。
+场景用相对路径导入作品内的数据快照，例如 [中美俄人均 GDP 场景模型](../../../../examples/data-evolution/china-us-russia-gdp-per-capita-glass/scenes/gdp-model.ts)从同目录读取 JSON。数据文件与绘制实现随场景进入准备指纹，登记的媒体继续通过 `useMediaAsset` 读取。
 
 ## 运动实现约定
 

@@ -13,7 +13,7 @@
 | 三维空间 | 数据演化 |
 | :---: | :---: |
 | [![侧面展开的金色土星环][solar-frame]][video-solar-system-journey] | 1980–2025 年三国同轴比较 · 15 秒横屏 |
-| **[太阳系之旅][video-solar-system-journey]** · [源码][solar-source] | **[中日韩人均国民收入][work-gni-per-capita]** · [源码][gni-source] |
+| **[太阳系之旅][video-solar-system-journey]** · [源码][solar-source] | **[中美俄人均GDP][gdp-source]** |
 
 点土星封面可观看 9 秒静音片段。也可以查看[英伟达营收与市值的竖屏示例][work-nvidia-revenue-market-cap]，沿同一条日期轴对照两组数据。
 
@@ -116,7 +116,6 @@ Remotion 独立授权，其他另有许可标注的内容沿用各自声明。
 [repository]: https://github.com/haoaoqikf/material2video
 [solar-frame]: docs/site/assets/hero.jpg
 [solar-source]: examples/spatial-3d/solar-system-journey/README.md
-[gni-source]: examples/data-evolution/china-japan-korea-gni-per-capita/README.md
-[work-gni-per-capita]: https://haoaoqikf.github.io/material2video/work-gni.html
+[gdp-source]: examples/data-evolution/china-us-russia-gdp-per-capita-glass/README.md
 [work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html

@@ -1,0 +1,738 @@
+[
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2025",
+    "value": 17546.609375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2024",
+    "value": 14961.8974609375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2023",
+    "value": 13986.9951171875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2022",
+    "value": 15625.6328125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2021",
+    "value": 12425.029296875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2020",
+    "value": 10108.3271484375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2019",
+    "value": 11447.701171875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2018",
+    "value": 11211.8876953125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2017",
+    "value": 10658.9130859375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2016",
+    "value": 8663.158203125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2015",
+    "value": 9277.7138671875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2014",
+    "value": 14055.47265625,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2013",
+    "value": 15941.4482421875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2012",
+    "value": 15401.8515625,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2011",
+    "value": 14305.33203125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2010",
+    "value": 10674.990234375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2009",
+    "value": 8562.82421875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2008",
+    "value": 11635.2841796875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2007",
+    "value": 9101.2392578125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2006",
+    "value": 6920.19970703125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2005",
+    "value": 5323.455078125,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2004",
+    "value": 4102.36474609375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2003",
+    "value": 2975.123046875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2002",
+    "value": 2377.52954101563,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2001",
+    "value": 2100.3525390625,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "2000",
+    "value": 1771.59411621094,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1999",
+    "value": 1330.75720214844,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1998",
+    "value": 1834.86181640625,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1997",
+    "value": 2737.57202148438,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1996",
+    "value": 2643.92919921875,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1995",
+    "value": 2665.77978515625,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1994",
+    "value": 2662.10400390625,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1993",
+    "value": 2930.67016601563,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1992",
+    "value": 3098.802734375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1991",
+    "value": 3490.45239257813,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1990",
+    "value": 3494.06323242188,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1989",
+    "value": 3429.64990234375,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1988",
+    "value": 3778.01977539063,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1987",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1986",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1985",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1984",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1983",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1982",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1981",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  },
+  {
+    "indicator": {
+      "id": "NY.GDP.PCAP.CD",
+      "value": "GDP per capita (current US$)"
+    },
+    "country": {
+      "id": "RU",
+      "value": "Russian Federation"
+    },
+    "countryiso3code": "RUS",
+    "date": "1980",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 1
+  }
+]

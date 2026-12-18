@@ -4,7 +4,7 @@
 
 | 类型 | 示例 |
 |---|---|
-| 数据演化 `data-evolution` | [中日韩人均国民收入](data-evolution/china-japan-korea-gni-per-capita/README.md)（15 秒，横屏三国同轴比较）、[nvidia-revenue-market-cap](data-evolution/nvidia-revenue-market-cap/README.md)（60 秒，静音竖屏双图表） |
+| 数据演化 `data-evolution` | [中美俄人均GDP](data-evolution/china-us-russia-gdp-per-capita-glass/README.md)（15 秒，横屏三维玻璃柱三国比较）、[nvidia-revenue-market-cap](data-evolution/nvidia-revenue-market-cap/README.md)（60 秒，静音竖屏双图表） |
 | 三维空间 `spatial-3d` | [solar-system-journey](spatial-3d/solar-system-journey/README.md)（120秒连续旅程编排） |
 
 先按各示例 README 安装依赖并恢复素材与字体，然后在作品目录直接运行：
@@ -28,7 +28,7 @@ pnpm run render
 
 | 示例 | 同步时需核对的差异（忽略换行符） |
 |---|---|
-| 中日韩人均国民收入 | 三国时间轴、共用柱图与冻结数据在示例内维护。 |
+| 中美俄人均GDP | 三维玻璃舞台、国旗、数据模型与画面在示例内维护；`core/media_policy.py`、`engine/render_pipeline.py`、`engine/remotion/session.py`、`types/scene_film/article_text.py`、`types/scene_film/explainer.py` 与模板存在本地差异。 |
 | 英伟达｜上市以来的营收与市值 | Python 运行时与模板一致。图表、时间模型和数据重建脚本在示例内维护。 |
 | 太阳系之旅 | `cli.py`、`core/assets.py`、`core/fonts.py`、`engine/` 下的音频、节奏、字幕和 TTS，以及 `types/scene_film/explainer.py`、`explainer_prepare.py` 带有本地实现差异。该例的旁白路径只携带自身使用的后端，未携带 Kokoro 与 Qwen3-TTS 模块。 |
 
@@ -38,7 +38,7 @@ pnpm run render
 
 | 场景 | 预期操作与可观察结果 |
 |---|---|
-| 为 `data-evolution/china-japan-korea-gni-per-capita` 调整年份推进 | 核对三国使用同一年份与尺度、纵轴只升不降，以及起止停留的数值 |
+| 为 `data-evolution/china-us-russia-gdp-per-capita-glass` 调整开场生长与年份推进 | 核对开场 1 秒柱高与读数同步从 0 生长到 1980 实际值、1992 年柱名与国旗同步切换、纵轴只升不降，以及 0.5 秒与 1.0 秒的关键数值 |
 | 为 `data-evolution/nvidia-revenue-market-cap` 调整一次拉远 | 核对两个图共享日期轴、当前读数与图形同步、视野拉远后可辨认历史峰谷 |
 | 为 `spatial-3d/solar-system-journey` 改空间表现 | 拆解实际参考的尺度、光向、镜头和主体层次，在正式链路验证代表画面及相机过程；准确的模型数据不自动证明美术效果 |
 
