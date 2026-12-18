@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from m2v.core.errors import M2VError
+from film_runtime.core.errors import VideoError
+from film_runtime.engine import tts
+from film_runtime.types.scene_film import explainer_prepare as prepare
 from m2v.core.project import load_project
-from m2v.engine import tts
-from m2v.types.scene_film import adapter
 
 pytestmark = pytest.mark.media
 
@@ -34,7 +34,7 @@ def _project(tmp_path: Path, plan: dict, tts_config: dict | None = None) -> tupl
 
 def test_settings_are_optional_but_speech_requires_voice() -> None:
     assert tts.settings({}) == {}
-    with pytest.raises(M2VError, match="尚未选择音色"):
+    with pytest.raises(VideoError, match="尚未选择音色"):
         tts.resolve({})
 
 
@@ -51,7 +51,7 @@ def test_settings_validate_backend_voice_and_rate() -> None:
         ({"tts": {"backend": "cosyvoice"}}, "不支持"),
         ({"tts": {"speed": "+0%"}}, "未知字段"),
     ):
-        with pytest.raises(M2VError, match=message):
+        with pytest.raises(VideoError, match=message):
             tts.settings(bad)
 
 
@@ -69,9 +69,11 @@ def _speaking_plan() -> dict:
 
 
 def _prepare_with_capture(root: Path, manifest: dict, monkeypatch) -> dict:
-    from helpers.scene_film import fake_tts
+    from helpers.scene_film import bind_fixture_implementation, fake_record, fake_tts
     calls = fake_tts(monkeypatch)
-    prepared = adapter.prepare(root, manifest)
+    fake_record(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
+    prepared = prepare.prepare(root, manifest)
     prepared["_seen"] = {"voice": calls[0][1], "rate": calls[0][2]}
     return prepared
 
@@ -90,11 +92,14 @@ def test_prepare_without_voice_fails_before_synthesis(tmp_path: Path, monkeypatc
     root, manifest = _project(tmp_path, _speaking_plan())
     _tone(root / "assets" / "bed.wav", 1)
 
-    with pytest.raises(M2VError, match="尚未选择音色"):
+    with pytest.raises(VideoError, match="尚未选择音色"):
         _prepare_with_capture(root, manifest, monkeypatch)
 
 
-def test_prepare_rejects_invalid_project_voice(tmp_path: Path) -> None:
+def test_prepare_rejects_invalid_project_voice(tmp_path: Path, monkeypatch) -> None:
+    from helpers.scene_film import bind_fixture_implementation, fake_record
     root, manifest = _project(tmp_path, _speaking_plan(), {"voice": "xiaoxiao", "rate": "+0%"})
-    with pytest.raises(M2VError, match="音色名"):
-        adapter.prepare(root, manifest)
+    fake_record(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
+    with pytest.raises(VideoError, match="音色名"):
+        prepare.prepare(root, manifest)

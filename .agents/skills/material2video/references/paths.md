@@ -18,7 +18,7 @@ videos/<type>/<slug>/
     └── ...                   # 技术检查、证据与缓存
 ```
 
-`m2v init --type <type> --project <slug>` 在内容根的 `videos/<type>/<slug>/` 创建模板。传完整路径时必须与该归属一致。类型、画幅、分镜或源码改变后重新 `prepare`；旧类型和准备记录不自动迁移。示例素材按各自 `assets/recipe.json` 恢复并校验摘要，字体按 `fonts/registry.json` 恢复。
+`m2v init --type <type> --project <slug>` 在内容根的 `videos/<type>/<slug>/` 创建模板；传多段相对路径时相对内容根创建，传绝对路径时按给定位置创建，不强制固定层级。类型、画幅、分镜或源码改变后重新 `prepare`；旧类型和准备记录不自动迁移。示例素材按各自 `assets/recipe.json` 恢复并校验摘要，字体按 `fonts/registry.json` 恢复。
 
 成片及其同名 provenance/performance 记录在作品 `outputs/`。目录归属只取当前项目材料，不根据文件名猜测类型。
 

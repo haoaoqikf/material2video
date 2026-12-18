@@ -25,8 +25,8 @@ v9 的画幅、配色、构图与动效都由**作品代码**决定：分镜里�
 只写一边、写成非整数、方屏或其他组合一律拒绝。全片使用同一画幅，不自动裁切或重新排版。
 `targetSeconds` 为 1～600 的整数，默认 60，只用于分配无旁白镜头的剩余时长。
 
-`input` 为 `{"kind":"article"}` 时绑定作品 `article.md` 或明确采用的 `article.accepted.md`
-（也可在 `project.materials.article` 指定作品内文件），必须先通过源文语义审查；为
+`input` 为 `{"kind":"article"}` 时只读取作品根目录的 `article.md`，必须先通过源文语义审查；
+发现旧采用稿 `article.accepted.md` 时明确失败，不自动换稿或删除。为
 `{"kind":"topic","topic":"<非空主题>"}` 时只声明主题，跳过源文与源文语义审查，此时每幕必须
 声明 `keywords`。
 

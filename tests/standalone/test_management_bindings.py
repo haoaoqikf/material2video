@@ -12,6 +12,7 @@ from m2v.core import delivery, project as projects
 from m2v.core.errors import M2VError
 from m2v.core.fingerprints import fingerprint
 from m2v.production import dependencies
+from film_runtime.core import project as runtime_projects
 
 
 def prepared_work(root):
@@ -22,9 +23,9 @@ def prepared_work(root):
                'materials': {'storyboard': 'storyboard.json'}, 'output': {'fps': 30}}
     from m2v.standalone.scaffold import install_default_style
     install_default_style(root, project)
-    inputs = {**projects.file_inputs(root, project), 'file:owned.py': delivery.digest(root / 'owned.py'),
+    inputs = {**runtime_projects.file_inputs(root, project), 'file:owned.py': delivery.digest(root / 'owned.py'),
               'implementation': 'own-python', 'renderer': 'own-node'}
-    prepared = projects.save_prepared(root, project=project, composition_id='SceneFilm', props={'version': 9},
+    prepared = runtime_projects.save_prepared(root, project=project, composition_id='SceneFilm', props={'version': 9},
         width=1920, height=1080, fps=30, duration_in_frames=90, inputs=inputs)
     (root / 'project.json').write_text(json.dumps(project), encoding='utf-8')
     return project, prepared

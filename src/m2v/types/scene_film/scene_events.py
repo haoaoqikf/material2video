@@ -1,4 +1,4 @@
-"""幕内事件的唯一时间规则；准备、混音与场景配置共享解析结果。"""
+"""幕内事件的声明校验；事件时间线解析与混音由作品本地运行时负责。"""
 from __future__ import annotations
 
 from m2v.core.errors import M2VError
@@ -33,38 +33,3 @@ def validate_reference(effect: dict, event_frames: dict[str, int]) -> None:
         raise M2VError(f"音效引用未知 eventId：{identity}")
     if "segmentId" in effect or "offsetMs" in effect:
         raise M2VError("eventId 不可与 segmentId/offsetMs 同时声明")
-
-
-def resolve(scenes: list[dict]) -> list[dict]:
-    """实际幕长确定后解析，幕内帧表直接作为录制配置输入。"""
-    entries = []
-    for scene in scenes:
-        frames = validate(scene, scene["durationInFrames"])
-        scene["eventFrames"] = frames
-        entries.extend({"sceneId": scene["id"], "id": identity, "frame": frame,
-                        "globalFrame": scene["startFrame"] + frame}
-                       for identity, frame in frames.items())
-    return entries
-
-
-def effect_starts(effects: list[dict], scenes: list[dict], fps: int, total_frames: int) -> list[float]:
-    """毫秒定位保留分数帧精度，事件定位始终使用整数帧。"""
-    by_id = {scene["id"]: scene for scene in scenes}
-    starts = []
-    for index, effect in enumerate(effects):
-        scene = by_id[effect["sceneId"]]
-        if "eventId" in effect:
-            frames = scene["eventFrames"]
-            validate_reference(effect, frames)
-            local = frames[effect["eventId"]] + effect.get("offsetFrames", 0)
-            if not 0 <= local < scene["durationInFrames"]:
-                raise M2VError(f"音效 {index} 事件偏移后起点越界：{local} 帧（所属幕 {scene['id']}）")
-            start = scene["startFrame"] + local
-        else:
-            start = (scene["segmentWindows"][effect["segmentId"]]["startFrame"]
-                     if "segmentId" in effect else scene["startFrame"])
-            start += effect["offsetFrames"] if "offsetFrames" in effect else effect.get("offsetMs", 0) * fps / 1000
-        if not 0 <= start < total_frames:
-            raise M2VError(f"音效 {index} 起点越界：{start / fps:.3f}s")
-        starts.append(start)
-    return starts

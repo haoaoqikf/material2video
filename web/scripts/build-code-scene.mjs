@@ -17,8 +17,6 @@ const sdkEntries = new Map([
   ['m2v/code-scene/diagram', path.join(web, 'src/code-scene/diagram.tsx')],
   ['m2v/code-scene/math', path.join(web, 'src/code-scene/math.tsx')],
   ['m2v/code-scene/icons', path.join(web, 'src/code-scene/icons.ts')],
-  ['m2v/code-scene/sources', path.join(web, 'src/code-scene/sources.tsx')],
-  ['m2v/code-scene/serif', path.join(web, 'src/code-scene/serif.ts')],
 ]);
 const loaders = {'.png':'dataurl','.jpg':'dataurl','.jpeg':'dataurl','.webp':'dataurl','.svg':'dataurl',
   '.woff2':'dataurl','.woff':'dataurl','.ttf':'dataurl','.otf':'dataurl','.glb':'file','.gltf':'file','.bin':'file',

@@ -35,8 +35,7 @@ def local_file(root: Path, ref, path: str) -> Path:
 
 
 def source_file(root: Path, project: dict) -> Path:
-    ref = project["materials"].get("article")
-    source = local_file(root, ref, "materials.article") if ref else active_source(root)
+    source = active_source(root)
     if not source.is_file() or not count_characters(extract_body(source.read_text(encoding="utf-8-sig"))):
         fail("article", "缺少非空源文；请提供 article.md")
     return source

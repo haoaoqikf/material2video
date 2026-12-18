@@ -12,8 +12,9 @@ from imageio_ffmpeg import get_ffmpeg_exe
 
 from m2v.core.errors import M2VError
 from m2v.engine.gallery import HttpTransport, build
-from m2v.types.scene_film import adapter, media_assets
-from helpers.scene_film import board, fake_record, fake_tts, project
+from film_runtime.types.scene_film import explainer_prepare
+from m2v.types.scene_film import media_assets
+from helpers.scene_film import bind_fixture_implementation, board, fake_record, fake_tts, project
 from helpers.media import entry, importer, make_image
 
 pytestmark = pytest.mark.media
@@ -279,7 +280,8 @@ def test_official_source_usage_roundtrip_and_prepare_invalidation(tmp_path, monk
     assert adopted["publisher"] == "公司甲" and adopted["usage"] == usage and adopted["license"] == "未知"
     assert assets_tools.build_report(root)["status"] == "pass"
     fake_tts(monkeypatch); fake_record(monkeypatch)
-    adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    explainer_prepare.prepare(root, manifest)
     prepared = load_current_prepared(root, manifest)
     assert assets_audit.audit(root, prepared, imported)["status"] == "pass"
     adopted["usage"]["note"] += "；更新本次用途说明"
@@ -309,7 +311,10 @@ def test_social_screenshot_and_quoted_media_roundtrip(tmp_path):
         "quoted", "image", localPath="post.png", sourceType="quoted-media",
         quotedWork={"title": "片段", "platform": "YouTube",
                     "url": "https://youtube.com/watch?v=1", "durationSeconds": 95})])
-    assert result["assets"][0]["quotedWork"]["durationSeconds"] == 95
+    quoted = next(item for item in result["assets"] if item["id"] == "quoted")
+    assert quoted["quotedWork"]["durationSeconds"] == 95
+    from film_runtime.types.scene_film import media_assets as local_media
+    assert set(local_media.resolve(tmp_path)["media"]) == {"post", "quoted"}
 
 
 def test_invalid_usage_batch_preserves_previous_files_and_record(workspace):
@@ -348,7 +353,8 @@ def test_unregistered_media_never_enters_the_mapping(tmp_path, monkeypatch):
     make_image(root / "assets/media/orphan.png", "1080x1920")
     assert media_assets.resolve(root)["media"] == {}
     fake_tts(monkeypatch); fake_record(monkeypatch)
-    adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    explainer_prepare.prepare(root, manifest)
     prepared = json.loads((root / "outputs/prepared.json").read_text(encoding="utf-8"))
     assert prepared["inputs"]["codeMedia"] == media_assets.resolve(root)["digest"]
 
@@ -359,7 +365,8 @@ def test_media_change_invalidates_preparation(tmp_path, monkeypatch):
     make_image(root / "assets/wide.png")
     importer(root, [entry("wide", "image", localPath="assets/wide.png", license="CC0")])
     fake_tts(monkeypatch); fake_record(monkeypatch)
-    adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    explainer_prepare.prepare(root, manifest)
     next((root / "assets/media").glob("*.png")).write_bytes(b"changed")
     with pytest.raises(M2VError, match="已变化"):
         load_current_prepared(root, manifest)

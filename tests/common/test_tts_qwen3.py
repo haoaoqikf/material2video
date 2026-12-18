@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from m2v.core.errors import M2VError
-from m2v.engine import qwen3_tts, tts
+from film_runtime.core.errors import VideoError as M2VError
+from film_runtime.engine import qwen3_tts, tts
 
 
 def _voice(**overrides):

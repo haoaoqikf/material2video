@@ -62,7 +62,7 @@
 }
 ```
 
-上面的零摘要仅示意字段，必须换为真实值：调用 `m2v.engine.tts.narration_digest(texts)`，对按播放顺序排列的非空自身旁白字符串数组，以保留中文、无额外空格的 JSON UTF-8 计算 SHA256。通用类型逐幕逐段收集 `text`（图片与视频幕的旁白段同样计入）。保留原文和分段边界，忽略空白段。
+上面的零摘要仅示意字段，必须换为真实值：在作品本地运行时调用 `film_runtime.engine.tts.narration_digest(texts)`，对按播放顺序排列的非空自身旁白字符串数组，以保留中文、无额外空格的 JSON UTF-8 计算 SHA256。三类作品逐幕逐段收集 `text`（图片与视频幕的旁白段同样计入）。保留原文和分段边界，忽略空白段。
 
 助手记录只接受 mode、非空 rationale 和 64 位小写 narrationSha256。旁白改变会阻断 prepare，要求重新判断并更新记录；画面变化不要求重选。手动选择只填 voice，无需 selection；手动修改作品音色时删除旧 selection。`--voice` 覆盖会标记 command-line 来源，并丢弃助手理由；仅覆盖语速不跳过旁白摘要检查。
 

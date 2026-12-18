@@ -87,6 +87,7 @@ pnpm run render
 <!-- generated:type-catalog:end -->
 
 可以制作代码画面，也可以剪辑登记过的真实媒体。地图轨迹和情境叙事可用作表现手法。
+外部素材可来自本地文件、公开媒体直链或 Pixabay 检索，经 `m2v author assets import` 登记并供 prepare 复核；`m2v assets report` 与 `contact-sheet` 只读核对台账和候选，参考音轨可从本地视频单独提取留证。
 数据演化作品可以从作品目录内导入数据快照，由场景按时间绘制。
 作品支持局部预览与完整导出、合成旁白、作品内音效配方，以及带自适应柔光的双语字幕。
 

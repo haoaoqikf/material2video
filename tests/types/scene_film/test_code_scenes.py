@@ -15,12 +15,17 @@ from film_runtime.core.errors import VideoError
 from m2v.core.project import load_current_prepared, load_project
 from m2v.standalone import executor
 from m2v.types.scene_film import adapter, explainer
-from film_runtime.types.scene_film import code_scenes
+from film_runtime.types.scene_film import code_scenes, explainer_prepare
 from film_runtime.types.scene_film.code_scenes import workspace
 from helpers.scene_film import (
-    ENTRY, SOURCE, board, code_scene, fake_tts, prepare_build, project, requires_node,
-    scene_page, scene_root, write_source,
+    ENTRY, SOURCE, bind_fixture_implementation, bind_workspace_builder, board, code_scene,
+    fake_tts, prepare_build, project, requires_node, scene_page, scene_root, write_source,
 )
+
+
+@pytest.fixture(autouse=True)
+def _workspace_builder(monkeypatch):
+    bind_workspace_builder(monkeypatch)
 
 
 def test_recording_workspace_reaps_only_abandoned_owned_directories(tmp_path, monkeypatch):
@@ -154,11 +159,11 @@ def test_build_ignores_unbound_ambient_tsconfig(tmp_path):
 
 
 @pytest.mark.parametrize("source,match", [
-    ("import _ from 'lodash';\nexport default () => _.chunk([1, 2], 1);\n", "未登记的作品依赖"),
-    ("import 'lodash';\nexport default () => null;\n", "未登记的作品依赖"),
+    ("import _ from 'lodash';\nexport default () => _.chunk([1, 2], 1);\n", "未登记依赖"),
+    ("import 'lodash';\nexport default () => null;\n", "未登记依赖"),
     ("import x from '../../outside';\nexport default () => x;\n", "作品导入越界"),
-    ("import x from 'https://example.com/x.js';\nexport default () => x;\n", "未登记的作品依赖"),
-    ("import css from 'katex/dist/katex.min.css?raw';\nexport default () => css;\n", "未登记的作品依赖"),
+    ("import x from 'https://example.com/x.js';\nexport default () => x;\n", "未登记依赖"),
+    ("import css from 'katex-extra/x.css?raw';\nexport default () => css;\n", "未登记依赖"),
 ])
 @pytest.mark.slow
 @requires_node
@@ -317,7 +322,7 @@ def test_scene_failure_keeps_no_prepared_record(tmp_path, monkeypatch, chromium_
                  "}\n")
     fake_tts(monkeypatch)
     with pytest.raises(VideoError, match="代码场景"):
-        recorded(root, manifest)
+        recorded(root, manifest, monkeypatch)
     assert (root / "outputs/prepared.json").exists()
 
 
@@ -328,7 +333,7 @@ def test_recorded_clip_has_no_audio_stream(tmp_path, monkeypatch, chromium_ready
     root, manifest = project(tmp_path, storyboard(code_scene(durationFrames=20)))
     write_source(root, "scenes/demo.tsx")
     fake_tts(monkeypatch)
-    clip = root / recorded(root, manifest)["props"]["compiledScenes"][-1]["mediaPath"]
+    clip = root / recorded(root, manifest, monkeypatch)["props"]["compiledScenes"][-1]["mediaPath"]
     from imageio_ffmpeg import get_ffmpeg_exe
     probed = subprocess.run([get_ffmpeg_exe(), "-hide_banner", "-i", str(clip)], capture_output=True,
                             text=True, encoding="utf-8", errors="replace")
@@ -340,7 +345,7 @@ def test_recorded_clip_has_no_audio_stream(tmp_path, monkeypatch, chromium_ready
 @requires_node
 def test_scene_that_never_readies_fails_without_a_record(tmp_path, monkeypatch, chromium_ready):
     """资源没就绪就调用 ready()：录制超时失败，且不发布有效准备记录。"""
-    from m2v.types.scene_film import code_scenes as module
+    from film_runtime.types.scene_film import code_scenes as module
     # 录制超时住在采集模块里：包上的名字只是重导出，改它不会影响真正读常量的地方。
     monkeypatch.setattr(module.capture, "READY_TIMEOUT_MS", 1200)
     root, manifest = project(tmp_path, storyboard(code_scene(durationFrames=20)))
@@ -348,7 +353,7 @@ def test_scene_that_never_readies_fails_without_a_record(tmp_path, monkeypatch, 
                  "export default function Never() { return <div style={{width: '100%', height: '100%'}}/>; }\n")
     fake_tts(monkeypatch)
     with pytest.raises(VideoError, match="就绪失败"):
-        recorded(root, manifest)
+        recorded(root, manifest, monkeypatch)
     assert (root / "outputs/prepared.json").exists()
     assert not list((root / "outputs/code-cache").glob("*.mp4"))
 
@@ -360,19 +365,20 @@ def test_frame_change_records_a_new_clip(tmp_path, monkeypatch, chromium_ready):
     root, manifest = project(tmp_path, storyboard(code_scene(durationFrames=20)))
     write_source(root, "scenes/demo.tsx")
     fake_tts(monkeypatch)
-    landscape = root / recorded(root, manifest)["props"]["compiledScenes"][-1]["mediaPath"]
+    landscape = root / recorded(root, manifest, monkeypatch)["props"]["compiledScenes"][-1]["mediaPath"]
     board_data = storyboard(code_scene(durationFrames=20))
     board_data.update(width=1080, height=1920)
     (root / "storyboard.json").write_text(json.dumps(board_data, ensure_ascii=False), encoding="utf-8")
     _root, manifest = load_project(root)
-    portrait = recorded(root, manifest)
+    portrait = recorded(root, manifest, monkeypatch)
     assert portrait["props"]["compiledScenes"][-1]["mediaPath"] != landscape.relative_to(root).as_posix()
     assert (portrait["width"], portrait["height"]) == (1080, 1920)
     assert len(list((root / "outputs/code-cache").glob("*.mp4"))) == 2
 
 
-def recorded(root, manifest):
-    prepared = adapter.prepare(root, manifest)
+def recorded(root, manifest, monkeypatch):
+    bind_fixture_implementation(root, monkeypatch)
+    prepared = explainer_prepare.prepare(root, manifest)
     return code_scenes.materialize(root, prepared, 0, prepared["durationInFrames"])
 
 
@@ -382,7 +388,8 @@ def test_partial_recording_is_reused_when_completing_scene(tmp_path, monkeypatch
     root, manifest = project(tmp_path, storyboard(code_scene(durationFrames=8)))
     write_source(root, "scenes/demo.tsx")
     fake_tts(monkeypatch)
-    prepared = adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    prepared = explainer_prepare.prepare(root, manifest)
     original = code_scenes._capture
     captured = []
     def count(*args, **kwargs):

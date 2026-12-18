@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 from m2v.engine import lookdev
 from film_runtime.core.errors import VideoError
 from film_runtime.types.scene_film import code_scenes
-from helpers.scene_film import requires_node
+from helpers.scene_film import bind_workspace_builder, requires_node
 
 
 SOURCE = """
@@ -31,7 +31,8 @@ export default function Scene() {
 @pytest.mark.slow
 @requires_node
 @pytest.mark.parametrize('sdk_canvas', [True, False], ids=['native-sdk', 'reject-low-resolution'])
-def test_native_4k_has_independent_pixel_columns(tmp_path, sdk_canvas):
+def test_native_4k_has_independent_pixel_columns(tmp_path, monkeypatch, sdk_canvas):
+    bind_workspace_builder(monkeypatch)
     root = tmp_path / 'project'
     (root / 'scenes').mkdir(parents=True)
     source = SOURCE if sdk_canvas else """
@@ -83,9 +84,18 @@ def test_selected_capture_validates_indices_before_browser(tmp_path):
 
 @pytest.mark.slow
 @requires_node
-def test_native_crossfade_and_subtitle_composite(tmp_path):
+def test_native_crossfade_and_subtitle_composite(tmp_path, monkeypatch, chromium_ready):
     from m2v.core import frames
-    from m2v.engine import remotion
+    from film_runtime.engine import browser, remotion, lookdev
+    from film_runtime.engine.http_server import LocalServer
+    from helpers.scene_film import build
+
+    def build_fixture(root, scene, work):
+        result = build(root, scene['content']['entry'], work)
+        assert result.returncode == 0, result.stderr
+
+    monkeypatch.setattr(code_scenes, "build_scene", build_fixture)
+    monkeypatch.setenv("VIDEO_BROWSER_EXECUTABLE", str(browser.configure()))
     root = tmp_path / 'project'
     (root / 'scenes').mkdir(parents=True)
     source = """import {useEffect} from 'react';
@@ -96,29 +106,30 @@ export default function Scene({props}: CodeSceneProps) {
 }"""
     (root / 'scenes/color.tsx').write_text(source, encoding='utf-8')
     subtitle = frames.spec(1920, 1080)['subtitle']
-    scenes = [{'id': name, 'startFrame': start, 'endFrame': start + 4, 'durationInFrames': 4,
-               'transitionFrames': transition, 'mediaPath': 'must-not-load.mp4',
+    scenes = [{'id': name, 'startFrame': start, 'endFrame': start + 5, 'durationInFrames': 5,
+               'transition': 'crossfade' if transition else 'cut', 'transitionFrames': transition, 'mediaPath': 'must-not-load.mp4',
                'segmentWindows': {}, 'content': {'entry': 'scenes/color.tsx', 'props': {'color': color}}}
               for name, start, transition, color in [('a', 0, 0, '#ff0000'), ('b', 2, 3, '#0000ff')]]
     props = {'version': 9, 'schemaVersion': 9, 'fps': 60, 'width': 1920, 'height': 1080,
-             'title': '', 'subtitle': subtitle, 'durationInFrames': 6, 'compiledScenes': scenes,
+             'title': '', 'subtitle': subtitle, 'durationInFrames': 7, 'compiledScenes': scenes,
              'subtitleCues': [{'text': '字幕验收', 'startFrame': 0, 'endFrame': 6}]}
     prepared = {'width': 1920, 'height': 1080, 'fps': 60, 'props': props}
-    work = tmp_path / 'work'
+    work = root / 'work'
     work.mkdir()
     captured = lookdev.native_stills(root, prepared, [3], work)
     assert set(captured) == {('a', 3), ('b', 3)}
     assert captured[('a', 3)].name == 'frame-000003.png'
     assert captured[('b', 3)].name == 'frame-000001.png'
-    payload = lookdev.still_props(prepared, captured, 3, '')
-    assert all('stillPath' not in scene for scene in props['compiledScenes'])
-    config = work / 'props.json'
-    config.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
-    with remotion.bundle(web_dir=remotion.web_dir(), out_dir=work / 'bundle',
-                             storyboard_path=config, content_root=root.parent, workspace_root=root.parent, cache=True) as bundle:
-        out = work / 'result.png'
-        remotion.render_still(web_dir=remotion.web_dir(), bundle_dir=bundle.path, props=config,
-                              out=out, frame=3, scale=2, composition_id='ArticleExplainer')
+    with LocalServer(root, cors=True) as server:
+        payload = lookdev.still_props(root, prepared, captured, 3, server.base_url + '/')
+        assert all('stillPath' not in scene for scene in props['compiledScenes'])
+        config = work / 'props.json'
+        config.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
+        with remotion.bundle(web_dir=remotion.web_dir(), out_dir=work / 'bundle',
+                                 storyboard_path=config, content_root=root.parent, workspace_root=root.parent, cache=True) as bundle:
+            out = work / 'result.png'
+            remotion.render_still(web_dir=remotion.web_dir(), bundle_dir=bundle.path, props=config,
+                                  out=out, frame=3, scale=2, composition_id='SceneFilm')
     assert struct.unpack('>II', out.read_bytes()[16:24]) == (3840, 2160)
     raw = subprocess.run([get_ffmpeg_exe(), '-v', 'error', '-i', str(out),
                           '-vf', 'crop=2:2:100:100', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'],

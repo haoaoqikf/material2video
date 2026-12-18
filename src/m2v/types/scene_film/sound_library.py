@@ -9,8 +9,7 @@ import wave
 from m2v.core.errors import M2VError
 from m2v.core.media_policy import UNKNOWN_LICENSES
 from m2v.core.validate import obj
-from m2v.engine.audio import SAMPLE_RATE
-from m2v.engine.sound import asset_digest
+from m2v.engine.sound import SAMPLE_RATE, asset_digest
 from .media_assets import _http
 from . import sound_synthesis
 

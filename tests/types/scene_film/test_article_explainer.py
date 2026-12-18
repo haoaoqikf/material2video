@@ -4,13 +4,15 @@ import json
 from pathlib import Path
 import pytest
 from m2v.core.errors import M2VError
+from film_runtime.core.errors import VideoError
 from m2v.core.project import load_current_prepared
 from m2v.core import frames
 from m2v.types.scene_film import adapter, explainer, explainer_review as review
 from film_runtime.types.scene_film import explainer_prepare as prepare
 
 from helpers.scene_film import (
-    ENTRY, WEB, bind_fixture_implementation, board, fake_record, fake_tts, project, scene, scene_root,
+    ENTRY, WEB, bind_fixture_implementation, bind_workspace_builder, board, fake_record, fake_tts,
+    project, scene, scene_root, write_test_starter,
 )
 
 # 这些用例需要恢复不入库的字体或示例媒体，默认排除；本地用 --full 运行。
@@ -25,7 +27,8 @@ def prepared(tmp_path, monkeypatch, data=None):
     root, manifest = project(tmp_path, data)
     fake_tts(monkeypatch)
     fake_record(monkeypatch)
-    return root, manifest, adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    return root, manifest, prepare.prepare(root, manifest)
 
 
 @pytest.mark.parametrize("version", [1, 2, 3, 4, 5, 6, 7, 8])
@@ -130,11 +133,12 @@ def test_exact_six_hundred_second_limit(tmp_path, monkeypatch, seconds, samples,
     root, manifest = project(tmp_path)
     fake_tts(monkeypatch, seconds, samples=samples)
     fake_record(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
     if passes:
-        result = adapter.prepare(root, manifest)
+        result = prepare.prepare(root, manifest)
         assert result["durationInFrames"] == 36000
     else:
-        with pytest.raises(M2VError, match="超过 600 秒"): adapter.prepare(root, manifest)
+        with pytest.raises(VideoError, match="超过 600 秒"): prepare.prepare(root, manifest)
         assert not (root / "outputs/prepared.json").exists()
 
 
@@ -145,13 +149,15 @@ def test_real_audio_axis_fade_and_cache(tmp_path, monkeypatch):
     root, manifest = project(tmp_path, data)
     calls = fake_tts(monkeypatch)
     fake_record(monkeypatch)
-    result = adapter.prepare(root, manifest, voice="zh-CN-YunxiNeural", rate="-6%")
+    bind_fixture_implementation(root, monkeypatch)
+    result = prepare.prepare(root, manifest, voice="zh-CN-YunxiNeural", rate="-6%")
     a, b = result["props"]["compiledScenes"]
     assert a["segmentWindows"]["a-line"] == {"startFrame": 0, "endFrame": 60}
     assert a["endFrame"] == 84 and b["startFrame"] == 68
     assert b["segmentWindows"]["b-line"] == {"startFrame": 84, "endFrame": 144}
     assert result["durationInFrames"] == 168
-    assert result["props"]["subtitleCues"] == [
+    assert [{key: cue[key] for key in ("startFrame", "endFrame", "text")}
+            for cue in result["props"]["subtitleCues"]] == [
         {"startFrame": 0, "endFrame": 60, "text": data["scenes"][0]["narrationSegments"][0]["text"]},
         {"startFrame": 84, "endFrame": 144, "text": data["scenes"][1]["narrationSegments"][0]["text"]},
     ]
@@ -160,7 +166,7 @@ def test_real_audio_axis_fade_and_cache(tmp_path, monkeypatch):
     import wave
     with wave.open(str(root / result["audio"]["segments"][0]["path"]), "rb") as wav:
         assert wav.getnframes() == 168 * 400
-    next_result = adapter.prepare(root, manifest)
+    next_result = prepare.prepare(root, manifest)
     assert next_result["audio"]["cacheHits"] == 2
 
 
@@ -174,7 +180,8 @@ def test_segment_holds_are_read_from_each_scene(tmp_path, monkeypatch):
     root, manifest = project(tmp_path, board(scenes=[first, second]))
     fake_tts(monkeypatch)
     fake_record(monkeypatch)
-    result = adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    result = prepare.prepare(root, manifest)
     a, b = result["props"]["compiledScenes"]
     assert a["segmentWindows"]["a2"] == {"startFrame": 90, "endFrame": 150}
     assert b["segmentWindows"]["b2"] == {"startFrame": 240, "endFrame": 300}
@@ -186,8 +193,9 @@ def test_narration_overlap_is_rejected(tmp_path, monkeypatch):
     data = board()
     data["scenes"].append(scene("b", transition="crossfade", transitionFrames=84))
     root, manifest = project(tmp_path, data); fake_tts(monkeypatch); fake_record(monkeypatch)
-    with pytest.raises(M2VError, match="转场过长"):
-        adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    with pytest.raises(VideoError, match="转场过长"):
+        prepare.prepare(root, manifest)
 
 
 @pytest.mark.media
@@ -196,7 +204,8 @@ def test_silent_scene_takes_target_remainder(tmp_path, monkeypatch):
     data = board()
     data["scenes"].append(scene("shot", narrationSegments=[]))
     root, manifest = project(tmp_path, data); fake_tts(monkeypatch); fake_record(monkeypatch)
-    result = adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    result = prepare.prepare(root, manifest)
     shot = result["props"]["compiledScenes"][1]
     assert result["durationInFrames"] == 3600
     assert shot["durationInFrames"] == 3600 - 84
@@ -254,7 +263,8 @@ def test_record_receives_the_declared_frame(tmp_path, monkeypatch):
     root, manifest = project(tmp_path, data)
     fake_tts(monkeypatch)
     calls = fake_record(monkeypatch)
-    prepared_record = adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    prepared_record = prepare.prepare(root, manifest)
     assert calls == []
     prepare.code_scenes.materialize(root, prepared_record, 0, 30)
     assert calls[0]["frame"]["width"] == 1920
@@ -274,7 +284,8 @@ def test_unreviewed_input_blocks_prepare(tmp_path, monkeypatch):
     root, manifest = project(tmp_path)
     review.create_input(root, manifest)
     calls = fake_tts(monkeypatch)
-    with pytest.raises(M2VError, match="未通过"): adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    with pytest.raises(VideoError, match="未通过"): prepare.prepare(root, manifest)
     assert calls == []
 
 
@@ -294,9 +305,12 @@ def test_browser_subtitle_layout_and_random_seek(tmp_path, monkeypatch, chromium
     from playwright.sync_api import sync_playwright
     data = board(width=size[0], height=size[1])
     root, manifest = project(tmp_path, data)
+    write_test_starter(root)
+    bind_workspace_builder(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
     fake_tts(monkeypatch)
     # 这一条用真实录制：字幕要压在真实片段上，量测才有意义。
-    prepared_record = adapter.prepare(root, manifest)
+    prepared_record = prepare.prepare(root, manifest)
     assert layout_check(root, prepared_record)["status"] == "pass"
     props = root / "outputs/browser-props.json"
     from film_runtime.types.scene_film.code_scenes import materialize
@@ -344,10 +358,13 @@ def test_browser_blocks_subtitle_overflow(tmp_path, monkeypatch, chromium_ready)
     """字幕换行宽度就是安全区宽度：文字放不下时量测必须失败。"""
     from film_runtime.types.scene_film.explainer_render import layout_check
     root, manifest = project(tmp_path)
+    write_test_starter(root)
+    bind_workspace_builder(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
     fake_tts(monkeypatch, 1)
-    prepared_record = adapter.prepare(root, manifest)
+    prepared_record = prepare.prepare(root, manifest)
     prepared_record["props"]["subtitleCues"][0]["text"] = "很长的字幕" * 200
-    with pytest.raises(M2VError, match="字幕量测失败"): layout_check(root, prepared_record)
+    with pytest.raises(VideoError, match="字幕量测失败"): layout_check(root, prepared_record)
 
 
 @pytest.mark.slow
@@ -355,8 +372,11 @@ def test_browser_detects_covered_subtitle(tmp_path, monkeypatch, chromium_ready)
     from film_runtime.core.errors import VideoError
     from film_runtime.types.scene_film import explainer_render
     root, manifest = project(tmp_path)
+    write_test_starter(root)
+    bind_workspace_builder(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
     fake_tts(monkeypatch, 1)
-    prepared_record = adapter.prepare(root, manifest)
+    prepared_record = prepare.prepare(root, manifest)
     # 重现缺失层级：字幕仍在，但被一层不透明覆盖物压在下面。
     monkeypatch.setattr(explainer_render, "MEASURE_BODY", explainer_render.MEASURE_BODY.replace(
         "const problems = [];",

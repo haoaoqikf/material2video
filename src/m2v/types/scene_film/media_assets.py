@@ -300,7 +300,7 @@ def search(root: Path, project: dict, *, provider_name=DEFAULT_GALLERY, kind="bo
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="m2v author assets", description="文章混合媒体素材的检索与导入")
+    parser = argparse.ArgumentParser(prog="m2v author assets", description="三类作品的素材检索与导入")
     parser.add_argument("workflow", choices=("search", "import"))
     parser.add_argument("--project", required=True)
     parser.add_argument("--provider", default=DEFAULT_GALLERY, help="API 检索来源：pixabay（默认）")
@@ -314,11 +314,6 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
-    # 新素材工作层有自己的参数集；search/import 仍走本模块的既有解析与行为。
-    if argv and argv[0] in {'discover', 'fetch', 'index', 'find', 'preview', 'select',
-                            'library', 'models', 'doctor'}:
-        from m2v.materials.cli import main as materials_main
-        return materials_main(list(argv))
     args = _parser().parse_args(argv)
     try:
         root, project = load_project(args.project)

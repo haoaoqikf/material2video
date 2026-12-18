@@ -44,6 +44,7 @@ Three video types share a standalone project foundation. Each project adopts the
 - `spatial-3d` renders 3D models and spaces.
 
 Create visuals in code or edit recorded media. Map routes and situational storytelling are available as techniques.
+External media can come from local files, public direct links, or Pixabay search, then enter a project through `m2v author assets import` and ledger checks; reference audio can be extracted from a local video with provenance.
 Data evolution scenes can import local data snapshots and draw them over time.
 Projects support clip previews and full exports, synthesized narration, project-local sound recipes, and bilingual subtitles with an adaptive halo.
 

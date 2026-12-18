@@ -117,6 +117,28 @@ def bind_fixture_implementation(root: Path, monkeypatch) -> None:
     monkeypatch.setattr(prepare, "implementation_files", lambda: {"scripts/video.py": prepare.digest(entry)})
 
 
+def bind_workspace_builder(monkeypatch) -> None:
+    """测试进程直接导入模板运行时；构建脚本改用仓库 Web 夹具解析作品内源码。"""
+    import os
+
+    from film_runtime.types.scene_film.code_scenes import capture as code_capture
+    from film_runtime.types.scene_film.code_scenes import config as code_config
+
+    monkeypatch.setattr(code_config, "REPOSITORY_ROOT", ROOT)
+    monkeypatch.setattr(code_config, "WEB", WEB)
+    monkeypatch.setattr(code_capture, "WEB", WEB)
+    template_runtime = str(ROOT / "templates/standalone/runtime/python")
+    current = os.environ.get("PYTHONPATH", "")
+    monkeypatch.setenv("PYTHONPATH", template_runtime + (os.pathsep + current if current else ""))
+
+
+def write_test_starter(root: Path) -> None:
+    """把临时作品开场场景换成参考 SDK 入口，供测试进程内复用仓库构建夹具。"""
+    starter = STARTER.read_text(encoding="utf-8").replace(
+        "from '../src/code-scene/context';", "from 'm2v/code-scene';")
+    (root / ENTRY).write_text(starter, encoding="utf-8")
+
+
 def fake_tts(monkeypatch, seconds=1, samples=None):
     """假合成：可声明与落盘长度不同的时长，用于快速验证帧账本。"""
     calls = []

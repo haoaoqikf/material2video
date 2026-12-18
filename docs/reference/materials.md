@@ -1,10 +1,8 @@
 # 素材、署名与作品存储
 
-本文件从 README 下沉，权威内容仍以 [`.agents/skills/material2video/references/`](../../.agents/skills/material2video/references/) 为准。具体见[素材检索与采用](../../.agents/skills/material2video/references/material-sourcing.md)、[媒体和声音契约](../../.agents/skills/material2video/references/article-media-and-sound.md)、[目录约定](../../.agents/skills/material2video/references/paths.md)。
+本文件从 README 下沉，权威内容仍以 [`.agents/skills/material2video/references/`](../../.agents/skills/material2video/references/) 为准。具体见[素材检索、评估与采用](../../.agents/skills/material2video/references/material-sourcing.md)、[媒体和声音契约](../../.agents/skills/material2video/references/article-media-and-sound.md)、[目录约定](../../.agents/skills/material2video/references/paths.md)。
 
 ## 素材采用与署名
-
-当前不支持以口播为主线、配实拍或外部素材剪辑成片的形态。
 
 人物不设默认限制。按本项目的素材采用政策，只有权利人明确禁止当前用途才不用，平台条款等作为风险记录。画面标注、片尾编排及必要署名见[素材采用与署名](../../.agents/skills/material2video/references/material-sourcing.md#5-采用政策与署名)。
 
@@ -12,11 +10,7 @@
 
 用 `m2v author assets import` 导入选定画面并写入 `assets/media-sources.json`。用 `m2v assets report` 核对台账，`contact-sheet` 核对候选，`audit` 检查登记文件。音效使用作品自己的配方和 `setup`。具体见[媒体和声音契约](../../.agents/skills/material2video/references/article-media-and-sound.md)。
 
-Pexels 是可用的图片和视频素材来源。选定素材后，把公开媒体直链填入 `mediaUrl`，由 `m2v author assets import` 下载并留证，无需 API Key。操作见 [Pexels 导入示例](../../.agents/skills/material2video/references/material-sourcing.md#pexels-公开媒体直链)。
-
-## 按需使用素材工作库
-
-需要批量发现、索引、语义检索、精裁、跨作品整理或本地浏览时，按[素材工作库](../../.agents/skills/material2video/references/material-sourcing.md#完整工作层发现获取索引检索预览选择)选择相应命令。索引和查找离线运行，模型须显式恢复。
+Pexels 是可用的图片和视频素材来源。选定素材后，把公开媒体直链填入 `mediaUrl`，由 `m2v author assets import` 下载并留证，无需 API Key。操作见 [Pexels 导入示例](../../.agents/skills/material2video/references/material-sourcing.md#pexels-公开媒体直链)。其他公开来源可用 Pixabay API 检索候选，或输入本地文件与公开直链走同一导入入口。
 
 ## 缓存与目录
 
