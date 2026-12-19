@@ -74,7 +74,7 @@
 | 字幕溢出 | 字幕文字的每一段 client rect 越出安全区 1px 以上 |
 | 字幕遮挡 | 字幕文字中心点处的最上层元素不属于字幕层——文字在、但被盖住同样失败 |
 
-判据来自 `prepared.props.subtitle`：prepare 读取 `web/src/frames.json` 默认样式并解析作品可选字号，
+判据来自 `prepared.props.subtitle`：prepare 读取作品 `src/frames.json` 的默认样式并解析作品可选字号，
 由 `measure_script` 注入完整样式 `S` 与安全区 `B`；脚本里不另写字号或几何常量。结果写
 `outputs/layout-check.json`，失败会阻断预演与正式导出。
 
@@ -108,7 +108,7 @@
 
 - 舞台（composition 根节点）必须严格等于 `width × height`，不要在外层加 margin 或 padding；
 - 页面不能出现滚动条；
-- 通用作品的画幅只支持 1920×1080 与 1080×1920，舞台必须严格等于准备记录里的
+- 三类作品的画幅只支持 1920×1080 与 1080×1920，舞台必须严格等于准备记录里的
   `width × height`；字幕安全区来自作品 `src/frames.json`，由准备阶段注入 props 与本地场景，
   作品代码据此避让。参考组件的令牌维护边界见
   [参考源码的设计令牌](code-scene-runtime.md#参考源码的设计令牌)。

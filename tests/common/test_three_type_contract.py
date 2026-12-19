@@ -1,4 +1,4 @@
-"""三类身份、v2/v9 材料和旧入口拒绝。"""
+"""三类身份、v3/v9 材料和旧入口拒绝。"""
 from __future__ import annotations
 
 import json
@@ -84,7 +84,12 @@ def test_old_project_storyboard_style_and_prepared_are_rejected(tmp_path):
 
 
 def test_removed_commands_are_not_registered(capsys):
-    for command in (["general"], ["styles"], ["migrate"], ["relocate"], ["financial"], ["author", "sounds", "import"]):
+    for command in (["general"], ["styles"], ["migrate"], ["relocate"], ["financial"],
+                    ["data", "financial-plan"], ["author", "sounds", "import"],
+                    ["author", "candidate"], ["author", "adopt-candidate"],
+                    ["ref", "fetch", "x"], ["ref", "verify", "x"],
+                    *(["author", "assets", name] for name in (
+                        "discover", "fetch", "index", "find", "preview", "select", "library", "models", "doctor"))):
         with pytest.raises(SystemExit):
             main(command)
         assert "invalid choice" in capsys.readouterr().err

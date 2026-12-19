@@ -35,8 +35,7 @@ def local_file(root: Path, ref, path: str) -> Path:
 
 
 def source_file(root: Path, project: dict) -> Path:
-    ref = project["materials"].get("article")
-    source = local_file(root, ref, "materials.article") if ref else active_source(root)
+    source = active_source(root)
     if not source.is_file() or not count_characters(extract_body(source.read_text(encoding="utf-8-sig"))):
         fail("article", "缺少非空源文；请提供 article.md")
     return source
@@ -118,7 +117,7 @@ def validate(data: dict, root: Path, project: dict | None = None) -> dict:
                 if part_index == len(parts) - 1 and hold:
                     fail(f"{path}.narrationSegments[{part_index}].holdFrames",
                          "最后一段不能声明段间留白；收尾请使用 tailFrames")
-        content = obj(scene.get("content"), path + ".content", {"title", "entry", "props", "sourceIds"})
+        content = obj(scene.get("content"), path + ".content", {"title", "entry", "props"})
         if "title" in content:
             text(content.get("title"), path + ".content.title")
         props = content.get("props", {})
@@ -158,8 +157,6 @@ def validate(data: dict, root: Path, project: dict | None = None) -> dict:
                 fail(path + ".content.props.shots", f"重复镜头 ID：{shot['id']}")
             shot_ids.add(shot["id"])
             all_shots.append(shot)
-    from . import sources
-    sources.validate(root, data, (project or {}).get("type", ""))
     soundtrack.validate(data, root)
     return data
 

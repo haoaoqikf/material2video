@@ -13,13 +13,16 @@ from playwright.sync_api import sync_playwright
 
 from m2v.cli import main
 from m2v.core.errors import M2VError
-from m2v.core.project import file_inputs, load_current_prepared, load_project, save_prepared
+from m2v.core.project import load_current_prepared, load_project
+from film_runtime.core.project import file_inputs, save_prepared
 from m2v.core.video_config import storyboard_fps
 from m2v.engine import lookdev
-from m2v.types.scene_film import adapter, explainer
+from film_runtime.types.scene_film import explainer_prepare
+from m2v.types.scene_film import explainer
 from film_runtime.types.scene_film import soundtrack
 from film_runtime.types.scene_film import code_scenes, reading_pace
-from helpers.scene_film import board, fake_record, fake_tts, project, scene, scene_root
+from helpers.scene_film import (bind_fixture_implementation, bind_workspace_builder, board,
+                                fake_record, fake_tts, project, scene, scene_root)
 from helpers.scene_film import prepare_build, requires_node
 
 # 这些用例需要恢复不入库的字体或示例媒体，默认排除；本地用 --full 运行。
@@ -71,7 +74,8 @@ def test_timeline_audio_cues_and_seconds(tmp_path, monkeypatch, fps):
     root, manifest = project(tmp_path, data)
     fake_tts(monkeypatch)
     fake_record(monkeypatch)
-    prepared = adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    prepared = explainer_prepare.prepare(root, manifest)
     assert prepared["fps"] == prepared["props"]["fps"] == fps
     a, b = prepared["props"]["compiledScenes"]
     assert a["segmentWindows"] == {"a1": {"startFrame": fps, "endFrame": 2 * fps},
@@ -119,7 +123,7 @@ def test_soundtrack_offsets_use_actual_fps(tmp_path, monkeypatch, fps):
 
 def test_prepared_invalid_after_frame_rate_change(tmp_path):
     root, manifest = project(tmp_path, board(fps=60))
-    save_prepared(root, project=manifest, composition_id="ArticleExplainer", props={}, width=1920, height=1080,
+    save_prepared(root, project=manifest, composition_id="SceneFilm", props={}, width=1920, height=1080,
                   fps=60, duration_in_frames=60, inputs=file_inputs(root, manifest))
     manifest["output"]["fps"] = 30
     data = board(fps=30)
@@ -143,8 +147,9 @@ export default function Demo() {
 
 @requires_node
 @pytest.mark.slow
-def test_real_capture_encode_motion_and_cache(tmp_path, chromium_ready, capsys):
+def test_real_capture_encode_motion_and_cache(tmp_path, monkeypatch, chromium_ready, capsys):
     """一秒短片：全帧运动、共同时间点画面一致、同fps复用缓存及跨fps隔离。"""
+    bind_workspace_builder(monkeypatch)
     root, work, built = prepare_build(tmp_path, MOTION)
     assert built.returncode == 0, built.stderr
     target = {"id": "a", "startFrame": 0, "endFrame": 60, "durationInFrames": 60,

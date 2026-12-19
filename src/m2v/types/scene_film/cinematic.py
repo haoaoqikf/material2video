@@ -1,10 +1,8 @@
-"""通用镜头、look 与画面主张的声明校验；镜头分级只用于采集资源分配。"""
+"""三类镜头、look 与画面主张的声明校验。"""
 from __future__ import annotations
 
-from m2v.core.validate import fail, integer as _integer, number as _number, obj as _obj, text as _text
 from m2v.core.video_config import DEFAULT_FPS
-from m2v.core.project import subtitle_font_size
-
+from m2v.core.validate import fail, integer as _integer, number as _number, obj as _obj, text as _text
 
 TIERS = ("hero", "major", "minor")
 EASINGS = ("linear", "easeInCubic", "easeOutCubic", "easeInOutCubic",
@@ -20,13 +18,6 @@ MAX_CLAIMS = 12
 MAX_CLAIM_CHARS = 80
 LOOK_NUMBERS = ("grain", "bloom", "dof", "vignette")
 POST_NUMBERS = ("bloom", "dof", "grain", "vignette", "chromaticAberration")
-
-
-def validate_project(project: dict) -> None:
-    """旧档位声明一律拒绝，包括显式 null，避免静默改变制作语义。"""
-    if "productionProfile" in project:
-        fail("productionProfile", "制作档位已移除；请删除 productionProfile 并重新 prepare")
-    subtitle_font_size(project)
 
 
 def validate_claims(part: dict, path: str) -> None:
@@ -165,30 +156,3 @@ def validate_shots(props: dict, path: str, *, fps: int = DEFAULT_FPS) -> list[di
         if "note" in obj:
             _text(obj["note"], item + ".note")
     return shots
-
-
-def validate_shot_windows(scene_id: str, shots: list[dict], windows: dict[str, dict],
-                          duration: int) -> None:
-    """准备阶段：镜头时间窗必须落在它声明的位置上。
-
-    镜头**声明** `segment` 时，它必须完整覆盖该旁白段的窗口——这是作者对「这个镜头
-    讲的就是这段旁白」的承诺，也是本模块唯一能判定的对齐关系。没有声明的镜头只要求
-    落在幕时长内：hero 镜头通常要跨过留白与相邻旁白，不要求镜头长度服从固定配额。
-
-    真实分段时长来自 TTS，因此这条判定只能在准备阶段做，且必须在录制之前失败。
-    """
-    if not shots:
-        return
-    for shot in shots:
-        where = f"scenes[{scene_id}].content.props.shots[{shot['id']}]"
-        start, end = shot["startFrame"], shot["endFrame"]
-        if end > duration:
-            fail(where, f"时间窗 {start}～{end} 超出幕时长 {duration}")
-        if "segment" not in shot:
-            continue
-        window = windows.get(shot["segment"])
-        if window is None:
-            fail(where, f"引用了本幕不存在的旁白段：{shot['segment']}")
-        if start > window["startFrame"] or end < window["endFrame"]:
-            fail(where, f"时间窗 {start}～{end} 没有覆盖声明的旁白段 {shot['segment']}"
-                        f"（{window['startFrame']}～{window['endFrame']}）")

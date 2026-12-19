@@ -121,21 +121,6 @@ def create_project(directory: str | Path, video_type: str, materials: Mapping[st
     return create(directory, video_type, output=dict(output or {}))
 
 
-def save_prepared(root: Path, *, project: dict[str, Any], composition_id: str,
-                  props: dict[str, Any], width: int, height: int, fps: int,
-                  duration_in_frames: int, inputs: dict[str, str], audio: dict[str, Any] | None = None,
-                  subtitles: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    material_hash = _fingerprint({"project": project, "inputs": inputs})
-    prepared = {"contractVersion": 3, "projectId": project["id"], "type": project["type"],
-                "compositionId": composition_id, "props": props, "width": width, "height": height,
-                "fps": fps, "durationInFrames": duration_in_frames, "inputs": inputs,
-                "materialFingerprint": material_hash, "audio": audio or {},
-                "subtitles": subtitles or []}
-    prepared["preparedFingerprint"] = _fingerprint(prepared)
-    _write_json(root / PREPARED_FILE, prepared)
-    return prepared
-
-
 def load_current_prepared(root: Path, project: dict[str, Any]) -> dict[str, Any]:
     path = root / PREPARED_FILE
     try:
@@ -197,14 +182,3 @@ def load_current_prepared(root: Path, project: dict[str, Any]) -> dict[str, Any]
     if load_project(root)[1] != project:
         raise M2VError('执行期间磁盘作品描述已变化；请重新prepare')
     return prepared
-
-
-def file_inputs(root: Path, project: dict[str, Any]) -> dict[str, str]:
-    inputs = {'file:' + style_binding.BINDING: style_binding.sha256(
-        _local_reference(root, style_binding.BINDING))}
-    for name, reference in project["materials"].items():
-        file = _local_reference(root, reference)
-        if not file.is_file():
-            raise M2VError(f"作品材料不存在：{name}={file}")
-        inputs[name] = hashlib.sha256(file.read_bytes()).hexdigest()
-    return inputs

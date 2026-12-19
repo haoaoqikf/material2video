@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from m2v.core.errors import M2VError
-from m2v.engine import rhythm
-from m2v.engine import tts
+from film_runtime.core.errors import VideoError as M2VError
+from film_runtime.engine import rhythm
+from film_runtime.engine import tts
 
 RATE = 24000
 

@@ -1,0 +1,147 @@
+.gdp-film {
+  position: relative;
+  overflow: hidden;
+  background: #050e20;
+  color: #f7faff;
+  font-family: "M2V Sans", sans-serif;
+}
+
+.gdp-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.gdp-heading {
+  position: absolute;
+  z-index: 3;
+  left: 120px;
+  top: 58px;
+}
+
+.gdp-heading::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: -1px;
+  width: 13px;
+  height: 104px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8feff 0%, #91e6ff 22%, #3298ff 66%, rgba(23, 82, 255, .12) 100%);
+  box-shadow: 0 0 18px rgba(86, 190, 255, .7), 0 0 42px rgba(58, 103, 255, .5);
+}
+
+.gdp-heading h1 {
+  position: relative;
+  margin: 0;
+  font-size: 64px;
+  font-weight: 650;
+  letter-spacing: -.032em;
+  line-height: 1.05;
+  text-shadow: 0 2px 18px rgba(0, 8, 25, .7);
+}
+
+.gdp-heading .gdp-unit {
+  position: relative;
+  margin: 8px 0 0;
+  color: #99afd3;
+  font-size: 42px;
+  font-weight: 430;
+  line-height: 1;
+  letter-spacing: .006em;
+  text-shadow: 0 2px 12px rgba(0, 8, 25, .7);
+}
+
+.gdp-year {
+  position: absolute;
+  z-index: 2;
+  right: 118px;
+  top: 30px;
+  color: #f8fbff;
+  font-family: "M2V Inter", sans-serif;
+  font-size: 188px;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 42px rgba(115, 178, 255, .28), 0 4px 18px rgba(0, 6, 20, .55);
+}
+
+.gdp-year-flare {
+  position: absolute;
+  z-index: 3;
+  right: 30px;
+  top: 172px;
+  width: 490px;
+  height: 58px;
+  overflow: visible;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.gdp-overlay {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gdp-axis-tick {
+  position: absolute;
+  left: 120px;
+  transform: translateY(-100%);
+  color: #9eb4d7;
+  font: 430 42px "M2V Inter", sans-serif;
+  line-height: 1;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 8, 24, .75);
+}
+
+.gdp-axis-tick-zero {
+  color: #94abd0;
+}
+
+.gdp-value {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  color: #f8fbff;
+  font: 620 60px "M2V Inter", sans-serif;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 6, 22, .9), 0 0 30px rgba(13, 62, 154, .28);
+}
+
+.gdp-label {
+  position: absolute;
+  transform: translateX(-50%);
+  color: #f8fbff;
+  font-size: 54px;
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: .005em;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 6, 20, .92), 0 0 24px rgba(0, 9, 28, .5);
+}
+
+.gdp-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.gdp-flag {
+  display: block;
+  flex: none;
+  width: 58px;
+  height: 39px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(0, 6, 18, .5), inset 0 0 0 1px rgba(255, 255, 255, .16);
+}

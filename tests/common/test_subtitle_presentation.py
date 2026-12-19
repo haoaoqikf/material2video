@@ -4,9 +4,9 @@ from __future__ import annotations
 import pytest
 from PIL import Image
 
-from m2v.core.errors import M2VError
+from film_runtime.core.errors import VideoError
 from film_runtime.engine import subtitle_backing
-from m2v.engine.subtitles import split_translation
+from film_runtime.engine.subtitles import split_translation
 
 
 def test_translation_splits_on_matching_punctuation() -> None:
@@ -22,9 +22,9 @@ def test_translation_splits_on_matching_punctuation() -> None:
 
 
 def test_translation_count_mismatch_fails() -> None:
-    with pytest.raises(M2VError, match="英文翻译有 1 段"):
+    with pytest.raises(VideoError, match="英文翻译有 1 段"):
         split_translation("Only one sentence.", 2, "hook")
-    with pytest.raises(M2VError, match="英文翻译为空"):
+    with pytest.raises(VideoError, match="英文翻译为空"):
         split_translation("   ", 1, "hook")
 
 

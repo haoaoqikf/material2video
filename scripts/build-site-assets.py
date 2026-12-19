@@ -32,9 +32,6 @@ WORKS = (
     # 23/56.6/58/61/106s: Earth and Oort establish scale. At 58s Saturn's
     # rings and label both read clearly. 56.6–65.6s shows the edge-on reveal.
     Work("solar-system", "spatial-3d/solar-system-journey/outputs/video.mp4", 58, 56.6),
-    # 19.6/22/24.5/27.5/34s: 19.6s is mostly empty. At 27.5s the gold
-    # columns and bilingual subtitle are visible. 21–30s builds both halves.
-    Work("compound", "data-evolution/compound-after-20/outputs/video.mp4", 27.5, 21),
 )
 
 
@@ -87,7 +84,7 @@ def save_social_preview(directory: Path) -> None:
     )
     for name, size, position in (
         ("hero.jpg", (640, 360), (586, 42)),
-        ("poster-compound.jpg", (312, 176), (586, 418)),
+        ("poster-solar-system.jpg", (312, 176), (586, 418)),
     ):
         with Image.open(directory / name) as frame:
             crop = ImageOps.fit(frame, size, Image.Resampling.LANCZOS)

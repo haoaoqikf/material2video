@@ -8,7 +8,7 @@ import tempfile
 from m2v.core import style_binding as styles
 from m2v.core.assets import REPOSITORY_ROOT
 from m2v.core.errors import M2VError
-from m2v.materials.network import SafeHTTP
+from m2v.engine.network import SafeHTTP
 from . import dependencies
 from .storage import local, write
 

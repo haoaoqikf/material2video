@@ -175,8 +175,7 @@ def render_frames(
     音频不在这里合成：配音与字幕的合成、成片验收与交付权限都留在 Python 侧，
     与旧路径共用同一段代码，因此两条路径的成片参数不会各走一套。
 
-    这条路径每次单独起 Node（元数据由调用方另行读取），保留给金融专题导出等
-    需要分别控制两步的调用方；文章正式渲染走 :func:`render_session`。
+    并行分段时每个区间单独启动 Node，由调用方核对元数据。
     """
     concurrency = check_concurrency(concurrency)
     command = [

@@ -99,26 +99,19 @@ def _parser() -> argparse.ArgumentParser:
     assets.add_argument("--out", help="contact-sheet 的输出 PNG；省略时按作品或输入目录")
     assets.add_argument("--json", action="store_true", help="report/contact-sheet 输出 JSON")
 
-    ref = sub.add_parser("ref", help="获取、校验抖音参考素材并提取授权音轨")
-    ref.add_argument("workflow", choices=("fetch", "verify", "audio"))
-    ref.add_argument("target", help="分享文本/链接、待校验的参考素材目录，或 ref audio 的参考目录")
-    ref.add_argument("--output", help="参考素材根目录；省略时为 <工作区>/refs/douyin")
-    ref.add_argument("--headed", action="store_true", help="显示浏览器窗口，便于登录或完成验证")
-    ref.add_argument("--cookies", help="yt-dlp 使用的 Netscape cookie 文件路径")
-    ref.add_argument("--force", action="store_true", help="校验失败或需要更新时替换已有素材或音轨")
+    ref = sub.add_parser("ref", help="提取本地参考视频音轨到指定作品")
+    ref.add_argument("workflow", choices=("audio",))
+    ref.add_argument("target", help="本地参考视频文件")
+    ref.add_argument("--force", action="store_true", help="冲突时成对替换已有音轨与来源记录")
     ref.add_argument("--json", action="store_true", help="输出 JSON")
     ref.add_argument("--project", help="ref audio 的作品目录")
-    ref.add_argument("--name", help="ref audio 的音频文件名（不含扩展名；默认 ref-<作品ID>）")
+    ref.add_argument("--name", help="ref audio 的音频文件名（不含扩展名；默认 ref-<视频摘要前12位>）")
     ref.add_argument("--user-authorized", dest="user_authorized",
                      help="ref audio 必填：用户明确要求复用该参考作品音频的说明原文")
 
-    author = sub.add_parser("author", help="三类作品的语义审查、候选稿与素材操作")
-    author.add_argument("workflow", choices=("status", "input-review", "candidate", "adopt-candidate", "keyframes", "assets"))
+    author = sub.add_parser("author", help="三类作品的语义审查、状态与素材操作")
+    author.add_argument("workflow", choices=("status", "input-review", "keyframes", "assets"))
     author.add_argument("options", nargs=argparse.REMAINDER)
-    data = sub.add_parser("data", help="结构化数据来源编排")
-    data.add_argument("workflow", choices=("financial-plan",))
-    data.add_argument("--project", required=True)
-    data.add_argument("--duration-seconds", type=int)
     return parser
 
 

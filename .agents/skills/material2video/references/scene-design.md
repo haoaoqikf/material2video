@@ -85,7 +85,7 @@ RESEARCH.md、DESIGN.md 和每个正式场景文档固定保留；简化填写�
 
 在现有四问里写本轮观察问题、依据或缺口、窗口、显示条件和可接受的表现。结果另记媒体版本、实际覆盖、现象、取舍与仍未验证的部分，引用既有证据和问题记录。采用前回写有效结论，共同变化回写总设计，研究推断留在研究文档。未兑现或证据不足时按[推进与回退](production-workflow.md#推进与回退)处理，从最早受影响的一层重新开始。
 
-[复利归塔](../../../../examples/data-evolution/compound-after-20/design/scenes/two-towers.md#验证)分开查跨场身份、完整动作和精修落点。
+[复利归塔](https://github.com/haoaoqikf/material2video/blob/v0.1.0/examples/data-evolution/compound-after-20/design/scenes/two-towers.md#验证)分开查跨场身份、完整动作和精修落点。
 
 例如原承诺是手指张开驱动影子下颌，而当前只有手和影子同框并共同平移：可记录同框构图已观察，关节/下颌联动尚未实现或未验证；不能写成因果动作已通过，也不能为迁就实现把原承诺回写成只需平移。
 

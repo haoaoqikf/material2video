@@ -84,7 +84,6 @@ def test_both_loaders_reject_invalid_binding(work, problem):
 def test_old_or_modified_preparation_is_rejected_by_both_consumers(work):
     root, manifest = work
     inputs = standalone.file_inputs(root, manifest)
-    assert inputs == manager.file_inputs(root, manifest)
     params = dict(project=manifest, composition_id='SceneFilm', props={}, width=1920,
                   height=1080, fps=30, duration_in_frames=30)
     standalone.save_prepared(root, inputs=inputs, **params)

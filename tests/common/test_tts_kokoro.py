@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from m2v.core.errors import M2VError
-from m2v.engine import kokoro_tts, tts
+from film_runtime.core.errors import VideoError as M2VError
+from film_runtime.engine import kokoro_tts, tts
 
 
 def test_settings_pair_backend_with_voice_format() -> None:

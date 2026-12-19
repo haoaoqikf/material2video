@@ -40,24 +40,6 @@ def dispatch(args) -> int:
     if args.command == "ref":
         from m2v.reference.cli import main as reference_main
         return reference_main(args)
-    if args.command == "data":
-        root, manifest = load_project(args.project)
-        if manifest["type"] != "data-evolution":
-            raise M2VError("m2v data financial-plan 仅适用于数据演化作品")
-        from m2v.types.scene_film.sources import validate as validate_sources
-        storyboard = json.loads((root / manifest["materials"]["storyboard"]).read_text(encoding="utf-8-sig"))
-        if storyboard.get("version") != 9 or storyboard.get("schemaVersion") != 9:
-            raise M2VError("financial-plan 只接受 v9 分镜")
-        sources = validate_sources(root, storyboard, manifest["type"], allow_missing_financial_plan=True)
-        financial = [item["files"] for item in sources.values() if item["kind"] == "financial-series"]
-        if len(financial) != 1:
-            raise M2VError("financial-plan 需要分镜中恰好一个 financial-series 来源")
-        from m2v.types.financial.financial import prepare_line_plan
-        files = financial[0]
-        plan = prepare_line_plan(root, args.duration_seconds, files=files)
-        (root / files["plan"]).write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"已生成 {plan['durationSeconds']} 秒金融折线计划")
-        return 0
     if args.command in {"lookdev", "qa", "assets"}:
         # 三个检查入口各自解析自己的参数；这里只做统一分发。
         from m2v.engine import assets_audit, lookdev as lookdev_engine

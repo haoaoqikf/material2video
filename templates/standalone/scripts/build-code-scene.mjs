@@ -61,6 +61,8 @@ const result = await build({
       if (args.pluginData?.localResolution) return;
       if (!args.importer || args.importer === '<stdin>' || !within(root,args.importer) || args.importer.split(path.sep).includes('node_modules')) return;
       if (/^(?:m2v\/|https?:|\/\/)/.test(args.path)) throw new Error(`独立作品不接受主项目SDK或远程导入：${args.path}`);
+      // CSS 里的 url(#渐变id) 与 data: 内联资源是文档内引用，不是模块；原样交给打包器保留。
+      if (args.path.startsWith('#') || args.path.startsWith('data:')) return {path: args.path, external: true};
       const raw = args.path.endsWith('?raw');
       const specifier = raw ? args.path.slice(0,-4) : args.path;
       let resolved;

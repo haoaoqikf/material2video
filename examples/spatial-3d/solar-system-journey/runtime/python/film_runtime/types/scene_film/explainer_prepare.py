@@ -64,9 +64,6 @@ def prepare(root: Path, project: dict, *, voice=None, rate=None, rhythm=None) ->
     cache = root / "outputs/audio-cache"
     cache.mkdir(parents=True, exist_ok=True)
     inputs = file_inputs(root, project)
-    from . import sources as structured_sources
-    prepared_sources, source_inputs = structured_sources.prepare(root, source, project["type"])
-    inputs.update(source_inputs)
     inputs["tts"] = json.dumps(actual_tts, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     from film_runtime.core.fingerprints import fingerprint
     implementation = implementation_files()
@@ -90,10 +87,6 @@ def prepare(root: Path, project: dict, *, voice=None, rate=None, rhythm=None) ->
     inputs["subtitle"] = json.dumps(frame["subtitle"], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     # 先量测所有旁白，再分配无旁白镜头的剩余时间，绝不靠截断口播凑时长。
     scenes = copy.deepcopy(source["scenes"])
-    for scene in scenes:
-        scene["content"]["preparedSources"] = {
-            identity: prepared_sources[identity] for identity in scene["content"].get("sourceIds", [])
-        }
     measured, durations, overlaps, automatic = [], [], [], []
     hold_lists: list[list[int]] = []
     hits = 0
@@ -145,11 +138,6 @@ def prepare(root: Path, project: dict, *, voice=None, rate=None, rhythm=None) ->
         speech_start = cursor + leading
         scene.update(startFrame=start, endFrame=start+duration, durationInFrames=duration,
                      transitionFrames=overlap, transition=scene.get("transition", "cut"), segmentWindows={})
-        for identity, item in scene["content"]["preparedSources"].items():
-            payload = item["data"]
-            if (payload["fps"], payload["width"], payload["height"], payload["durationInFrames"]) != (
-                    fps, size[0], size[1], duration):
-                raise VideoError(f"幕 {scene['id']} 的来源 {identity} 帧率、画幅或时长与分镜不一致")
         # 前导留白必须真的写进音轨：字幕与镜头按 speech_start 排版，旁白若从 0 帧开始
         # 就会整片提前，出现“字幕在说、声音已走”的错位。
         if leading:
@@ -189,7 +177,6 @@ def prepare(root: Path, project: dict, *, voice=None, rate=None, rhythm=None) ->
                  compiledScenes=scenes, subtitleCues=cues, durationInFrames=cursor,
                  resolvedEvents=resolved_events, effectStartFrames=effect_start_frames)
     del props["scenes"]
-    props.pop("sources", None)
     subtitle_backing.apply(root, root / project["materials"]["storyboard"],
                            {"width": size[0], "height": size[1], "fps": fps, "props": props})
     media_dir = root / "outputs/media"

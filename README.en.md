@@ -12,10 +12,10 @@
 
 | Spatial 3D | Data evolution |
 | :---: | :---: |
-| [![Saturn's golden rings opening into view][solar-frame]][video-solar-system-journey] | [![Gold bars visualizing compound interest][compound-frame]][video-compound-after-20] |
-| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[40 Years of Compound Interest][video-compound-after-20]** · [Source][compound-source] |
+| [![Saturn's golden rings opening into view][solar-frame]][video-solar-system-journey] | 1980–2025 on a shared timeline · 15 seconds, landscape |
+| **[Solar System Journey][video-solar-system-journey]** · [Source][solar-source] | **[GDP per Capita in China, the US, and Russia][gdp-source]** |
 
-Select either cover to watch a nine-second silent clip. Explore the [portrait-format NVIDIA example][work-nvidia-revenue-market-cap] to see revenue and market cap on a shared timeline.
+Select the Saturn cover to watch a nine-second silent clip. Explore the [portrait-format NVIDIA example][work-nvidia-revenue-market-cap] to see revenue and market cap on a shared timeline.
 
 All three examples include storyboards, scene source, and local export steps. [Example projects and reproduction guide](examples/README.md)
 
@@ -44,6 +44,8 @@ Three video types share a standalone project foundation. Each project adopts the
 - `spatial-3d` renders 3D models and spaces.
 
 Create visuals in code or edit recorded media. Map routes and situational storytelling are available as techniques.
+External media can come from local files, public direct links, or Pixabay search, then enter a project through `m2v author assets import` and ledger checks; reference audio can be extracted from a local video with provenance.
+Data evolution scenes can import local data snapshots and draw them over time.
 Projects support clip previews and full exports, synthesized narration, project-local sound recipes, and bilingual subtitles with an adaptive halo.
 
 ## Documentation
@@ -70,9 +72,7 @@ See the [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies, fonts, m
 
 [repository]: https://github.com/haoaoqikf/material2video
 [solar-frame]: docs/site/assets/hero.jpg
-[compound-frame]: docs/site/assets/poster-compound.jpg
 [solar-source]: examples/spatial-3d/solar-system-journey/README.md
-[compound-source]: examples/data-evolution/compound-after-20/README.md
-[video-compound-after-20]: https://haoaoqikf.github.io/material2video/work-compound.html
+[gdp-source]: examples/data-evolution/china-us-russia-gdp-per-capita-glass/README.md
 [work-nvidia-revenue-market-cap]: https://haoaoqikf.github.io/material2video/work-nvidia.html
 [video-solar-system-journey]: https://haoaoqikf.github.io/material2video/work-solar-system.html

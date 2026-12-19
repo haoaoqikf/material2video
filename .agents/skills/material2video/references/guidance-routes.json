@@ -49,21 +49,6 @@
   },
   "conditional": [
     {
-      "id": "financial-source",
-      "when": "分镜实际声明financial-series来源；固定数学模型不触发",
-      "guide": "references/financial-timeseries-video.md"
-    },
-    {
-      "id": "construction-source",
-      "when": "分镜实际声明construction来源",
-      "guide": "references/building-construction-video.md"
-    },
-    {
-      "id": "vehicle-source",
-      "when": "分镜实际声明vehicle-model来源",
-      "guide": "references/vehicle-showcase-video.md"
-    },
-    {
       "id": "mechanisms",
       "when": "可选：需要讲解手法灵感或查询已有机制实现入口",
       "guide": "references/scene-design.md#可选讲解机制"
@@ -97,11 +82,6 @@
       "id": "sourcing",
       "when": "检索、评估、整理外部素材或核对来源台账",
       "guide": "references/material-sourcing.md"
-    },
-    {
-      "id": "material-library",
-      "when": "跨作品建库、批量索引、语义检索或精裁已有候选时按需使用",
-      "guide": "references/material-sourcing.md#完整工作层发现获取索引检索预览选择"
     },
     {
       "id": "voice",

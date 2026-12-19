@@ -6,11 +6,11 @@ import json
 import pytest
 
 from m2v.core.errors import M2VError
-from m2v.core.project import create_project, file_inputs, load_current_prepared, load_project, save_prepared
-from m2v.types.scene_film import adapter
+from m2v.core.project import create_project, load_current_prepared, load_project
+from film_runtime.core.project import file_inputs, load_project as local_load_project, save_prepared
 from film_runtime.core.errors import VideoError
 from film_runtime.types.scene_film import explainer_prepare, explainer_render
-from helpers.scene_film import fake_record, fake_tts, project
+from helpers.scene_film import bind_fixture_implementation, fake_record, fake_tts, project
 
 # 这些用例需要恢复不入库的字体或示例媒体，默认排除；本地用 --full 运行。
 pytestmark = pytest.mark.restored
@@ -29,10 +29,10 @@ def test_invalid_subtitle_configuration_fails_before_prepare(tmp_path, subtitle)
     manifest = json.loads(path.read_text(encoding="utf-8"))
     with pytest.raises(M2VError, match=r"output\.subtitle"):
         load_project(tmp_path)
-    # 直接调用适配器也必须先拒绝，不能等到构建或 TTS 才失败。
-    for operation in (adapter.validate, adapter.prepare):
-        with pytest.raises(M2VError, match=r"output\.subtitle"):
-            operation(tmp_path, manifest)
+    # 独立作品运行时同样在准备前拒绝非法字幕配置，不能等到构建或 TTS 才失败。
+    with pytest.raises(VideoError, match=r"output\.subtitle"):
+        local_load_project(tmp_path)
+    assert isinstance(manifest, dict)
 
 
 @pytest.mark.parametrize("font_size", [24, 52, 56])
@@ -71,6 +71,7 @@ def test_browser_uses_prepared_subtitle_size_and_rejects_drift(tmp_path, monkeyp
     manifest["output"]["subtitle"] = {"fontSize": 52}
     fake_tts(monkeypatch)
     fake_record(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
     prepared = explainer_prepare.prepare(root, manifest)
     # 量测对照准备字号而非画幅默认40；实际DOM必须为52才能通过。
     assert explainer_render.layout_check(root, prepared)["status"] == "pass"

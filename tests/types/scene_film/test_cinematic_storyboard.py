@@ -8,9 +8,9 @@ import pytest
 from m2v.core.errors import M2VError
 from film_runtime.core.errors import VideoError
 from m2v.core.project import load_project
-from m2v.types.scene_film import adapter, explainer
+from m2v.types.scene_film import explainer
 from film_runtime.types.scene_film import code_scenes, explainer_prepare
-from helpers.scene_film import board, fake_record, fake_tts, project, scene, scene_root
+from helpers.scene_film import bind_fixture_implementation, board, fake_record, fake_tts, project, scene, scene_root
 
 # 这些用例需要恢复不入库的字体或示例媒体，默认排除；本地用 --full 运行。
 pytestmark = pytest.mark.restored
@@ -22,6 +22,7 @@ def prepare_with(tmp_path, monkeypatch, data, *, seconds=1, **options):
     root, manifest = project(tmp_path, data)
     fake_tts(monkeypatch, seconds=seconds)
     calls = fake_record(monkeypatch)
+    bind_fixture_implementation(root, monkeypatch)
     prepared = explainer_prepare.prepare(root, manifest, **options)
     return root, manifest, prepared, calls
 
@@ -49,7 +50,7 @@ def test_standard_board_keeps_reading_hold_and_windows(tmp_path, monkeypatch):
     windows = prepared["props"]["compiledScenes"][0]["segmentWindows"]
     assert windows["a-line"] == {"startFrame": 0, "endFrame": 60}
     assert "productionProfile" not in prepared["props"]
-    assert prepared["inputs"]["productionContract"] == "five-types-v2"
+    assert prepared["inputs"]["productionContract"] == "standalone-v3"
     assert "profile" not in prepared["inputs"]
 
 
@@ -62,7 +63,7 @@ def test_standard_record_config_omits_cinematic_keys():
     frame = {"width": 1920, "height": 1080, "subtitle": {"safeArea": {"x": 1, "y": 2, "width": 3, "height": 4}}}
     config = code_scenes.scene_config(target, frame, {"a": {"src": "/media/a.png"}})
     assert set(config) == {"productionContract", "props", "fps", "durationInFrames", "width", "height",
-                           "subtitleSafeArea", "segmentWindows", "media", "sources"}
+                           "subtitleSafeArea", "segmentWindows", "media"}
 
 
 def test_cinematic_config_carries_profile_and_claims():
@@ -180,8 +181,9 @@ def test_shot_must_cover_the_declared_segment_before_recording(tmp_path, monkeyp
     root, manifest = project(tmp_path, data)
     fake_tts(monkeypatch, seconds=8)
     calls = fake_record(monkeypatch)
-    with pytest.raises(M2VError, match="没有覆盖声明的旁白段"):
-        adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    with pytest.raises(VideoError, match="没有覆盖声明的旁白段"):
+        explainer_prepare.prepare(root, manifest)
     assert calls == []
 
 
@@ -219,7 +221,7 @@ def test_longer_narration_preserves_each_subject_observation(tmp_path, monkeypat
 @pytest.mark.media
 def test_subject_budget_rejects_longer_speech_instead_of_removing_observation(tmp_path, monkeypatch):
     data = board(scenes=[scene(durationFrames=240, leadInFrames=60, tailFrames=120, readingHoldFrames=0)])
-    with pytest.raises(M2VError, match="不足以容纳旁白、留白"):
+    with pytest.raises(VideoError, match="不足以容纳旁白、留白"):
         prepare_with(tmp_path, monkeypatch, data, seconds=3)
 
 
@@ -249,7 +251,7 @@ def test_segment_hold_counts_toward_the_minimum_duration(tmp_path, monkeypatch):
                 {"id": "b-line", "text": "继续观察，再修正做法。"}]
     data = board(scenes=[scene(narrationSegments=segments, leadInFrames=0, tailFrames=0,
                                readingHoldFrames=0, durationFrames=299)])
-    with pytest.raises(M2VError, match="不足以容纳旁白、留白"):
+    with pytest.raises(VideoError, match="不足以容纳旁白、留白"):
         prepare_with(tmp_path, monkeypatch, data, seconds=1)
 
 

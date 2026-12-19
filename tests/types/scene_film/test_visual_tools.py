@@ -8,9 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from helpers.scene_film import WEB, board, scene, scene_root, scene_page, fake_record, fake_tts, project, requires_node
+from helpers.scene_film import bind_fixture_implementation, WEB, board, scene, scene_root, scene_page, fake_record, fake_tts, project, requires_node
 from m2v.core.errors import M2VError
-from m2v.types.scene_film import adapter, explainer
+from film_runtime.types.scene_film import explainer_prepare
+from m2v.types.scene_film import explainer
 
 
 def test_transition_registry_validation(tmp_path):
@@ -29,7 +30,8 @@ def test_transition_preparation_keeps_single_frame_overlap(tmp_path, monkeypatch
         scene('b', durationFrames=12, narrationSegments=[], transition='wipe-left', transitionFrames=1)])
     root, manifest = project(tmp_path, data)
     fake_record(monkeypatch); fake_tts(monkeypatch)
-    prepared = adapter.prepare(root, manifest)
+    bind_fixture_implementation(root, monkeypatch)
+    prepared = explainer_prepare.prepare(root, manifest)
     a, b = prepared['props']['compiledScenes']
     assert prepared['durationInFrames'] == 41
     assert b['transition'] == 'wipe-left' and b['startFrame'] == a['endFrame'] - 1

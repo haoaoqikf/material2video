@@ -1,8 +1,10 @@
-"""声音素材摘要；校验与解析由作品本地运行时负责，不在共享层联网。"""
+"""主项目校验用的声音素材摘要；解码、混音与合成由作品本地运行时负责。"""
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+
+SAMPLE_RATE = 24000
 
 
 def asset_digest(path: Path) -> str:

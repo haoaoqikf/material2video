@@ -35,10 +35,10 @@ ACL 只有 `SYSTEM` / `Administrators` / `OWNER RIGHTS` 且关闭继承；文件
 
 交付的画面结论引用[制作与验收](stage-production.md#验收交付)登记的当前候选、观看尺寸、观察窗口和证据覆盖。实际采用的案例留在作品研究与对照来源中，交付说明集中交代已验证的对象、变化与结果。
 
-渲染成功后会在成片旁写一份溯源，例如 `video.mp4` → `video.provenance.json`。
+预演与正式导出成功后都会在对应输出旁写一份溯源，例如 `video.mp4` → `video.provenance.json`、`previews/video.mp4` → `previews/video.provenance.json`。
 它回答的是「这支片子是哪一版资产渲的」，因为成片不入库、也没有别的东西会提醒你它
 已经落后于源码：实测发生过两支作品的成片比动效重写早了几个小时，仍然带着被修掉的
-旧曲线，看上去却仍然是「上次验收通过」的样子。只有正式导出写溯源，预演不写。
+旧曲线，看上去却仍然是「上次验收通过」的样子。预演与正式导出都写溯源，并与各自窗口和准备指纹一起复核。
 `schemaVersion` 当前为 1。三类共用同一形状，例如：
 
 ```json
@@ -56,7 +56,7 @@ ACL 只有 `SYSTEM` / `Administrators` / `OWNER RIGHTS` 且关闭继承；文件
 }
 ```
 
-`type` 是三类之一；`preparedFingerprint` 对应 `outputs/prepared.json`。 `inputs` 记录分镜、实现、来源文件、声音与可达渲染代码的摘要；有声作品另写声音与交付字段。结构化来源经相同的准备记录与溯源机制绑定，不另写专项格式。
+`type` 是三类之一，`preparedFingerprint` 对应 `outputs/prepared.json`。`inputs` 记录分镜、实现、本地数据、声音与可达渲染代码的摘要。有声作品另写声音与交付字段。
 
 有声作品的 `audio.masterSampleRate` 与 `audio.masterChannels` 读取实际母版WAV头；旁白为单声道不代表混音母版也是单声道。不要把这些来源字段与最终AAC的采样率、声道数混用。
 

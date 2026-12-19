@@ -30,14 +30,20 @@ def test_registry_covers_model_config_and_chinese_voices() -> None:
     assert {voice["voice"] for voice in listing["voices"]} == voices
 
 
-def test_runtime_tts_mirrors_stay_identical() -> None:
-    for name in ("tts.py", "kokoro_tts.py"):
-        source = (ROOT / "src/m2v/engine" / name).read_text(encoding="utf-8")
-        expected = (source.replace("m2v.", "film_runtime.")
-                    .replace("from m2v ", "from film_runtime ")
-                    .replace("M2VError", "VideoError"))
-        actual = (TEMPLATE / "runtime/python/film_runtime/engine" / name).read_text(encoding="utf-8")
-        assert actual == expected, f"{name} 与主项目镜像不一致，请重新生成模板"
+def test_tts_synthesis_lives_in_workspace_runtime() -> None:
+    from m2v.engine import kokoro_tts as manager_kokoro
+    from m2v.engine import tts as manager_tts
+
+    data = json.loads(
+        (ROOT / "src/m2v/engine/kokoro_voices.json").read_text(encoding="utf-8"))
+    assert {voice["voice"] for voice in manager_kokoro.voice_names()} == {
+        voice["voice"] for voice in data["voices"]}
+    assert not hasattr(manager_tts, "scene_audio")
+    assert not hasattr(manager_tts, "preparation")
+    for name in ("tts.py", "kokoro_tts.py", "qwen3_tts.py", "subtitles.py", "rhythm.py"):
+        assert (TEMPLATE / "runtime/python/film_runtime/engine" / name).is_file()
+    source = (ROOT / "src/m2v/engine/tts.py").read_text(encoding="utf-8")
+    assert "def scene_audio" not in source and "def synthesize" not in source
 
 
 def test_setup_restores_models_only_for_explicit_local_backend(monkeypatch) -> None:

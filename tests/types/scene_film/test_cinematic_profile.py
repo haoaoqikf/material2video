@@ -1,8 +1,8 @@
 """cinematic 档位：档位解析与可选字段契约。"""
 import pytest
 
-from m2v.core.errors import M2VError
-from m2v.types.scene_film import cinematic
+from film_runtime.core.errors import VideoError as M2VError
+from film_runtime.types.scene_film import cinematic
 
 
 def hero(identity: str, start: int, end: int) -> dict:

@@ -25,8 +25,8 @@ v9 的画幅、配色、构图与动效都由**作品代码**决定：分镜里�
 只写一边、写成非整数、方屏或其他组合一律拒绝。全片使用同一画幅，不自动裁切或重新排版。
 `targetSeconds` 为 1～600 的整数，默认 60，只用于分配无旁白镜头的剩余时长。
 
-`input` 为 `{"kind":"article"}` 时绑定作品 `article.md` 或明确采用的 `article.accepted.md`
-（也可在 `project.materials.article` 指定作品内文件），必须先通过源文语义审查；为
+`input` 为 `{"kind":"article"}` 时只读取作品根目录的 `article.md`，必须先通过源文语义审查；
+发现旧采用稿 `article.accepted.md` 时明确失败，不自动换稿或删除。为
 `{"kind":"topic","topic":"<非空主题>"}` 时只声明主题，跳过源文与源文语义审查，此时每幕必须
 声明 `keywords`。
 
@@ -36,7 +36,7 @@ v9 的画幅、配色、构图与动效都由**作品代码**决定：分镜里�
 1～`600 × fps`的整数，声明后必须容得下旁白、默认0.4秒阅读停留与转场，不得截断口播，它同时是录制片段
 长度。场景及旁白 ID 全片唯一；未知字段、`visual`、`aspectRatio` 与旧的展示元素字段一律拒绝。
 
-`content` 接受 `title`（可选，仅作元数据）、`entry`（必填）、`props`（可选，默认空对象）与 `sourceIds`（可选，当前幕引用的结构化来源 ID）。
+`content` 接受 `title`（可选，仅作元数据）、`entry`（必填）和 `props`（可选，默认空对象）。
 `content.props` 可声明保留键 `capture`：
 
 ```json
@@ -222,12 +222,10 @@ function useMediaAsset(id: string) {
 {"version":9,"schemaVersion":9,"fps":30,"width":1920,"height":1080,"title":"反馈帮助改进","input":{"kind":"article"},"targetSeconds":60,"scenes":[{"id":"opening","template":"code","content":{"title":"开场","entry":"scenes/opening.tsx"},"narrationSegments":[{"id":"line","text":"观察结果，根据反馈修正下一次的做法。"}]}]}
 ```
 
-完整示例：[复利 40 年](../../../../examples/data-evolution/compound-after-20/storyboard.json)、
+完整示例：[中美俄人均GDP](../../../../examples/data-evolution/china-us-russia-gdp-per-capita-glass/storyboard.json)、
 [太阳系之旅](../../../../examples/spatial-3d/solar-system-journey/storyboard.json)。当前规格见
 [three-video-types](../../../../openspec/specs/three-video-types/spec.md)。
 
-## 结构化来源（v9）
+## 本地数据与资源
 
-顶层可声明 `sources`：来源 ID 到 `{kind, files}` 的映射。`financial-series` 只可用于 `data-evolution`，文件角色为 `request`、`prices`、`plan`；`construction` 和 `vehicle-model` 只可用于 `spatial-3d`，角色分别为 `building`/`construction`/`assets` 和 `showcase`/`assets`。文件均须在作品内存在，不能越界。幕内 `content.sourceIds` 必须引用已声明的 ID，不能重复。准备验证来源材料与资产摘要，把数据与实现绑定到准备指纹，并要求来源画幅、帧率和时长与本幕一致。
-
-当前只渲染这三种来源的场景绘制入口：采用后的本地 `../src/code-scene/sources` 提供 `FinancialSeriesScene`、`ConstructionScene`、`VehicleScene`；也可从同一本地模块的 `useSceneSource(id)` 取经验证数据自行绘制。普通分镜中的 `sources` 只是准备输入，不会自动在画面出现。
+场景以相对路径导入作品内的数据快照，构建发现的输入文件纳入准备指纹。本地登记的图片、视频等资源继续按[媒体导入和来源契约](article-media-and-sound.md)使用。顶层 `sources` 和幕内 `content.sourceIds` 已退役，校验拒绝这两个字段。

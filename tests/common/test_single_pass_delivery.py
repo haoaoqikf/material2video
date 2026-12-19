@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 import pytest
-from m2v.core import delivery
+from film_runtime.core import delivery
+from film_runtime.core.errors import VideoError
 from m2v.core.errors import M2VError
 from m2v.core.preview import window
 
@@ -30,10 +31,10 @@ def test_one_generation_retry_validation_delivery_and_damage(tmp_path, monkeypat
     def verify(path):
         counts["verify"] += 1
         if reject[0]:
-            raise M2VError("bad check")
+            raise VideoError("bad check")
     def run():
         return delivery.export_once(target, dict(state), generate, verify, lambda: dict(state))
-    with pytest.raises(M2VError):
+    with pytest.raises(VideoError):
         run()
     assert target.read_bytes() == b"old"
     assert counts["generate"] == 1
@@ -53,10 +54,10 @@ def test_one_generation_retry_validation_delivery_and_damage(tmp_path, monkeypat
     run(); run()
     assert target.read_bytes() == b"new" and target.with_suffix(".provenance.json").is_file()
     assert counts["generate"] == 1
-    Path(delivery.read_record(tmp_path)["path"]).write_bytes(b"damage")
+    (tmp_path.parent / delivery.read_record(tmp_path)["path"]).write_bytes(b"damage")
     run()
     assert counts["generate"] == 1, "有效交付仍在，应恢复候选而非重渲染"
-    Path(delivery.read_record(tmp_path)["path"]).write_bytes(b"damage")
+    (tmp_path.parent / delivery.read_record(tmp_path)["path"]).write_bytes(b"damage")
     target.write_bytes(b"damage")
     run()
     assert counts["generate"] == 2
@@ -69,11 +70,11 @@ def test_concurrent_export_rejected_and_input_change_discards(tmp_path):
     target = tmp_path / "video.mp4"
     binding = {"preparedFingerprint": "v1"}
     with delivery._lock(tmp_path):
-        with pytest.raises(M2VError, match="拒绝重复"):
+        with pytest.raises(VideoError, match="拒绝重复"):
             delivery.export_once(target, binding, lambda _: None, lambda _: None, lambda: binding)
     def generate(path):
         path.write_bytes(b"changed")
-    with pytest.raises(M2VError, match="输入变化"):
+    with pytest.raises(VideoError, match="输入变化"):
         delivery.export_once(target, binding, generate, lambda _: None, lambda: {"preparedFingerprint": "v2"})
     assert not target.exists()
     assert not list((tmp_path / "candidates").glob("*.mp4"))

@@ -96,11 +96,6 @@ def cleanup_after_render(outputs_dir: str | Path, current_video: str | Path, *, 
             _remove_tree(child, outputs, failures, keep=keep)
     if outputs / "preview-record.json" not in keep:
         _unlink(outputs / "preview-record.json", failures)
-    if not preserve_previews:
-        financial_preview_record = outputs / "previews" / "preview-record.json"
-        if financial_preview_record.is_file() and financial_preview_record not in keep:
-            _unlink(financial_preview_record, failures)
-
     # Old final videos and their known output sidecars can occur at any depth,
     # including history/. Render inputs and recording workspaces own their cleanup.
     candidates = list(_iter_output_files(outputs, failures))
