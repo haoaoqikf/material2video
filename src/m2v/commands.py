@@ -29,7 +29,7 @@ def dispatch(args) -> int:
         return production_dispatch(args)
     if args.command == "types":
         listing = [
-            {"type": entry.name, "description": entry.description, "defaultStyle": entry.default_style}
+            {"type": entry.name, "description": entry.description}
             for entry in sorted(catalog().entries(), key=lambda entry: entry.name)
         ]
         print(json.dumps(listing, ensure_ascii=False, indent=2))

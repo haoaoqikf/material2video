@@ -16,30 +16,10 @@ from m2v.production import ledger, reviews, issues
 from m2v.production.storage import read, write, receipt, local, locked
 
 
-def install_test_style(root):
-    """隔离测试只使用生成的本地参考原件，不访问外部参考站点。"""
-    from m2v.core import style_binding as style
-    path = root/style.BINDING
-    data = read(path)
-    visual = data['visualStyle']
-    image = root/'design/reference-test.png'
-    Image.new('RGB', (20, 16), 'green').save(image)
-    sha = digest(image)
-    for ref in visual['references']:
-        ref['evidence']['sha256'] = sha
-    visual['snapshot'] = {ref['id']: {'path': 'design/reference-test.png', 'sha256': sha}
-                          for ref in visual['references']}
-    data['referenceDigest'] = style.fingerprint(visual)
-    write(path, data)
-    release = read(root/style.RELEASE)
-    write(root/style.RELEASE, {**release, 'referenceDigest': data['referenceDigest']})
-
-
 @pytest.fixture
 def work(tmp_path, monkeypatch):
     root = tmp_path / "work"
     create_project(root, "text-motion", {"storyboard": "storyboard.json"})
-    install_test_style(root)
     (root / "storyboard.json").unlink(missing_ok=True)
     (root / "DESIGN.md").unlink(missing_ok=True)
     manifest = load_project(root)[1]
@@ -534,7 +514,6 @@ def test_real_video_window_frames_and_metadata(tmp_path):
 
     root = tmp_path / "work"
     create_project(root, "text-motion", {"storyboard": "storyboard.json"})
-    install_test_style(root)
     manifest = load_project(root)[1]
     out = outputs(root)
     out.mkdir()
@@ -586,7 +565,7 @@ def test_real_video_window_frames_and_metadata(tmp_path):
     process = reviews.package(root, manifest, direct)
     current = read(process / "manifest.json")
     assert current["reviewType"] == "process" and current["blindId"] is None
-    assert read(process / "style-references.json")["conditionsAvailable"]
+    assert read(process / "conditions.json") == r["conditions"]
     assert reviews.import_report(root, manifest, report((root, manifest), process))["verdict"] == "pass"
     r["items"][0]["window"] = [0, 60]
     with pytest.raises(M2VError, match="完整观察"):
@@ -597,7 +576,6 @@ def test_real_video_window_frames_and_metadata(tmp_path):
 def test_real_image_metadata_removed(tmp_path):
     root = tmp_path / "work"
     create_project(root, "text-motion", {"storyboard": "storyboard.json"})
-    install_test_style(root)
     manifest = load_project(root)[1]
     out = outputs(root)
     out.mkdir()
@@ -842,10 +820,8 @@ def test_archived_review_can_be_compared_and_exported_as_an_isolated_copy(work):
 
     compare = reviews.compare(root, manifest, blind["id"])
     reviews.import_report(root, manifest, report(work, compare))
-    # 盲包已封存候选帧；对照包新增唯一参考媒体对象。
-    reference_size = next(compare.glob("style-*.png")).stat().st_size
     compacted = review_blobs.compact(compare)
-    assert compacted["objectBytesAdded"] == reference_size
+    assert compacted["objectBytesAdded"] == 0
     assert ledger.status(root, manifest)["trial"][0]["status"] == "pass"
 
     destination = root / "isolated-review"

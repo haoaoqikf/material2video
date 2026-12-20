@@ -76,9 +76,9 @@ pnpm run render
 
 ## 当前能力
 
-`m2v types` 列出每类的默认参考及修订。图文动效采用 IBM 动态排版，数据演化采用苹果风格（Apple Design Style），三维空间采用 NASA SVS 科学可视化。初始化把参考清单和发布摘要封存在工程的 `design/style-binding.json` 与 `design/style-release.json`。已有工程按固化修订校验。
+`m2v types` 列出三类视频及说明。三类共用[视频视觉设计原则](.agents/skills/material2video/references/visual-design.md)，以结构极简、材质丰富、空间立体、光影灵动指导自主设计；图文动效、数据演化与三维空间只决定各自的专业表达重点。新工程使用 project v4、准备记录 v4 和分镜 v9，不包含默认风格参考或绑定文件。
 
-三类创作从观众要理解的结果出发，按实际案例确定画面和验证方法。自审与独立评审核对实际媒体、具体缺陷和已登记的可观察条件。抽象审美偏好只作创作背景。[制作入口](.agents/skills/material2video/SKILL.md) · [视觉复核](.agents/skills/material2video/references/visual-review-rubric.md) · [苹果风格与案例观察点](.agents/skills/material2video/references/apple-design-style.md)
+三类创作从观众要理解的结果出发，通过实际试制和按需案例调研确定画面与验证方法。自审与独立评审核对当前媒体、可定位的问题和已登记的可观察条件；没有外部参考时直接按中性条件对照。抽象审美偏好只作创作背景。[制作入口](.agents/skills/material2video/SKILL.md) · [视觉设计原则](.agents/skills/material2video/references/visual-design.md) · [视觉复核](.agents/skills/material2video/references/visual-review-rubric.md)
 
 <!-- generated:type-catalog:start -->
 - `text-motion`：代码生成文字和图形，侧重排版与动效

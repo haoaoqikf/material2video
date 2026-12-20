@@ -53,7 +53,7 @@ def test_status_reports_candidate_failure_and_review_independently(tmp_path, mon
 def test_status_does_not_create_the_local_environment(tmp_path):
     root = tmp_path / 'work'
     (root / 'outputs').mkdir(parents=True)
-    manifest = {'schemaVersion': 3, 'id': 'status-readonly', 'type': 'text-motion',
+    manifest = {'schemaVersion': 4, 'id': 'status-readonly', 'type': 'text-motion',
                 'materials': {'storyboard': 'storyboard.json'}, 'output': {'fps': 30}}
     (root / 'project.json').write_text(json.dumps(manifest), encoding='utf-8')
     (root / 'storyboard.json').write_text('{"version": 9, "schemaVersion": 9, "scenes": []}',

@@ -176,7 +176,7 @@ def deliver(root: Path, project: dict, identity: str, *, blind_id: str, comparis
                 or value['entry'] not in request['sources']
                 or not {value['width'], 393}.issubset(request['displaySizes'])
                 or not request.get('conditions')):
-            raise M2VError('评审未覆盖本次同源关键帧、来源或实际目标参考')
+            raise M2VError('评审未覆盖本次同源关键帧、来源或具体观察条件')
     if any(item['required'] and item['status'] != 'closed'
            for item in issues.load(root, required=True, active_only=True)):
         raise M2VError('当前周期仍有未关闭必改项；不得缩小范围或以新样品绕过')
@@ -212,7 +212,7 @@ def deliver(root: Path, project: dict, identity: str, *, blind_id: str, comparis
 def review(root: Path, project: dict, identity: str, *, targets: dict) -> Path:
     """从当前凭据派生完整请求，作者只提供实际目标与必要采用条件。"""
     from . import reviews
-    fields(targets, {'references', 'conditions'}, {'referenceUses', 'sceneIds'})
+    fields(targets, {'conditions'}, {'references', 'sceneIds'})
     value, _ = load(root, project, identity)
     request = {'version': REVIEW_VERSION, 'round': 'trial', 'purpose': 'keyframe', 'fps': value['fps'],
                'items': review_items(value), 'sceneIds': [],

@@ -50,7 +50,7 @@ def test_standard_board_keeps_reading_hold_and_windows(tmp_path, monkeypatch):
     windows = prepared["props"]["compiledScenes"][0]["segmentWindows"]
     assert windows["a-line"] == {"startFrame": 0, "endFrame": 60}
     assert "productionProfile" not in prepared["props"]
-    assert prepared["inputs"]["productionContract"] == "standalone-v3"
+    assert prepared["inputs"]["productionContract"] == "standalone-v4"
     assert "profile" not in prepared["inputs"]
 
 

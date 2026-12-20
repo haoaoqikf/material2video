@@ -124,7 +124,7 @@ def scene_config(scene: dict, frame: dict, media: dict, *, fps: int = DEFAULT_FP
     """录制配置与片段缓存输入；统一契约不复用旧档位缓存。"""
     props = scene["content"].get("props", {})
     settings = capture_settings(props)
-    config = {"productionContract": "standalone-v3", "props": _visible_props(props), "fps": validate_fps(fps),
+    config = {"productionContract": "standalone-v4", "props": _visible_props(props), "fps": validate_fps(fps),
               "durationInFrames": scene["durationInFrames"],
               "width": frame["width"], "height": frame["height"],
               "subtitleSafeArea": frame["subtitle"]["safeArea"],

@@ -94,9 +94,9 @@
       "guide": "references/reference-video-analysis.md"
     },
     {
-      "id": "design-cases",
-      "when": "从观众理解问题定位可观察案例，按生效风格和专项用途借鉴",
-      "guide": "references/apple-design-style.md"
+      "id": "visual-design",
+      "when": "确定画面方向、运用四项视觉原则或从表达问题定位可借鉴的观察",
+      "guide": "references/visual-design.md"
     },
     {
       "id": "component-research",

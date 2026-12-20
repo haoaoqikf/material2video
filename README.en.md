@@ -37,13 +37,13 @@ Each project runs with its own source, dependency locks, and asset recovery scri
 
 ## Current capabilities
 
-Three video types share a standalone project foundation. Each project adopts the components and media it needs.
+Three video types share a standalone project foundation and four visual design principles: minimal structure, rich materials, spatial depth, and light and motion. The type determines the professional focus. Projects use project manifest v4, prepared record v4, and storyboard v9, with no default style references or binding files. Each project adopts the components and media it needs.
 
 - `text-motion` generates text and graphics in code for typography and motion.
 - `data-evolution` visualizes changes in structured data.
 - `spatial-3d` renders 3D models and spaces.
 
-Create visuals in code or edit recorded media. Map routes and situational storytelling are available as techniques.
+Create visuals in code or edit recorded media, researching references only when they help the current goal. Map routes and situational storytelling are available as techniques.
 External media can come from local files, public direct links, or Pixabay search, then enter a project through `m2v author assets import` and ledger checks; reference audio can be extracted from a local video with provenance.
 Data evolution scenes can import local data snapshots and draw them over time.
 Projects support clip previews and full exports, synthesized narration, project-local sound recipes, and bilingual subtitles with an adaptive halo.

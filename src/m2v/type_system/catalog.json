@@ -1,12 +1,12 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "types": [
     {
       "name": "text-motion",
       "description": "图文动效",
       "summary": "代码生成文字和图形，侧重排版与动效",
       "plan": "代码生成文字和图形，侧重排版与动效",
-      "skillGuide": "看文字层级、揭示节拍和阅读窗口。",
+      "skillGuide": "构图、排版、信息层级、图文关系、揭示节奏。",
       "materials": [
         {
           "name": "storyboard",
@@ -41,20 +41,14 @@
             ]
           }
         }
-      ],
-      "defaultStyle": {
-        "id": "ibm-2x-kinetic-type",
-        "revision": 1,
-        "source": "references/ibm-2x-kinetic-type-1.json",
-        "referenceDigest": "fdcf100ddfff220ebf4727ef58ffe2ef4257828ad677a5ea88d130133d378a4b"
-      }
+      ]
     },
     {
       "name": "data-evolution",
       "description": "数据演化",
       "summary": "结构化数据的可视化变化",
       "plan": "结构化数据的可视化变化",
-      "skillGuide": "苹果风格（Apple Design Style）。核对信息层级、数据口径、可比尺度和变化过程。",
+      "skillGuide": "数据准确性、视觉编码、变化过程、比较关系。",
       "materials": [
         {
           "name": "storyboard",
@@ -89,20 +83,14 @@
             ]
           }
         }
-      ],
-      "defaultStyle": {
-        "id": "apple-keynote-presentation",
-        "revision": 2,
-        "source": "references/apple-keynote-presentation-2.json",
-        "referenceDigest": "51f508e7f833b4443eb70e8c929c5ba194266e26d84710b0c499a7f0e4350a78"
-      }
+      ]
     },
     {
       "name": "spatial-3d",
       "description": "三维空间",
       "summary": "三维模型和场景的空间渲染",
       "plan": "三维模型和场景的空间渲染",
-      "skillGuide": "看空间尺度、相机路径和关键对象的揭示。",
+      "skillGuide": "空间关系、形体塑造、镜头运动、材质与光照。",
       "materials": [
         {
           "name": "storyboard",
@@ -137,13 +125,7 @@
             ]
           }
         }
-      ],
-      "defaultStyle": {
-        "id": "nasa-svs-scientific-visualization",
-        "revision": 1,
-        "source": "references/nasa-svs-scientific-visualization-1.json",
-        "referenceDigest": "e1ec9bfcaff51cc8e1be10ef41a26d22e4d39b76af6bf0a4c6b537cd553c7d61"
-      }
+      ]
     }
   ]
 }

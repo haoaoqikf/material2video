@@ -8,7 +8,7 @@
 
 static 生成网页和选定关键帧，motion 再生成完整局部视频。两种样品的关键帧均须独立盲审和同轮实际目标对照通过。动态用途的完整过程由总代理以有序帧、完整解码及适用信号核验。交付前关闭适用必改。
 
-先定样品要回答的一个主要表达问题。从生效参考与[案例索引](apple-design-style.md)选实际证据。静态样品可用[构图参考](apple-design-style.md#构图与阅读层级)检查主体与阅读顺序；动态样品可查[对象连续](apple-design-style.md#动效与对象连续)或[光影状态](apple-design-style.md#光影与材质)，以本片起点、变化和结果对应实际观察窗口。
+先定样品要回答的一个主要表达问题。以[视觉设计原则](visual-design.md)检查静态构图与阅读顺序、动态连续性，以及光影和空间是否服务表达；需要借鉴时，再按[案例调研](reference-video-analysis.md)选实际证据，以本片起点、变化和结果对应实际观察窗口。
 
 fail、insufficient、缺失、失效或降级自审均不可交付。持续研究、实现、查看、比较与修复，总体工作时长、候选数或轮次不设上限。同一个问题两次修改无明显改善时，按[暂停送审规则](production-workflow.md#试制暂停送审与重新选案)保留原失败并重新选案。阻塞或中断保留未完成，不能以探索稿结束。
 
@@ -40,7 +40,7 @@ uv run m2v sample serve --project <作品> --id <采集ID>
 uv run m2v sample review --project <作品> --id <采集ID> --purpose keyframe --targets <目标.json>
 ```
 
-目标文件只维护实际参考和中性条件；reference 路径相对 outputs：
+目标文件维护中性条件及可选的显式参考，reference 路径相对 outputs：
 
 ```json
 {"references":["refs/quality.png"],"conditions":["原始要求：整体采用选中画面的空间与形体语言。","整体参考的采用条件：主体轮廓与背景可分，前后两层的遮挡关系可辨。"]}

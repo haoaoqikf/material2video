@@ -69,7 +69,7 @@ def prepare(root: Path, project: dict, *, voice=None, rate=None, rhythm=None) ->
     implementation = implementation_files()
     inputs["implementation"] = fingerprint(implementation)
     inputs.update({'file:' + name: value for name, value in implementation.items()})
-    inputs["productionContract"] = "standalone-v3"
+    inputs["productionContract"] = "standalone-v4"
     if not contract.topic_input(source):
         article = contract.source_file(root, project)
         inputs["file:" + article.relative_to(root).as_posix()] = digest(article)

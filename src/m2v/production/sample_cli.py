@@ -25,7 +25,7 @@ def add_parser(sub):
             action.add_argument('--port', type=int, default=0)
         if name == 'review':
             action.add_argument('--purpose', choices=('keyframe',), default='keyframe')
-            action.add_argument('--targets', required=True, help='实际参考与中性条件JSON；工具自动派生来源和观察窗口')
+            action.add_argument('--targets', required=True, help='中性条件与可选参考 JSON；工具自动派生来源和观察窗口')
         if name == 'deliver':
             action.add_argument('--blind-id', required=True)
             action.add_argument('--comparison-id', required=True)

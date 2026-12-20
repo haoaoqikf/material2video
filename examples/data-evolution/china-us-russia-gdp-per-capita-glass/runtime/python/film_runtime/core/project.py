@@ -8,13 +8,14 @@ import json
 import re
 from pathlib import Path
 
-from . import style_binding
 from typing import Any
 
 from .errors import VideoError
 
 PROJECT_FILE = "project.json"
-PROJECT_VERSION = 3
+PROJECT_VERSION = 4
+RETIRED_FILES = ("design/style-binding.json", "design/style-release.json")
+RETIRED_FIELDS = {"style", "visualStyle", "defaultStyle", "styleBinding", "styleRelease"}
 PREPARED_FILE = "outputs/prepared.json"
 
 
@@ -75,9 +76,9 @@ def load_project(directory: str | Path) -> tuple[Path, dict[str, Any]]:
         raise VideoError("productionProfile 制作档位已移除；请删除并重新 prepare")
     if (not isinstance(data, dict) or type(data.get("schemaVersion")) is not int
             or data["schemaVersion"] != PROJECT_VERSION):
-        raise VideoError("project.json schemaVersion 必须为 3；旧作品须重新编排")
-    if "style" in data:
-        raise VideoError("project.style 已移除；请用新版场景组件重新编排")
+        raise VideoError("project.json schemaVersion 必须为 4；旧作品须重新编排")
+    if RETIRED_FIELDS.intersection(data) or any((root / name).exists() for name in RETIRED_FILES):
+        raise VideoError("旧 style 字段或风格绑定文件不能用于当前工程")
     if "category" in data:
         raise VideoError("project.category 类别层已移除；请只保留三类 type")
     if not isinstance(data.get("type"), str) or not data["type"].strip():
@@ -103,10 +104,6 @@ def load_project(directory: str | Path) -> tuple[Path, dict[str, Any]]:
         validate_fps(output["fps"], "output.fps")
     from .execution import command
     command(root, data)
-    try:
-        style_binding.load_binding(root, data)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise VideoError(f"作品风格绑定无效：{exc}") from exc
     return root, data
 
 
@@ -115,7 +112,7 @@ def save_prepared(root: Path, *, project: dict[str, Any], composition_id: str,
                   duration_in_frames: int, inputs: dict[str, str], audio: dict[str, Any] | None = None,
                   subtitles: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     material_hash = _fingerprint({"project": project, "inputs": inputs})
-    prepared = {"contractVersion": 3, "projectId": project["id"], "type": project["type"],
+    prepared = {"contractVersion": 4, "projectId": project["id"], "type": project["type"],
                 "compositionId": composition_id, "props": props, "width": width, "height": height,
                 "fps": fps, "durationInFrames": duration_in_frames, "inputs": inputs,
                 "materialFingerprint": material_hash, "audio": audio or {},
@@ -151,12 +148,12 @@ def load_current_prepared(root: Path, project: dict[str, Any]) -> dict[str, Any]
     if not isinstance(expected, str) or actual != expected:
         raise VideoError("准备记录损坏或被修改；请重新 prepare")
     prepared["preparedFingerprint"] = expected
-    if type(prepared.get("contractVersion")) is not int or prepared["contractVersion"] != 3 or "style" in prepared:
+    if (type(prepared.get("contractVersion")) is not int or prepared["contractVersion"] != 4
+            or RETIRED_FIELDS.intersection(prepared)
+            or any("file:" + name in prepared["inputs"] for name in RETIRED_FILES)):
         raise VideoError("旧准备记录不能用于三类视频；请重新 prepare")
     if prepared.get("projectId") != project["id"] or prepared.get("type") != project["type"]:
         raise VideoError("准备记录与当前作品不匹配；请重新 prepare")
-    if 'file:' + style_binding.BINDING not in prepared['inputs']:
-        raise VideoError("准备缺少当前风格绑定；请重新 prepare")
     expected_fps = project_fps(root, project)
     if type(prepared.get("fps")) is not int or prepared["fps"] != expected_fps:
         raise VideoError(f"准备记录帧率与当前 {expected_fps} fps 不匹配；请重新 prepare")
@@ -189,8 +186,7 @@ def load_current_prepared(root: Path, project: dict[str, Any]) -> dict[str, Any]
 
 
 def file_inputs(root: Path, project: dict[str, Any]) -> dict[str, str]:
-    inputs = {'file:' + style_binding.BINDING: style_binding.sha256(
-        _local_reference(root, style_binding.BINDING))}
+    inputs: dict[str, str] = {}
     for name, reference in project["materials"].items():
         file = _local_reference(root, reference)
         if not file.is_file():

@@ -1,6 +1,6 @@
 # 随附示例
 
-三部作品放在 `examples/<类型>/<作品名>/`。各自拥有 project v3 工程、分镜 v9、运行源码、依赖锁、字体登记与恢复入口。作品专属画面与参数在各自 `scenes/`。生成媒体与 `outputs/` 不入库。图文动效 `text-motion` 仍支持初始化与制作，当前不附带示例。
+三部作品放在 `examples/<类型>/<作品名>/`。各自拥有 project v4 工程、分镜 v9、运行源码、依赖锁、字体登记与恢复入口。作品专属画面与参数在各自 `scenes/`。生成媒体与 `outputs/` 不入库。图文动效 `text-motion` 仍支持初始化与制作，当前不附带示例。
 
 | 类型 | 示例 |
 |---|---|
@@ -34,7 +34,7 @@ pnpm run render
 
 ## 深入研究与试制演练
 
-以下是三部示例在[研究与试制](../.agents/skills/material2video/references/stage-research.md)中的操作演练。具体方法见[标杆选择与深入拆解](../.agents/skills/material2video/references/reference-video-analysis.md)。
+以下是三部示例在[研究与试制](../.agents/skills/material2video/references/stage-research.md)中的操作演练。具体方法见[按需研究与深入拆解](../.agents/skills/material2video/references/reference-video-analysis.md)。
 
 | 场景 | 预期操作与可观察结果 |
 |---|---|

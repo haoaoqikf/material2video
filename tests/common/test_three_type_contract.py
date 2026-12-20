@@ -1,4 +1,4 @@
-"""三类身份、v3/v9 材料和旧入口拒绝。"""
+"""三类身份、v4/v9 材料和旧入口拒绝。"""
 from __future__ import annotations
 
 import json
@@ -39,7 +39,7 @@ def test_each_type_initializes_and_validates(tmp_path, kind):
     assert main(["init", "--type", kind, "--project", "demo", "--content-root", str(tmp_path)]) == 0
     root, project = load_project(tmp_path / "videos" / kind / "demo")
     board = json.loads((root / "storyboard.json").read_text(encoding="utf-8"))
-    assert project["schemaVersion"] == 3 and project["type"] == kind
+    assert project["schemaVersion"] == 4 and project["type"] == kind
     assert board["version"] == board["schemaVersion"] == 9
     (root / "fonts/files").mkdir(parents=True, exist_ok=True)
     for name in ("Inter-Variable.ttf", "NotoSansSC-Variable.ttf"):
@@ -73,6 +73,9 @@ def test_old_project_storyboard_style_and_prepared_are_rejected(tmp_path):
     with pytest.raises(M2VError, match="schemaVersion"):
         load_project(root)
     edit(project_file, lambda value: value.update(schemaVersion=3))
+    with pytest.raises(M2VError, match="schemaVersion"):
+        load_project(root)
+    edit(project_file, lambda value: value.update(schemaVersion=4))
     board_file = root / "storyboard.json"
     edit(board_file, lambda value: value.update(version=8, schemaVersion=8))
     assert main(["validate", "--project", str(root)]) == 1

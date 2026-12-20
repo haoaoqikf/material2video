@@ -16,7 +16,7 @@ OWNERS = {'事实许可', '字体确定性', '独立隔离', '证据完成', '�
 RESEARCH_ROUTES = {
     'design-research': 'references/stage-research.md',
     'case-research': 'references/reference-video-analysis.md',
-    'design-cases': 'references/apple-design-style.md',
+    'visual-design': 'references/visual-design.md',
     'component-research': 'references/visual-components.md#成熟组件调研',
     'scene-design': 'references/scene-design.md',
 }

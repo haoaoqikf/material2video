@@ -38,7 +38,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-"m2v.type_system" = ["catalog.json", "references/*.json"]
+"m2v.type_system" = ["catalog.json"]
 "m2v.engine" = ["kokoro_voices.json"]
 
 [tool.pytest.ini_options]

@@ -16,7 +16,7 @@ def test_all_types_create_complete_independent_project(tmp_path, video_type):
     resolved, manifest = load_project(root)
     assert resolved == root.resolve()
     assert manifest['type'] == video_type
-    assert manifest['schemaVersion'] == 3
+    assert manifest['schemaVersion'] == 4
     board = json.loads((root / manifest['materials']['storyboard']).read_text(encoding='utf-8'))
     assert (root / board['scenes'][0]['content']['entry']).is_file()
     for required in ['uv.lock', 'pnpm-lock.yaml', 'package.json', '.npmrc', 'scripts/video.py',

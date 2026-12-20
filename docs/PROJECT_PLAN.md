@@ -1,6 +1,6 @@
 # 项目规划
 
-Material2Video 当前只提供三类视频，全部使用 project v3、分镜 v9 和统一代码场景制作链路。已实现行为以 [README](../README.md)、[架构说明](../ARCHITECTURE.md) 与 [OpenSpec 主规格](../openspec/specs/) 为准；本页记录后续方向，不把计划当作已交付。
+Material2Video 当前只提供三类视频，全部使用 project v4、准备记录 v4、分镜 v9 和统一代码场景制作链路。已实现行为以 [README](../README.md)、[架构说明](../ARCHITECTURE.md) 与 [OpenSpec 主规格](../openspec/specs/) 为准；本页记录后续方向，不把计划当作已交付。
 
 ## 当前类型范围
 
