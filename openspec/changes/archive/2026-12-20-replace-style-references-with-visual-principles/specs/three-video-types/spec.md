@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: 三类视频身份
-系统 MUST 仅登记 `text-motion`、`data-evolution`、`spatial-3d` 三类。三类决定制作指导、默认目录。目录 v5 的 `m2v types` 仅输出 type 和 description。类型列表、初始化与作品校验 MUST 使用同一目录。类型与材料路由保持单层，MUST NOT 增加类别、风格子类型或风格包入口。每个工程 MUST 独立拥有执行能力。默认路径为 `videos/<type>/<slug>/`，有效工程移动后 MUST 能从任意目录执行。
+系统 MUST 仅登记 `text-motion`、`data-evolution`、`spatial-3d` 三类。三类决定制作指导和默认目录。目录 v5 的 `m2v types` 仅输出 type 和 description。类型列表、初始化与作品校验 MUST 使用同一目录。类型与材料路由保持单层，MUST NOT 增加类别、风格子类型或风格包入口。每个工程 MUST 独立拥有执行能力。默认路径为 `videos/<type>/<slug>/`，有效工程移动后 MUST 能从任意目录执行。
 
 #### Scenario: 初始化三类作品
 - **WHEN** 分别使用三个有效类型初始化作品
@@ -12,7 +12,7 @@
 - **THEN** 在准备或渲染前明确失败。
 
 ### Requirement: 统一分镜与成片
-三类 MUST 使用项目 v4、分镜 v9 和准备记录 v4。每幕由本地代码绘制，统一场景时间轴、预演、声音、制作证据和单一 composition 合成。旧材料和绑定文件明确拒绝，不自动迁移。
+三类 MUST 使用项目 v4、分镜 v9 和准备记录 v4。每幕由本地代码绘制，统一场景时间轴、预演、声音、制作证据和单一 composition 合成。旧材料和绑定文件 MUST 被明确拒绝，不自动迁移。
 
 #### Scenario: 三类贯通
 - **WHEN** 三类工程具备有效分镜、场景和本地执行入口
