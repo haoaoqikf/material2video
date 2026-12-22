@@ -11,9 +11,9 @@
     "liftScale": 0.14,
     "bowScale": 0.09,
     "overrides": {
-      "mercury-to-venus": {"fov": 46, "arc": {"liftScale": 0.32, "bowScale": 0.32}},
+      "mercury-to-venus": {"fov": 46, "arc": {"liftScale": 0.60, "bowScale": 0.10}},
       "moon-to-mars": {"fov": 46, "arc": {"liftScale": 0.30, "bowScale": 0.25}},
-      "venus-to-earth": {"fov": 48, "arc": {"liftScale": 0.30, "bowScale": 0.25}}
+      "venus-to-earth": {"fov": 48}
     }
   },
   "tail": {
@@ -75,7 +75,7 @@
     "saturn": {
       "tier": "hero", "fov": 44, "roll": 0.012, "exposure": 0.12,
       "focusDistance": 13.5,
-      "orbit": [[98, 5.6, 0.07], [106, 8.8, 0.24], [114, 12.6, 0.48], [122, 15.4, 0.68]],
+      "orbit": [[98, 7.6, 0.07], [106, 11.9, 0.24], [114, 17.0, 0.48], [122, 20.8, 0.68]],
       "post": {"bloom": 0.22, "vignette": 0.12}
     },
     "uranus": {

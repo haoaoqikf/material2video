@@ -25,8 +25,8 @@ const LENS_FILTER = Array.from({length: 37}, (_, i) => {
 const LENS_WEIGHT = LENS_FILTER.reduce((sum, item) => sum + item.weight, 0);
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 /** 内行星第一段把转向整体前移十帧，保持角速度不变并让水星在金星讲述前退出画框。 */
-const TURN_START_OFFSET: Record<string, number> = {'mercury>venus': -106};
-const TURN_END_OFFSET: Record<string, number> = {'mercury>venus': 20};
+const TURN_START_OFFSET: Record<string, number> = {'mercury>venus': -114};
+const TURN_END_OFFSET: Record<string, number> = {'mercury>venus': -16};
 
 /**
  * 生成器诊断、原生样片和最终相机共用的无状态求值器。

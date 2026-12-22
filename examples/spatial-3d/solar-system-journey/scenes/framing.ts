@@ -11,6 +11,7 @@ export type ScreenBody = {
   diameterPx: number;
   ringSpanPx: number;
   visible: boolean;
+  intersectsFrame: boolean;
   identifiable: boolean;
 };
 
@@ -77,12 +78,14 @@ export function projectBodies(
     const radiusPx = Math.tan(angular) / halfHeightTan * (height / 2);
     const diameterPx = radiusPx * 2;
     const ringSpanPx = diameterPx * (RING_FACTOR[id] ?? 1);
-    // 球心进入画框并留出少量余量才算可辨；从边缘露出的窄弧不算一颗可读行星。
+    // 画框边缘露出的可辨截断天体也算干扰，不能因球心在画外漏掉。
     const margin = radiusPx * 0.35;
     const inFrame = x >= margin && x <= width - margin && y >= margin && y <= height - margin;
+    const intersectsFrame = x + radiusPx > 0 && x - radiusPx < width
+      && y + radiusPx > 0 && y - radiusPx < height;
     return [{
-      id, x, y, depth, radiusPx, diameterPx, ringSpanPx, visible: inFrame,
-      identifiable: inFrame && (diameterPx >= FRAMING_RULE.identifiableDiameterPx
+      id, x, y, depth, radiusPx, diameterPx, ringSpanPx, visible: inFrame, intersectsFrame,
+      identifiable: intersectsFrame && (diameterPx >= FRAMING_RULE.identifiableDiameterPx
         || ringSpanPx >= FRAMING_RULE.identifiableRingSpanPx),
     }];
   });

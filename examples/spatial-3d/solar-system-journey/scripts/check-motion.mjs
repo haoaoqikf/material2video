@@ -99,9 +99,8 @@ for (let frame = 1; frame < scene.durationFrames; frame++) {
     const coreStationFrame = Boolean(shot.segment
       && frame >= windows[shot.segment].startFrame);
     const visibleSizes = judged.visible.filter(item => item.identifiable);
-    // 过场允许上一颗作为很小的退行光点留在边角，但同一时刻只能有一颗占主导尺寸的行星。
-    const mainInTransit = visibleSizes.filter(item =>
-      Math.max(item.diameterPx, item.ringSpanPx) >= 64);
+    // 过场最多只保留一颗达到可辨阈值的独立行星。
+    const mainInTransit = visibleSizes;
     const violation = judged.transit
       ? mainInTransit.length > 1
       : judged.singleSystem && coreStationFrame

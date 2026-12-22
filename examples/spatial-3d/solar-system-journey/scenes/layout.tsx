@@ -10,13 +10,13 @@ export type Placement = {radius: number; orbit: number; angle: number; parent?: 
  */
 export const LAYOUT: Record<string, Placement> = {
   sun: {radius: 2.2, orbit: 0, angle: 0},
-  mercury: {radius: 0.42, orbit: 10, angle: 0.12},
+  mercury: {radius: 0.42, orbit: 10, angle: -0.7},
   venus: {radius: 0.78, orbit: 18, angle: 1.06},
-  earth: {radius: 0.85, orbit: 27, angle: 2.15},
-  moon: {radius: 0.23, orbit: 3.0, angle: 2.15, parent: 'earth'},
+  earth: {radius: 0.85, orbit: 27, angle: 1.65},
+  moon: {radius: 0.23, orbit: 3.0, angle: 1.65, parent: 'earth'},
   mars: {radius: 0.61, orbit: 36, angle: 3.10},
   ceres: {radius: 0.3, orbit: 47, angle: 4.12},
-  jupiter: {radius: 2.2, orbit: 66, angle: 5.20},
+  jupiter: {radius: 2.2, orbit: 66, angle: 4.10},
   europa: {radius: 0.27, orbit: 6.0, angle: 3.0, parent: 'jupiter'},
   saturn: {radius: 1.85, orbit: 92, angle: 6.72},
   titan: {radius: 0.36, orbit: 8.2, angle: 4.45, parent: 'saturn', height: 2.2},

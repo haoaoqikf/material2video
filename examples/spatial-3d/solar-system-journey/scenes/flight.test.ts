@@ -84,8 +84,7 @@ describe('continuous journey camera', () => {
       for (let frame = shot.startFrame; frame < shot.endFrame; frame++) {
         const pose = flight(frame);
         const framing = judgeFraming(frame, shot, pose.position, pose.quaternion, pose.fov);
-        const mainSized = framing.visible.filter(item => item.identifiable
-          && Math.max(item.diameterPx, item.ringSpanPx) >= 64);
+        const mainSized = framing.visible.filter(item => item.identifiable);
         expect(mainSized.length,
           `${shot.id}@${frame}: ${mainSized.map(item => item.id).join(', ')}`).toBeLessThanOrEqual(1);
       }
