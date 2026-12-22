@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {createFlight} from './flight';
+import {judgeFraming} from './framing';
 import {LAYOUT, positionOf} from './layout';
 import {trialConfig} from './trial-config';
 import type {CodeSceneProps} from '../src/code-scene/context';
@@ -50,6 +51,44 @@ describe('continuous journey camera', () => {
         - Math.asin(LAYOUT.jupiter.radius / background.length());
       // 手机宽度也要看见间隙；原镜头中两个球面的视角曾重叠。
       expect(gap).toBeGreaterThan(2 * Math.PI / 180);
+    }
+  });
+
+  it('applies the per-station lens and roll instead of holding one display focal length', () => {
+    const flight = makeFlight();
+    expect(flight(600).fov).toBeCloseTo(47, 1);
+    expect(flight(600).roll).toBeCloseTo(-0.006, 3);
+    expect(flight(3000).fov).toBeCloseTo(50, 1);
+    expect(flight(1450).fov).toBeCloseTo(45, 1);
+  });
+
+  it('keeps each station narration free of unrelated recognizable planets and sun', () => {
+    const flight = makeFlight();
+    for (const [segment, window] of Object.entries(config.segmentWindows)) {
+      if (segment === 'sun-line') continue; // 太阳本身就是开场主体
+      for (let frame = window.startFrame; frame < window.endFrame; frame++) {
+        const shot = shots.find(item => frame >= item.startFrame && frame < item.endFrame)!;
+        const pose = flight(frame);
+        const framing = judgeFraming(frame, shot, pose.position, pose.quaternion, pose.fov);
+        const unrelated = framing.singleSystem
+          ? framing.unrelatedIdentifiable
+          : framing.unrelatedIdentifiable.filter(item => item.diameterPx > 72);
+        expect(unrelated.map(item => `${segment}:${frame}:${item.id}`)).toEqual([]);
+      }
+    }
+  });
+
+  it('limits transit shots to one main-sized independent planet at a time', () => {
+    const flight = makeFlight();
+    for (const shot of shots.filter(item => item.id.includes('-to-'))) {
+      for (let frame = shot.startFrame; frame < shot.endFrame; frame++) {
+        const pose = flight(frame);
+        const framing = judgeFraming(frame, shot, pose.position, pose.quaternion, pose.fov);
+        const mainSized = framing.visible.filter(item => item.identifiable
+          && Math.max(item.diameterPx, item.ringSpanPx) >= 64);
+        expect(mainSized.length,
+          `${shot.id}@${frame}: ${mainSized.map(item => item.id).join(', ')}`).toBeLessThanOrEqual(1);
+      }
     }
   });
 });

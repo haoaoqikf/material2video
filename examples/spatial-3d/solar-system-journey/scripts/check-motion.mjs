@@ -8,10 +8,11 @@ const {build} = require('esbuild');
 const output = path.join(root, 'outputs/motion-runtime.cjs');
 await build({stdin: {contents: `
 import {createFlight} from ${JSON.stringify(path.join(root, 'scenes/flight.ts'))};
+import {judgeFraming} from ${JSON.stringify(path.join(root, 'scenes/framing.ts'))};
 import {LAYOUT, positionOf} from ${JSON.stringify(path.join(root, 'scenes/layout.tsx'))};
-module.exports = {createFlight, LAYOUT, positionOf};`, resolveDir: root}, bundle: true,
+module.exports = {createFlight, judgeFraming, LAYOUT, positionOf};`, resolveDir: root}, bundle: true,
   platform: 'node', format: 'cjs', outfile: output, nodePaths: [path.join(root, 'node_modules')]});
-const {createFlight, LAYOUT, positionOf} = require(output);
+const {createFlight, judgeFraming, LAYOUT, positionOf} = require(output);
 const board = JSON.parse(fs.readFileSync(path.join(root, 'storyboard.json'), 'utf8'));
 const scene = board.scenes[0], fps = board.fps;
 const proposal = JSON.parse(fs.readFileSync(path.join(root, 'outputs/path-proposal.json'), 'utf8'));
@@ -53,7 +54,11 @@ const sample = createFlight(shots, windows, targets);
 let previous = sample(0), velocity = null;
 const report = {scope: 'technical-motion-measurements', observation: 'not-evaluated',
   frames: scene.durationFrames, windowSource, maxAngularSpeed: 0, maxAcceleration: 0, maxFovStep: 0,
-  minClearance: Infinity, angularPeaks: [], shotScales: {}, trajectory: [], problems: []};
+  minClearance: Infinity, angularPeaks: [], shotScales: {}, trajectory: [],
+  framing: {rule: {identifiableDiameterPx: 24, identifiableRingSpanPx: 32},
+    mainBodyPx: 64,
+    stationViolations: [], transitViolations: [], overlapViolations: [], samples: []},
+  problems: []};
 for (const shot of shots) report.shotScales[shot.id] = {target: shot.target,
   startFrame: shot.startFrame, endFrame: shot.endFrame,
   minScale: Infinity, maxScale: 0, maxScaleStep: 0, previousScale: null};
@@ -62,7 +67,7 @@ for (let frame = 1; frame < scene.durationFrames; frame++) {
   const step = pose.position.clone().sub(previous.position).multiplyScalar(fps);
   const angularSpeed = pose.quaternion.angleTo(previous.quaternion) * 180 / Math.PI * fps;
   if (angularSpeed > report.maxAngularSpeed) report.maxAngularSpeed = angularSpeed;
-  if (angularSpeed > 35) report.angularPeaks.push({frame, seconds: frame / fps, angularSpeed});
+  if (angularSpeed > 30) report.angularPeaks.push({frame, seconds: frame / fps, angularSpeed});
   if (velocity) report.maxAcceleration = Math.max(report.maxAcceleration,
     step.clone().sub(velocity).length() * fps);
   const fovStep = Math.abs(pose.fov - previous.fov) * fps;
@@ -89,12 +94,52 @@ for (let frame = 1; frame < scene.durationFrames; frame++) {
     report.problems.push(`non-finite at ${frame}`);
   if (frame % 15 === 0) report.trajectory.push({frame, position: pose.position.toArray(),
     quaternion: pose.quaternion.toArray(), speed: step.length(), angularSpeed, fov: pose.fov});
+  if (shot) {
+    const judged = judgeFraming(frame, shot, pose.position, pose.quaternion, pose.fov);
+    const coreStationFrame = Boolean(shot.segment
+      && frame >= windows[shot.segment].startFrame);
+    const visibleSizes = judged.visible.filter(item => item.identifiable);
+    // 过场允许上一颗作为很小的退行光点留在边角，但同一时刻只能有一颗占主导尺寸的行星。
+    const mainInTransit = visibleSizes.filter(item =>
+      Math.max(item.diameterPx, item.ringSpanPx) >= 64);
+    const violation = judged.transit
+      ? mainInTransit.length > 1
+      : judged.singleSystem && coreStationFrame
+        ? judged.unrelatedIdentifiable.length > 0
+        : !judged.singleSystem && judged.unrelatedIdentifiable.some(item => item.diameterPx > 72);
+    const overlap = !judged.transit && judged.singleSystem && coreStationFrame
+      && judged.overlapsTarget.length > 0;
+    if (violation) {
+      const bucket = judged.transit ? report.framing.transitViolations : report.framing.stationViolations;
+      bucket.push({frame, seconds: Number((frame / fps).toFixed(2)), shot: shot.id,
+        identifiable: judged.transit ? judged.identifiablePlanetIds : judged.unrelatedIdentifiable.map(item => item.id)});
+    }
+    if (overlap) report.framing.overlapViolations.push({frame, seconds: Number((frame / fps).toFixed(2)),
+      shot: shot.id, overlapping: judged.overlapsTarget.map(item => item.id)});
+    if ((violation || overlap) && report.framing.samples.length < 24) {
+      report.framing.samples.push({frame, shot: shot.id, ids: judged.identifiablePlanetIds,
+        unrelated: judged.unrelatedIdentifiable.map(item => ({id: item.id, diameterPx: Number(item.diameterPx.toFixed(1))})),
+        overlap: judged.overlapsTarget.map(item => item.id)});
+    }
+  }
   previous = pose; velocity = step;
 }
 for (const entry of Object.values(report.shotScales)) delete entry.previousScale;
 if (report.minClearance < 0.4) report.problems.push('filtered camera crosses clearance');
+if (report.maxAngularSpeed > 35) report.problems.push(`maxAngularSpeed ${report.maxAngularSpeed.toFixed(2)} > 35`);
+if (report.maxFovStep > 35) report.problems.push(`maxFovStep ${report.maxFovStep.toFixed(2)} > 35`);
+if (report.framing.stationViolations.length) report.problems.push(
+  `station framing violations: ${report.framing.stationViolations.length}`);
+if (report.framing.transitViolations.length) report.problems.push(
+  `transit framing violations: ${report.framing.transitViolations.length}`);
+if (report.framing.overlapViolations.length) report.problems.push(
+  `target overlap violations: ${report.framing.overlapViolations.length}`);
 fs.writeFileSync(path.join(root, 'outputs/motion-report.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({...report, shotScales: `${Object.keys(report.shotScales).length} shots`,
+  framing: {stationViolations: report.framing.stationViolations.length,
+    transitViolations: report.framing.transitViolations.length,
+    overlapViolations: report.framing.overlapViolations.length,
+    samples: report.framing.samples.slice(0, 8)},
   angularPeaks: report.angularPeaks.sort((a,b) => b.angularSpeed-a.angularSpeed).slice(0,8),
   trajectory: `${report.trajectory.length} samples`}, null, 2));
 if (report.problems.length) process.exitCode = 1;

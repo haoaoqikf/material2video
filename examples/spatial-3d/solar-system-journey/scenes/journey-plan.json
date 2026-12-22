@@ -141,22 +141,22 @@
   ],
   "structures": {
     "mainBelt": {
-      "innerRadius": 28,
-      "outerRadius": 36,
-      "thickness": 0.7
+      "innerRadius": 41,
+      "outerRadius": 54,
+      "thickness": 0.9
     },
     "kuiper": {
-      "innerRadius": 130,
-      "outerRadius": 164,
-      "thickness": 6
+      "innerRadius": 178,
+      "outerRadius": 214,
+      "thickness": 8
     },
     "heliopause": {
-      "radius": 205,
-      "opacity": 0.32
+      "radius": 260,
+      "opacity": 0.22
     },
     "oort": {
-      "radius": 290,
-      "thickness": 64
+      "radius": 380,
+      "thickness": 50
     }
   },
   "measurement": {

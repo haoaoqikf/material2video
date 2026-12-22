@@ -1,0 +1,118 @@
+{
+  "opening": {
+    "fov": 58,
+    "path": [[22, 37.3, -13.4], [15, 25.4, -9.1], [8.4, 14.2, -5.1]],
+    "roll": 0
+  },
+  "transit": {
+    "fov": 52,
+    "roll": 0,
+    "exposure": 0.05,
+    "liftScale": 0.14,
+    "bowScale": 0.09,
+    "overrides": {
+      "mercury-to-venus": {"fov": 46, "arc": {"liftScale": 0.32, "bowScale": 0.32}},
+      "moon-to-mars": {"fov": 46, "arc": {"liftScale": 0.30, "bowScale": 0.25}},
+      "venus-to-earth": {"fov": 48, "arc": {"liftScale": 0.30, "bowScale": 0.25}}
+    }
+  },
+  "tail": {
+    "fov": 46,
+    "roll": 0,
+    "exposure": 0.02
+  },
+  "stations": {
+    "sun": {
+      "tier": "major", "fov": 50, "roll": 0, "exposure": -0.08,
+      "focusDistance": 9,
+      "orbitPath": [[4.6, 7.8, -2.8], [6.0, 7.2, -2.4], [7.0, 6.4, -1.9]],
+      "post": {"bloom": 0.34, "vignette": 0.14}
+    },
+    "mercury": {
+      "tier": "minor", "fov": 47, "roll": -0.006, "exposure": 0.12,
+      "focusDistance": 2.9,
+      "exitReach": 4.2,
+      "orbit": [[56, 3.04, 0.56], [61, 2.94, 0.64], [66, 2.84, 0.72]],
+      "post": {"bloom": 0.12, "vignette": 0.15}
+    },
+    "venus": {
+      "tier": "minor", "fov": 48, "roll": 0.004, "exposure": 0.05,
+      "focusDistance": 3.7,
+      "orbit": [[91.0, 3.86, 0.52], [92.5, 3.80, 0.60], [94.0, 3.74, 0.68]],
+      "post": {"bloom": 0.18, "vignette": 0.14}
+    },
+    "earth": {
+      "tier": "hero", "fov": 45, "roll": -0.004, "exposure": 0.04,
+      "focusDistance": 4.3,
+      "orbit": [[146, 4.80, 0.55], [156, 4.55, 0.63], [166, 4.30, 0.70]],
+      "post": {"bloom": 0.20, "vignette": 0.12}
+    },
+    "moon": {
+      "tier": "minor", "fov": 44, "roll": 0, "exposure": 0.22,
+      "focusDistance": 1.65,
+      "entryReach": 2.5, "exitReach": 3.8,
+      "orbit": [[62, 2.05, 0.50], [74, 1.80, 0.62], [86, 1.65, 0.72]],
+      "post": {"bloom": 0.10, "vignette": 0.16}
+    },
+    "mars": {
+      "tier": "minor", "fov": 46, "roll": 0.005, "exposure": 0.06,
+      "focusDistance": 3.3,
+      "orbit": [[112, 3.85, 0.50], [125, 3.48, 0.60], [138, 3.20, 0.68]],
+      "post": {"bloom": 0.12, "vignette": 0.15}
+    },
+    "ceres": {
+      "tier": "minor", "fov": 44, "roll": 0, "exposure": 0.25,
+      "focusDistance": 2.15,
+      "orbit": [[100, 2.45, 0.08], [115, 2.25, 0.12], [130, 2.05, 0.16]],
+      "post": {"bloom": 0.08, "vignette": 0.17}
+    },
+    "jupiter": {
+      "tier": "major", "fov": 50, "roll": -0.008, "exposure": -0.04,
+      "focusDistance": 7.0,
+      "orbit": [[72, 5.05, 0.035], [89, 6.5, 0.07], [106, 9.1, 0.11], [122, 11.8, 0.16]],
+      "post": {"bloom": 0.13, "vignette": 0.14}
+    },
+    "saturn": {
+      "tier": "hero", "fov": 44, "roll": 0.012, "exposure": 0.12,
+      "focusDistance": 13.5,
+      "orbit": [[98, 5.6, 0.07], [106, 8.8, 0.24], [114, 12.6, 0.48], [122, 15.4, 0.68]],
+      "post": {"bloom": 0.22, "vignette": 0.12}
+    },
+    "uranus": {
+      "tier": "minor", "fov": 45, "roll": 0.010, "exposure": 0.10,
+      "focusDistance": 5.2,
+      "orbit": [[100, 5.9, 0.07], [115, 5.35, 0.12], [130, 5.05, 0.16]],
+      "post": {"bloom": 0.12, "vignette": 0.16}
+    },
+    "neptune": {
+      "tier": "minor", "fov": 45, "roll": -0.008, "exposure": 0.04,
+      "focusDistance": 5.4,
+      "orbit": [[100, 6.05, 0.07], [115, 5.55, 0.12], [130, 5.25, 0.16]],
+      "post": {"bloom": 0.13, "vignette": 0.16}
+    },
+    "pluto": {
+      "tier": "minor", "fov": 44, "roll": 0, "exposure": 0.10,
+      "focusDistance": 2.55,
+      "orbit": [[86, 2.95, 0.08], [100, 2.72, 0.13], [114, 2.52, 0.17]],
+      "post": {"bloom": 0.10, "vignette": 0.17}
+    },
+    "kuiper": {
+      "tier": "minor", "fov": 48, "roll": 0.005, "exposure": 0.08,
+      "focusDistance": 20,
+      "orbit": [[-122, 24, 0.10], [-102, 21, 0.15], [-85, 19.5, 0.18]],
+      "post": {"bloom": 0.10, "vignette": 0.18}
+    },
+    "heliopause": {
+      "tier": "major", "fov": 48, "roll": 0, "exposure": 0.02,
+      "focusDistance": 21,
+      "orbit": [],
+      "post": {"bloom": 0.14, "vignette": 0.16}
+    },
+    "oort": {
+      "tier": "hero", "fov": 48, "roll": 0, "exposure": 0,
+      "focusDistance": 24,
+      "orbit": [],
+      "post": {"bloom": 0.12, "vignette": 0.16}
+    }
+  }
+}

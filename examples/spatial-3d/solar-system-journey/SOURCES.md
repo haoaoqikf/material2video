@@ -2,6 +2,8 @@
 
 ## 两分钟重构的复核（2026-11-10）
 
+2026-12-23 的深空重制未新增、替换或改写任何外部纹理、模型、旁白与配乐文件；所有登记文件的来源、许可、尺寸和恢复摘要沿用下文。预检曾尝试可提供更高分辨率行星图的公开站点，但请求超时，没有取得可登记的新文件，因此不把本轮金星/木星云纹、岩质颗粒、土星暖灰环尘和 AgX/星场增强写成新素材：它们是作品内固定噪声/着色或光照调整，仍受原登记分辨率限制。既有 Solar System Scope（CC BY 4.0）与 NASA/JPL/USGS 等许可与署名要求继续适用；片头/片尾署名与奥尔特云艺术示意口径保留。详细实现边界见[设计](DESIGN.md)与[验证](VERIFICATION.md)。
+
 本轮重新读取[Solar System Scope纹理页](https://www.solarsystemscope.com/textures/)、[JPL图像政策](https://www.jpl.nasa.gov/jpl-image-use-policy/)、[NASA媒体政策](https://www.nasa.gov/nasa-brand-center/images-and-media/)及[CC0说明](https://creativecommons.org/publicdomain/zero/1.0/)，核对科普三维展示用途、署名、第三方标注和无背书条件。逐项用途及日期已登记到`assets/media-sources.json`的usage；本轮主动替换土星环、谷神星表面/法线、土星云带与配对几何，移除土星三张程序化辅助图，其他既有素材作者、许可及摘要不变，不把镜像视为授权主体。无人物或机构标志入片。
 
 土星环经独立对照后主动更换：弃用旧程序化等距线纹，改用原作者Solar System Scope的`2k_saturn_ring_alpha.png`（2048×125，CC BY 4.0）。原站下载超时后由[保留原许可的镜像](https://github.com/TanvirAhmedArnab/SolarSystem/tree/main/SourceAssets/ThirdParty/Textures/SolarSystemScope)恢复，实际文件与Git LFS登记摘要`4b0644b2f3ef259fd0bfaedd9dc52f9e7d9738f65f50363e8c4dd19f650d7334`一致；经正式素材导入入口登记并更新固定配方。这是有来源和许可的主动换件，不是恢复失败时接受摘要漂移。文件不修改，径向映射及透光、阴影为艺术处理。

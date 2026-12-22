@@ -1,8 +1,8 @@
 import {useCallback, useMemo, useRef} from 'react';
 import type {CodeSceneProps} from '../src/code-scene/context';
 import type {Look, Shot} from '../src/code-scene/cinematic/camera';
-import {BODIES, CHAPTER_IDS, CHAPTER_OF, CHAPTERS} from './bodies';
-import {clamp, useNarration} from './clock';
+import {BODIES} from './bodies';
+import {smooth, useNarration} from './clock';
 import {useTextures, useTextureSources} from './world';
 import {SolarSystem} from './solar-system';
 
@@ -10,84 +10,112 @@ export function shotAt(shots: Shot[], frame: number): Shot | null {
   return shots.find(shot => frame >= shot.startFrame && frame < shot.endFrame) ?? null;
 }
 
-/** 名称在观察期间保留；飞行时退场，不把字幕和资料表同时压在主体旁。 */
-function labelOpacity(shot: Shot | null, frame: number, start: number): number {
+/** 站点文字只在主体已经可辨后进入，并在离场前退席；不盖住天体和关键现象。 */
+function labelOpacity(shot: Shot | null, frame: number, start: number, end: number): number {
   if (!shot?.segment) return 0;
-  return Math.min(clamp((frame - start) / 24), clamp((shot.endFrame - frame) / 30));
+  return Math.min(smooth((frame - start) / 24), smooth((end - frame) / 32));
 }
 
 export default function Journey(config: CodeSceneProps) {
   const clock = useNarration(config);
   const shots = (config.props.shots ?? []) as Shot[];
-  const look = (config.props.look ?? {profile: 'deep-space-cinematic'}) as Look;
+  const look = (config.props.look ?? {profile: 'deep-space-documentary'}) as Look;
   const frame = Math.round(clock.elapsedSeconds * config.fps);
   const shot = useMemo(() => shotAt(shots, frame), [shots, frame]);
   const active = shot && BODIES[shot.target] ? shot.target : 'sun';
   const body = BODIES[active];
-  const chapterIndex = Math.max(0, CHAPTER_IDS.indexOf(CHAPTER_OF[active] ?? 'sun'));
-  const firstStart = Math.min(...Object.values(config.segmentWindows).map(window => window.startFrame));
   const window = shot?.segment ? config.segmentWindows[shot.segment] : undefined;
-  // 日球层顶刚离开时边缘还在视野外，等回望能看到壳缘，再出现其名称。
-  const titleStart = window ? window.startFrame + (active === 'heliopause' ? 120 : 0) : Infinity;
-  const panel = labelOpacity(shot, frame, titleStart);
-  const outer = active === 'heliopause' || active === 'oort';
-  const track = clamp(frame / Math.max(1, config.durationInFrames - 1));
-  const opening = frame < firstStart;
+  const opening = frame < 180;
   const tail = shots.at(-1);
-  const credits = opening ? clamp((frame - 12) / 24)
-    : tail && frame >= Math.max(tail.startFrame, config.durationInFrames - 300)
-      ? clamp((frame - Math.max(tail.startFrame, config.durationInFrames - 300)) / 36) : 0;
+  const openingTitle = opening
+    ? Math.min(smooth((frame - 16) / 34), smooth((168 - frame) / 28)) : 0;
+  const openingCredits = opening
+    ? Math.min(smooth((frame - 24) / 30), smooth((172 - frame) / 24)) : 0;
+  const tailCredits = tail && frame >= tail.startFrame
+    ? smooth((frame - Math.max(tail.startFrame + 50, config.durationInFrames - 260)) / 36) : 0;
+  const outer = active === 'heliopause' || active === 'oort';
+  const labelStart = window ? window.startFrame + 12 : Infinity;
+  const labelEnd = shot && window ? Math.min(shot.endFrame - 14, window.endFrame + 56) : -Infinity;
+  const panel = labelOpacity(shot, frame, labelStart, labelEnd);
+  const tailLine = tail && frame >= tail.startFrame
+    ? smooth((frame - tail.startFrame - 20) / 46) : 0;
   const sources = useTextureSources();
   const textures = useTextures(sources);
   const ready = useRef(clock.ready);
   ready.current = clock.ready;
   const onReady = useCallback(() => ready.current(), []);
-  const safe = config.subtitleSafeArea;
-  // 只在正文后方保留局部渐变，不让旧信息板的大矩形盖住星体。
+  const textShadow = '0 2px 26px rgba(1,4,10,0.92), 0 0 8px rgba(1,4,10,0.55)';
   return <div style={{position: 'relative', width: config.width, height: config.height,
-    overflow: 'hidden', background: '#02050a', color: '#f2eee5'}}>
+    overflow: 'hidden', background: '#01040a', color: '#f2eee5', fontKerning: 'normal'}}>
     <div style={{position: 'absolute', inset: 0}}>
       {textures && <SolarSystem textures={textures} shots={shots} look={look} active={active}
         seconds={clock.elapsedSeconds} fps={config.fps} windows={config.segmentWindows} onReady={onReady}/>}
     </div>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 140,
-      background: 'linear-gradient(180deg, rgba(2,5,10,0.76), transparent)'}}/>
-    {active === 'ceres' && <div style={{position: 'absolute', right: 0, top: 0, width: 340, height: 132,
-      opacity: clamp(panel * 1.8), background: 'linear-gradient(180deg, #02050a 46%, transparent)',
-      maskImage: 'linear-gradient(270deg, #000 54%, transparent)'}}/>}
-    <div style={{position: 'absolute', left: 0, right: 0, top: safe.y - 70, bottom: 0,
-      background: 'linear-gradient(180deg, transparent, rgba(2,5,10,0.82))'}}/>
-    <div style={{position: 'absolute', left: 88, right: 88, top: 52, display: 'flex',
-      justifyContent: 'space-between', fontSize: 24, letterSpacing: '0.12em', color: '#b4bdc6'}}>
-      <span>太阳系之旅</span>
-      <span style={{color: '#d3bb93'}}>{CHAPTERS[chapterIndex]}</span>
-    </div>
-    <div style={{position: 'absolute', left: 88, right: 88, top: 101, height: 1,
-      background: 'rgba(174,190,205,0.18)'}}>
-      <div style={{height: 1, width: `${track * 100}%`, background: '#cbb28b'}}/>
-    </div>
-    <div style={{position: 'absolute', left: 88, top: outer ? 175 : 375, width: 520,
-      opacity: panel, textShadow: '0 2px 24px #02050a'}}>
-      <div style={{fontSize: 20, letterSpacing: '0.2em', color: '#bba887'}}>{body.english}</div>
-      <div style={{fontSize: outer ? 64 : 82, fontWeight: 350, lineHeight: 1.3, marginTop: 16}}>{body.name}</div>
-      <div style={{width: outer ? 64 : 48, height: outer ? 5 : 1, marginTop: 22,
-        background: active === 'heliopause' ? body.color : active === 'oort'
-          ? `repeating-linear-gradient(90deg, ${body.color} 0 4px, transparent 4px 9px)` : '#cbb28b'}}/>
-      <div style={{fontSize: outer ? 34 : 36, lineHeight: 1.65, marginTop: 22, color: '#dfd8cc'}}>
+    {/* 只保护左侧文字和底部字幕实际占用的空间，不再铺一条常驻黑色页眉或整块底部压暗。 */}
+    <div style={{position: 'absolute', left: 0, top: 170, width: 660, height: 620,
+      opacity: Math.max(panel, openingTitle),
+      background: 'radial-gradient(ellipse at 8% 48%, rgba(1,4,10,0.72), rgba(1,4,10,0.28) 46%, transparent 72%)',
+      pointerEvents: 'none'}}/>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 186,
+      background: 'linear-gradient(180deg, transparent, rgba(1,4,10,0.44))', pointerEvents: 'none'}}/>
+    {openingTitle > 0 && <div style={{position: 'absolute', left: 88, top: 350, width: 660,
+      opacity: openingTitle, textShadow}}>
+      <div style={{fontSize: 16, letterSpacing: '0.34em', color: '#c5b391', marginBottom: 22}}>
+        A JOURNEY THROUGH THE SOLAR SYSTEM
+      </div>
+      <div style={{fontSize: 82, fontWeight: 300, letterSpacing: '0.06em', lineHeight: 1.16}}>
+        太阳系之旅
+      </div>
+      <div style={{width: 58, height: 1, marginTop: 30, background: 'rgba(216,194,154,0.72)'}}/>
+      <div style={{fontSize: 27, lineHeight: 1.7, marginTop: 24, color: '#d8d1c5', letterSpacing: '0.05em'}}>
+        从太阳出发，向深空而去
+      </div>
+    </div>}
+    {panel > 0 && <div style={{position: 'absolute', left: 88, top: outer ? 220 : 356, width: 560,
+      opacity: panel, textShadow}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 17}}>
+        <span style={{width: 22, height: 1, background: 'rgba(211,187,147,0.75)'}}/>
+        <span style={{fontSize: 18, letterSpacing: '0.26em', color: '#c6b596', fontWeight: 400}}>
+          {body.english}
+        </span>
+      </div>
+      <div style={{fontSize: outer ? 66 : 80, fontWeight: 300, lineHeight: 1.22, letterSpacing: '0.035em'}}>
+        {body.name}
+      </div>
+      <div style={{fontSize: outer ? 31 : 33, lineHeight: 1.65, marginTop: 23, color: '#e2dbcf',
+        fontWeight: 350, letterSpacing: '0.015em', maxWidth: 520}}>
         {body.feature}
       </div>
-      {active === 'oort' && <div style={{fontSize: 20, marginTop: 16, color: '#a7b5c2'}}>推测性结构 · 艺术示意</div>}
-    </div>
-    <div style={{position: 'absolute', left: 88, bottom: 108, fontSize: 40,
-      color: '#b4bdc6', opacity: credits}}>
-      大小与距离分别压缩 · 非实时位置
-      <span style={{fontSize: 20, marginLeft: 20, color: '#8795a2'}}>三维艺术示意</span>
-    </div>
-    <div style={{position: 'absolute', left: 88, bottom: 48, fontSize: 32,
-      color: '#b8c2cc', opacity: credits}}>NASA / JPL / USGS · Solar System Scope（CC BY 4.0）</div>
-    {tail && frame >= tail.startFrame && <div style={{position: 'absolute', left: 88, top: 185,
-      fontSize: 56, color: '#ddd9d0', opacity: clamp((frame - tail.startFrame) / 48)}}>
-      回望太阳，只剩一个亮点
+      {active === 'oort' && <div style={{fontSize: 19, marginTop: 15, color: '#a9b7c5', letterSpacing: '0.08em'}}>
+        推测性结构 · 艺术示意
+      </div>}
+    </div>}
+    {tail && tailLine > 0 && <div style={{position: 'absolute', left: 88, top: 356, width: 760,
+      opacity: tailLine, textShadow}}>
+      <div style={{fontSize: 16, letterSpacing: '0.30em', color: '#c6b596', marginBottom: 24}}>
+        LOOKING BACK
+      </div>
+      <div style={{fontSize: 58, fontWeight: 300, lineHeight: 1.46, letterSpacing: '0.035em', color: '#ece7dd'}}>
+        回望太阳，<br/>只剩一个亮点
+      </div>
+    </div>}
+    {openingCredits > 0 && <div style={{position: 'absolute', left: 88, bottom: 58,
+      opacity: openingCredits * 0.78, textShadow}}>
+      <div style={{fontSize: 20, color: '#abb6c4', letterSpacing: '0.06em'}}>
+        大小与距离分别压缩 · 非实时位置 · 三维艺术示意
+      </div>
+      <div style={{fontSize: 16, color: '#8694a4', marginTop: 10, letterSpacing: '0.035em'}}>
+        NASA / JPL / USGS · Solar System Scope (CC BY 4.0)
+      </div>
+    </div>}
+    {tailCredits > 0 && <div style={{position: 'absolute', left: 88, bottom: 56,
+      opacity: tailCredits * 0.74, textShadow}}>
+      <div style={{fontSize: 19, color: '#aab5c3', letterSpacing: '0.05em'}}>
+        三维艺术示意 · 大小与距离分别压缩 · 非实时位置
+      </div>
+      <div style={{fontSize: 15, color: '#7f8d9d', marginTop: 11, letterSpacing: '0.035em'}}>
+        NASA / JPL / USGS · Solar System Scope (CC BY 4.0)
+      </div>
     </div>}
   </div>;
 }

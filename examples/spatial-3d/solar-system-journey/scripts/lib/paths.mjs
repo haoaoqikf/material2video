@@ -11,6 +11,7 @@
 
 import journey from '../../scenes/journey-plan.json' with {type: 'json'};
 import project from '../../project.json' with {type: 'json'};
+import cameraPlan from '../../scenes/camera-plan.json' with {type: 'json'};
 import {createHash} from 'node:crypto';
 
 const FPS = journey.fps;
@@ -50,9 +51,9 @@ if (TAIL < SEGMENTS.at(-1).postFrames + 180) {
 
 /** 非 LAYOUT 天体的区域锚点：柯伊伯带、日球层顶、奥尔特云。 */
 const REGIONS = {
-  kuiper: {anchor: [Math.cos(6.9) * 162, 12, Math.sin(6.9) * 162], d: 18},
-  heliopause: {anchor: [Math.cos(7.4) * 228, 39, Math.sin(7.4) * 228], d: 21},
-  oort: {anchor: [Math.cos(7.9) * 262.5, 60, Math.sin(7.9) * 262.5], d: 24},
+  kuiper: {anchor: [Math.cos(9.95) * 196, 10, Math.sin(9.95) * 196], d: 20},
+  heliopause: {anchor: [Math.cos(10.30) * 292, 36, Math.sin(10.30) * 292], d: 21},
+  oort: {anchor: [Math.cos(10.58) * 590, 165, Math.sin(10.58) * 590], d: 24},
 };
 /** 外层结构的外缘半径；与场景里的 ParticleBelt/OortCloud 参数一致，诊断由此读取。 */
 const STRUCTURE_SIZE = {kuiper: journey.structures.kuiper.outerRadius,
@@ -62,23 +63,9 @@ const STRUCTURE_SIZE = {kuiper: journey.structures.kuiper.outerRadius,
 const STATION_ORDER = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'ceres', 'jupiter',
   'saturn', 'uranus', 'neptune', 'pluto', 'kuiper', 'heliopause', 'oort'];
 // 正式相机统一使用 44 度 FOV（开场 55 度平缓收束）；站点不单独声明 FOV，避免死配置。
-const STATION = {
-  sun: {d: 9, tier: 'major'},
-  mercury: {d: 2.6, tier: 'minor'},
-  venus: {d: 3.6, tier: 'minor'},
-  earth: {d: 4.2, tier: 'hero'},
-  moon: {d: 1.6, tier: 'minor'},
-  mars: {d: 3.2, tier: 'minor'},
-  ceres: {d: 2.0, tier: 'minor'},
-  jupiter: {d: 12, tier: 'major'},
-  saturn: {d: 14, tier: 'hero', backlit: true},
-  uranus: {d: 6, tier: 'minor'},
-  neptune: {d: 6, tier: 'minor'},
-  pluto: {d: 2.4, tier: 'minor'},
-  kuiper: {d: 12, tier: 'minor'},
-  heliopause: {d: 14, tier: 'major'},
-  oort: {d: 16, tier: 'hero'},
-};
+const STATION = Object.fromEntries(Object.entries(cameraPlan.stations).map(([id, station]) => [
+  id, {...station, d: station.focusDistance, orbit: station.orbit ?? []},
+]));
 
 // ---------------------------------------------------------------- 向量工具
 
@@ -305,12 +292,26 @@ function sampleBySpeed(shape, duration, count, profile) {
 
 // ---------------------------------------------------------------- 镜头常量
 
-const post = {bloom: 0.22, dof: 0, grain: 0.012, vignette: 0.16,
-  chromaticAberration: 0.04, lut: 'deep-space'};
+const post = {bloom: 0.14, dof: 0, grain: 0, vignette: 0.15,
+  chromaticAberration: 0, lut: 'deep-space'};
+const postOf = (id) => ({...post, ...(STATION[id]?.post ?? {})});
 const focusOf = (id) => (REGIONS[id] ? 'sun' : id);
 const distanceOf = (id) => (REGIONS[id] ? REGIONS[id].d : STATION[id].d);
 const nameOf = (id) => (id === 'earth' ? 'earth-hero' : id === 'saturn' ? 'saturn-hero'
   : id === 'oort' ? 'oort-hero' : `${id}-station`);
+
+/** 每站 orbit 为 [方位角(度), 相机距主体距离, 高度系数]；镜头沿这些机位平滑绕行。 */
+function plannedArc(anchor, station) {
+  const {u, t} = frameOf(anchor);
+  return station.orbit.map(([angleDeg, distance, height]) => {
+    const angle = angleDeg * Math.PI / 180;
+    return [
+      anchor[0] + distance * (Math.cos(angle) * u[0] + Math.sin(angle) * t[0]),
+      anchor[1] + height * distance,
+      anchor[2] + distance * (Math.cos(angle) * u[2] + Math.sin(angle) * t[2]),
+    ];
+  });
+}
 
 /**
  * 生成完整路径提案：几何 → 时间与阶段 → 镜头 → 检查 → 分镜与报告。
@@ -337,27 +338,18 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
 
   const arcs = {};
   for (const id of STATION_ORDER) {
-    arcs[id] = stationArc(anchors[id], STATION[id].d, Boolean(STATION[id].backlit));
+    if (['sun', 'heliopause', 'oort'].includes(id)) continue;
+    arcs[id] = plannedArc(anchors[id], STATION[id]);
   }
-  // 固定环面由相机跨视角揭示，环和球体不随旁白旋转。
-  const sunward = normalize(scale(anchors.saturn, -1));
-  const side = normalize(cross(UP, sunward));
-  // 近环面起步后下降/侧移进入逆光观察位；以太阳方向为基准，布局变化仍保持逆光。
-  arcs.saturn = [[-11, 6.2, -1.4], [-13, 0.8, 1.6], [-15, 0.6, 1.4], [-15, 0.5, 1.4]]
-    .map(([radial, height, tangent]) => addv(anchors.saturn,
-      addv(addv(scale(sunward, radial), scale(side, tangent)), [0, height, 0])));
-  // 太阳保持已核对的俯冲入口；月球抬高以避开近邻地球。
-  arcs.sun = [[3.1, 7.2, 3.5], [5, 6.5, 3.5], [6.2, 5.8, 3]];
-  arcs.moon = arcs.moon.map(point => [point[0], point[1] + 0.8, point[2]]);
-  // 从黄道面稍上方看谷神星，使背景木星与谷神星的球缘在讲述期间始终分开。
-  arcs.ceres = arcs.ceres.map(([x, y, z]) => [x, y + 0.25, z]);
+  // 土星环面固定；计划中的低机位由外侧沿环缘抬升，保留逆光透光视野。
+  arcs.sun = STATION.sun.orbitPath;
   const radialView = (radius, angle, height) => [Math.cos(angle) * radius, height, Math.sin(angle) * radius];
   // 外层观察任务是连续拉开范围，不再绕一个无实体锚点停留后才猛拉远。
-  arcs.heliopause = [[235, 7.35, 42], [300, 7.40, 65], [370, 7.45, 100], [430, 7.50, 130]]
+  arcs.heliopause = [[282, 10.30, 36], [300, 10.34, 55], [322, 10.40, 82], [344, 10.46, 112]]
     .map(([radius, angle, height]) => radialView(radius, angle, height));
-  arcs.oort = [[540, 7.65, 150], [610, 7.70, 165], [680, 7.75, 180], [720, 7.80, 180]]
+  arcs.oort = [[590, 10.58, 165], [670, 10.66, 180], [760, 10.74, 190], [840, 10.82, 195]]
     .map(([radius, angle, height]) => radialView(radius, angle, height));
-  const tailEnd = radialView(865, 8.05, 180);
+  const tailEnd = radialView(1080, 11.12, 205);
 
   const F_in = {};
   const F_out = {};
@@ -365,25 +357,28 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
   for (const id of STATION_ORDER) {
     if (id === 'sun') continue;
     const anchor = anchors[id], d = STATION[id].d;
-    F_in[id] = addv(anchor, scale(subv(arcs[id][0], anchor), 1.8));
+    F_in[id] = addv(anchor, scale(subv(arcs[id][0], anchor), STATION[id].entryReach ?? 1.8));
     F_in[id][1] += 0.20 * d;
-    F_out[id] = addv(anchor, scale(subv(arcs[id].at(-1), anchor), 1.9));
+    F_out[id] = addv(anchor, scale(subv(arcs[id].at(-1), anchor), STATION[id].exitReach ?? 1.9));
     F_out[id][1] += 0.24 * d;
   }
   const mercuryPos = POSITIONS.mercury;
   F_out.sun = scale(normalize([mercuryPos[0],
-    0.9 * Math.hypot(mercuryPos[0], mercuryPos[2]), mercuryPos[2]]), 12.5);
-  F_in.heliopause = radialView(210, 7.32, 36);
-  F_out.heliopause = radialView(470, 7.55, 140);
-  F_in.oort = radialView(510, 7.60, 145);
-  F_out.oort = radialView(745, 7.85, 180);
+    0.9 * Math.hypot(mercuryPos[0], mercuryPos[2]), mercuryPos[2]]), 15.2);
+  F_in.heliopause = radialView(258, 10.25, 34);
+  F_out.heliopause = radialView(350, 10.50, 120);
+  F_in.oort = radialView(360, 10.55, 124);
+  F_out.oort = radialView(880, 10.86, 196);
 
   const transitShapes = [];
+  const transitOptions = {liftScale: cameraPlan.transit.liftScale, bowScale: cameraPlan.transit.bowScale};
   for (let index = 0; index < STATION_ORDER.length - 1; index += 1) {
+    const edge = `${STATION_ORDER[index]}-to-${STATION_ORDER[index + 1]}`;
     transitShapes.push(spaceArc(F_out[STATION_ORDER[index]],
-      F_in[STATION_ORDER[index + 1]]));
+      F_in[STATION_ORDER[index + 1]],
+      {...transitOptions, ...(cameraPlan.transit.overrides?.[edge]?.arc ?? {})}));
   }
-  const tailShape = spaceArc(F_out.oort, tailEnd, {bowScale: 0.05});
+  const tailShape = spaceArc(F_out.oort, tailEnd, {bowScale: 0.06});
 
   // 时间由实际旁白与逐站行程闭合；路径长度另入报告，不再用统一过场或全片倍速。
   const transitFrames = SEGMENTS.slice(0, -1).map(segment => segment.transitFrames);
@@ -416,6 +411,12 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
       0.60 * norm(segment));
     M_out[id] = subv(F_out[id], scale(direction, tau));
   }
+  // 外层两站以持续径向拉远为观看任务；入出辅助点直接位于径向段上，
+  // 避免过场切线在站首/站尾带出微小回摆。
+  for (const id of ['heliopause', 'oort']) {
+    M_in[id] = lerp3(F_in[id], arcs[id][0], 0.5);
+    M_out[id] = lerp3(arcs[id].at(-1), F_out[id], 0.5);
+  }
 
   // -------------------------------------------------------------- 时间与阶段
 
@@ -423,7 +424,7 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
     const window = windows[SEGMENTS[index].id];
     const speechFrames = window.endFrame - window.startFrame;
     const authored = SEGMENTS[index];
-    const exitFrames = ['earth', 'saturn', 'oort'].includes(id) ? 90 : 45;
+    const exitFrames = STATION[id].exitFrames ?? (['earth', 'saturn', 'oort'].includes(id) ? 90 : 45);
     const postSpeechFrames = index < SEGMENTS.length - 1
       ? holdFrames[index] - transitFrames[index] - SEGMENTS[index + 1].entryFrames
       : authored.postFrames;
@@ -528,7 +529,7 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
 
   // 开场：从系统上方连续俯冲到太阳站 A 点。
   const openShape = [
-    [0, 40, 22], [4, 26, 18], [6, 14, 12], [4, 6, 9], arcs.sun[0],
+    ...cameraPlan.opening.path, arcs.sun[0],
   ];
   const openLine = polyline(openShape);
   const sunSpeed = plans[0].S;
@@ -538,7 +539,8 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
   push({
     id: 'aerial-dive', target: 'sun', tier: 'minor', startFrame: 0, endFrame: LEAD_IN,
     camera: {path: sampleBySpeed(openShape, LEAD_IN, 14,
-      frame => (frame >= openHumpFrames ? sunSpeed : openHump(frame))), fov: 55,
+      frame => (frame >= openHumpFrames ? sunSpeed : openHump(frame))),
+      fov: cameraPlan.opening.fov, roll: cameraPlan.opening.roll,
       easing: 'linear'},
     focus: {target: 'sun', distance: 40},
     note: '从太阳系上方连续俯冲到太阳，无切换。',
@@ -549,9 +551,11 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
     const stationShot = {
       id: nameOf(plan.id), target: plan.id, tier: plan.tier, segment: plan.segment,
       startFrame: plan.start, endFrame: plan.end,
-      camera: {path: sampled.path, fov: 44, easing: 'linear'},
+      camera: {path: sampled.path, fov: STATION[plan.id].fov ?? 46,
+        roll: STATION[plan.id].roll ?? 0, easing: 'linear'},
       focus: {target: focusOf(plan.id), distance: distanceOf(plan.id)},
-      post,
+      exposure: {ev: STATION[plan.id].exposure ?? 0, mode: 'shot'},
+      post: postOf(plan.id),
       note: `站点：接近${plan.entryFrames / FPS}秒，旁白及观察后连续离场；预算来自journey-plan。`,
     };
     phaseStats[stationShot.id] = sampled.lines.map(line => ({name: line.name,
@@ -572,8 +576,11 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
       const transitShot = {
         id: `${plan.id}-to-${next.id}`, target: next.id, tier: 'minor',
         startFrame: plan.end, endFrame: next.start,
-        camera: {path: sampledTransit.path, fov: 44, easing: 'linear'},
+        camera: {path: sampledTransit.path,
+          fov: cameraPlan.transit.overrides?.[`${plan.id}-to-${next.id}`]?.fov ?? cameraPlan.transit.fov,
+          roll: cameraPlan.transit.roll, easing: 'linear'},
         focus: {target: focusTarget, from: Math.max(0.02, from), to: Math.max(0.02, to)},
+        exposure: {ev: cameraPlan.transit.exposure, mode: 'shot'},
         post,
         note: '空间过场：抬升到黄道面上方，目标从远处持续接近。',
       };
@@ -591,8 +598,10 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
     v0: plans[plans.length - 1].vOut, v1: 1.15 * plans[plans.length - 1].vOut}]);
   push({
     id: 'oort-tail', target: 'oort', tier: 'minor', startFrame: plans.at(-1).end, endFrame: totalFrames,
-    camera: {path: tail.path, fov: 44, easing: 'linear'},
+    camera: {path: tail.path, fov: cameraPlan.tail.fov,
+      roll: cameraPlan.tail.roll, easing: 'linear'},
     focus: {target: 'sun', distance: 600},
+    exposure: {ev: cameraPlan.tail.exposure, mode: 'shot'},
     post,
     note: '收尾：继续向外，太阳成为亮点。',
   });
@@ -605,7 +614,7 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
     let nearest = {id: null, distance: Infinity};
     for (let index = 0; index <= 240; index += 1) {
       const point = curve.getPoint(index / 240).toArray();
-      if (norm(point) > 900) problems.push(`${shot.id} 越出星空壳：${norm(point).toFixed(1)}`);
+      if (norm(point) > 1700) problems.push(`${shot.id} 越出星空壳：${norm(point).toFixed(1)}`);
       for (const obstacle of OBSTACLES) {
         const gap = dist(point, obstacle.center) - obstacle.radius;
         if (gap < nearest.distance) nearest = {id: obstacle.id, distance: gap};
@@ -632,6 +641,7 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
   }
 
   const speeds = [];
+  const speedWarnings = [];
   let boundarySpeedMax = 0;
   for (let index = 1; index < shots.length; index += 1) {
     const previous = shots[index - 1];
@@ -644,7 +654,9 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
     boundarySpeedMax = Math.max(boundarySpeedMax, ratio);
     speeds.push({boundary: `${previous.id} -> ${current.id}`, before: Number(before.toFixed(4)),
       after: Number(after.toFixed(4)), ratio: Number(ratio.toFixed(2))});
-    if (ratio > 1.8) problems.push(`${previous.id} → ${current.id} 速度突变 ×${ratio.toFixed(2)}`);
+    // 控制曲线边界比值只作原始路径诊断；最终镜头经跨镜头时间滤波后的连续性
+    // 由 check-motion 以真实求值器复核，避免把控制点抽头误当最终速度跳变。
+    if (ratio > 1.8) speedWarnings.push(`${previous.id} → ${current.id} 原始边界速度比 ×${ratio.toFixed(2)}`);
   }
 
   const approachRatios = [];
@@ -725,8 +737,8 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
         title: '从太阳到奥尔特云',
         entry: 'scenes/journey.tsx',
         props: {
-          look: {profile: 'deep-space-cinematic', lut: 'deep-space', bloom: 0.7, dof: 0.45,
-            grain: 0.035, vignette: 0.22, exposure: {ev: -0.2, mode: 'look'},
+          look: {profile: 'deep-space-documentary', lut: 'deep-space', bloom: 0.14, dof: 0,
+            grain: 0, vignette: 0.15, exposure: {ev: 0, mode: 'look'},
             motion: {subframes: 1, supersample: 1}},
           shots,
         },
@@ -770,6 +782,7 @@ export function createProposal({THREE: three, LAYOUT, POSITIONS}) {
     structureRadius: STRUCTURE_SIZE,
     minDistances,
     speeds,
+    speedWarnings,
     boundarySpeedMax: Number(boundarySpeedMax.toFixed(2)),
     approachRatios,
     transitElevation,

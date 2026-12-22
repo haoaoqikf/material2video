@@ -1,6 +1,6 @@
 import {memo, useEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
-import {Corona, OortCloud, ParticleBelt} from '../src/code-scene/cinematic/space';
+import {Corona, ParticleBelt} from '../src/code-scene/cinematic/space';
 import {useFrame, useThree} from '@react-three/fiber';
 import type {Look, Shot} from '../src/code-scene/cinematic/camera';
 import SpaceStage from './components/space-stage';
@@ -10,6 +10,7 @@ import {LAYOUT, positionOf} from './layout';
 import {Planet, type Textures} from './world';
 import {createFlight} from './flight';
 import journey from './journey-plan.json';
+import {DistantField, HeliopauseVeil} from './components/outer-structures';
 
 
 /** 相机焦点表：天体位置固定，因此直接给 Vector3，不需要 Object3D 引用。 */
@@ -42,8 +43,8 @@ const FEATURE_BODIES = new Set(['jupiter', 'pluto']);
 
 type Window = {startFrame: number; endFrame: number};
 
-function FlightCamera({shots, windows, frame, look, ceresFocus}: {
-  shots: Shot[]; windows: Record<string, Window>; frame: number; look: Look; ceresFocus: number}) {
+function FlightCamera({shots, windows, frame, look}: {
+  shots: Shot[]; windows: Record<string, Window>; frame: number; look: Look}) {
   const sample = useMemo(() => createFlight(shots, windows, focusTargets()), [shots, windows]);
   const clock = useRef(frame);
   clock.current = frame;
@@ -54,11 +55,8 @@ function FlightCamera({shots, windows, frame, look, ceresFocus}: {
     // 后续材质钩子会把日光转入视空间，必须用本帧矩阵，不能依赖上一帧渲染的副作用。
     camera.updateMatrixWorld(true);
     const perspective = camera as THREE.PerspectiveCamera;
-    // 谷神星在名称右侧，背景土星从右缘离画，给右上角章节标签留出星空。
-    const filmOffset = -9 * ceresFocus;
-    if (perspective.fov !== pose.fov || perspective.filmOffset !== filmOffset) {
+    if (perspective.fov !== pose.fov) {
       perspective.fov = pose.fov;
-      perspective.filmOffset = filmOffset;
       perspective.updateProjectionMatrix();
     }
     // CameraRig 被替换后仍需应用 look 的曝光；镜头级曝光仅在显式声明时覆盖。
@@ -99,6 +97,7 @@ function World({textures, active, seconds, outerView, edgeApproach, ceresFocus}:
 }) {
   const clock = {current: {seconds}};
   const structures = journey.structures;
+  const showGuides = ['kuiper', 'heliopause', 'oort'].includes(active);
   return <>
     <group>
       <Planet id="sun" radius={LAYOUT.sun.radius} textures={textures} clock={clock}/>
@@ -106,25 +105,28 @@ function World({textures, active, seconds, outerView, edgeApproach, ceresFocus}:
       <DistantSunGlow strength={outerView}/>
     </group>
     {Object.entries(LAYOUT).filter(([id]) => id !== 'sun').map(([id, item]) => <group key={id}>
-      {item.orbit > 0 && !item.parent &&
-        <OrbitRing radius={item.orbit} active={id === active || BODIES[active]?.parent === id}/>}
-      {item.parent && <group position={positionOf(item.parent)}>
-        <OrbitRing radius={item.orbit} active={active === id}/></group>}
+      {showGuides && item.orbit > 0 && !item.parent &&
+        <OrbitRing radius={item.orbit} faint opacity={0.018} activeOpacity={0.025}/>}
       <group position={positionOf(id)}>
         <Planet id={id} radius={item.radius} textures={textures} clock={clock} ceresFocus={ceresFocus}
           faceFeature={FEATURE_BODIES.has(id)}
           detail={id === active || BODIES[active]?.parent === id}/>
       </group>
     </group>)}
-    <ParticleBelt count={1000} {...structures.mainBelt} seed="main-belt"
-      color="#c5bba1" size={0.065} spin={0.002} opacity={0.65}/>
-    <ParticleBelt count={1800} {...structures.kuiper} seed="kuiper"
-      color={outerView === 0 ? '#9fb6cf' : new THREE.Color('#9fb6cf').lerp(new THREE.Color('#f1d5ab'), outerView).getStyle()}
-      size={THREE.MathUtils.lerp(0.11, 5.1, outerView) + 2.2 * edgeApproach} spin={0.001}
-      opacity={THREE.MathUtils.lerp(0.6, 0.92, outerView)}/>
-    <OortCloud count={7200} {...structures.oort} seed="oort" color={BODIES.oort.color} size={6.6}
-      bubble={structures.heliopause.radius} bubbleColor={BODIES.heliopause.color}
-      bubbleOpacity={structures.heliopause.opacity}/>
+    <ParticleBelt count={1100} {...structures.mainBelt} seed="main-belt-v2"
+      color="#c5bba1" size={0.052} spin={0.0015} opacity={0.48}/>
+    <DistantField shape="disk" count={2400} {...structures.kuiper} seed="kuiper-v2"
+      colorA="#9fb6cf" colorB="#d9e1ec"
+      size={THREE.MathUtils.lerp(0.105, 2.9, outerView) + 0.30 * edgeApproach}
+      opacity={THREE.MathUtils.lerp(0.58, 0.90, outerView)} warm={outerView * 0.72} spin={0.0007}/>
+    <DistantField shape="shell" count={6200}
+      innerRadius={structures.oort.radius - structures.oort.thickness / 2}
+      outerRadius={structures.oort.radius + structures.oort.thickness / 2}
+      thickness={structures.oort.thickness} seed="oort-v2" size={1.62} maxPointSize={5.5}
+      colorA="#9eabc1" colorB="#d8d5cb" opacity={0.68}
+      warm={0.14 + 0.12 * outerView} spin={0.00035}/>
+    <HeliopauseVeil radius={structures.heliopause.radius} opacity={0.10}
+      live={edgeApproach}/>
   </>;
 }
 
@@ -149,7 +151,7 @@ export const SolarSystem = memo(function SolarSystem({textures, shots, look, act
     * (1 - THREE.MathUtils.smoothstep(frame, endFrame + 6, endFrame + 38));
   return <SpaceStage look={look} shots={shots} fov={40} background="#02050a"
     starCount={650} starSeed="solar-system">
-    <FlightCamera shots={shots} windows={windows} frame={frame} look={look} ceresFocus={ceresFocus}/>
+    <FlightCamera shots={shots} windows={windows} frame={frame} look={look}/>
     <World textures={textures} active={active} seconds={seconds} outerView={outerView}
       edgeApproach={edgeApproach} ceresFocus={ceresFocus}/>
     <FirstPaint textures={textures} onReady={onReady}/>

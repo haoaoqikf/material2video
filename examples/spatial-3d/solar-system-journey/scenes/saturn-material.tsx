@@ -48,9 +48,9 @@ void main() {
   float phase = clamp(0.026 * (1.0 - 0.88 * 0.88)
     / pow(max(0.012, 1.0 + 0.88 * 0.88 - 2.0 * 0.88 * cosine), 1.5), 0.08, 1.5);
   float lod = 1.0 - smoothstep(18.0, 35.0, length(cameraPosition - dustCenter) / radius);
-  float alpha = clamp((fine * 0.12 + middle * 0.10 + wide * 0.055)
+  float alpha = clamp((fine * 0.085 + middle * 0.07 + wide * 0.042)
     * (0.55 + phase * 0.45) * lod, 0.0, 0.25);
-  vec3 tint = mix(vec3(0.20, 0.29, 0.48), vec3(0.65, 0.56, 0.39), fine);
+  vec3 tint = mix(vec3(0.31, 0.285, 0.25), vec3(0.65, 0.56, 0.39), fine);
   gl_FragColor = vec4(tint, alpha);
 }`;
 

@@ -5,6 +5,7 @@ import {useMediaAsset} from '../src/code-scene/media';
 import {BODIES} from './bodies';
 import {positionOf} from './layout';
 import {createSaturnGeometry, SATURN_POLAR_RATIO, SaturnDust} from './saturn-material';
+import {extendPlanetaryShader} from './planetary-material';
 
 export type EarthUniforms = {
   uSunView: {value: THREE.Vector3};
@@ -35,7 +36,7 @@ export function earthSurface(shader: Parameters<THREE.MeshStandardMaterial['onBe
       `)
     .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       // 保留海陆粗糙度差异，同时抑制压缩贴图中的近零值产生的镜面白点。
-      roughnessFactor = max(0.62, roughnessFactor);`)
+      roughnessFactor = max(0.46, roughnessFactor);`)
     .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       {
         // GLSL 未定义 edge0 >= edge1 的 smoothstep；反转结果保证跨 GPU 一致。
@@ -51,7 +52,7 @@ export function earthSurface(shader: Parameters<THREE.MeshStandardMaterial['onBe
     .replace('#include <opaque_fragment>', `
       // 只调整地球日面的展示曝光，夜景与同一世界里的其他天体不随之提亮。
       float daylight = smoothstep(0.0, 0.42, dot(normalize(vNormal), normalize(uSunView)));
-      outgoingLight *= mix(1.0, 1.65, daylight);
+      outgoingLight *= mix(1.0, 1.32, daylight);
       #include <opaque_fragment>`);
 }
 
@@ -147,9 +148,9 @@ function Atmosphere({color, radius, detail, sunView, thin = false}: {color: stri
   const uniforms = useMemo(() => ({tint: {value: new THREE.Color(color)},
     uSunView: sunView ?? {value: new THREE.Vector3(0, 0, 1)},
     softRim: {value: sunView ? 1 : 0}, featherRim: {value: sunView && !thin ? 1 : 0},
-    rimPower: {value: thin ? 14 : 4.6},
-    rimStrength: {value: thin ? 1.8 : 0.32}}), [color, sunView, thin]);
-  return <mesh scale={thin ? [1.0062, 1.0062 * SATURN_POLAR_RATIO, 1.0062] : sunView ? 1.018 : 1.012}>
+    rimPower: {value: thin ? 14 : 5.4},
+    rimStrength: {value: thin ? 1.5 : 0.24}}), [color, sunView, thin]);
+  return <mesh scale={thin ? [1.0062, 1.0062 * SATURN_POLAR_RATIO, 1.0062] : sunView ? 1.014 : 1.012}>
     <sphereGeometry args={[radius, detail ? 96 : 24, detail ? 64 : 16]}/>
     <shaderMaterial vertexShader={ATMOSPHERE_VERTEX} fragmentShader={ATMOSPHERE_FRAGMENT}
       uniforms={uniforms} transparent depthWrite={false} blending={THREE.AdditiveBlending}/>
@@ -273,6 +274,7 @@ export function Planet({id, textures, clock, radius = 2.35, detail = true, faceF
   useEffect(() => () => saturnGeometry?.dispose(), [saturnGeometry]);
   const saturnCenter = useMemo(() => positionOf('saturn'), []);
   const contextGain = useMemo(() => ({value: 1}), []);
+  const shaderTime = useMemo(() => ({value: 0}), []);
   const jovian = id === 'jupiter' || body.parent === 'jupiter';
   const ceres = id === 'ceres';
   const earthUniforms = useMemo<EarthUniforms>(() => ({
@@ -284,6 +286,7 @@ export function Planet({id, textures, clock, radius = 2.35, detail = true, faceF
     uCloudShadow: {value: 0.12},
   }), [textures.clouds, textures['earth-emissive']]);
   useFrame(() => {
+    shaderTime.value = clock.current.seconds;
     // 土星附近仅压低远处木星系的光量，保留同一世界的实际形体；平滑变化避免跳暗。
     const distance = camera.position.distanceTo(saturnCenter);
     const t = Math.max(0, Math.min(1, (distance - 20) / 18));
@@ -321,10 +324,11 @@ export function Planet({id, textures, clock, radius = 2.35, detail = true, faceF
         <meshStandardMaterial map={map}
           // 每个天体的 onBeforeCompile 不同，缓存键必须带 id；共用键会让先编译的
           // 程序覆盖后来天体的着色器改动。
-          customProgramCacheKey={() => id === 'saturn' ? 'solar-sphere-ring-shadow-v5'
-            : id === 'earth' ? 'solar-earth-cinematic-v3' : id === 'sun' ? 'solar-limb-v1'
-              : jovian || ceres ? `solar-depth-v2-${id}` : `solar-planet-v2-${id}`}
+          customProgramCacheKey={() => id === 'saturn' ? 'solar-sphere-ring-shadow-v6'
+            : id === 'earth' ? 'solar-earth-cinematic-v4' : id === 'sun' ? 'solar-limb-v2'
+              : jovian || ceres ? `solar-depth-v3-${id}` : `solar-planet-v3-${id}`}
           onBeforeCompile={shader => {
+            extendPlanetaryShader(id, shader, shaderTime);
             if (jovian) {
               shader.uniforms.m2vContextGain = contextGain;
               shader.fragmentShader = shader.fragmentShader
@@ -363,17 +367,20 @@ export function Planet({id, textures, clock, radius = 2.35, detail = true, faceF
               outgoingLight *= 0.55 + 0.45 * limb;
               #include <opaque_fragment>`);
           }}
-          color={map ? '#ffffff' : body.color} roughness={textures[`${id}-roughness`] ? 1.0 : 0.96}
+          color={map ? '#ffffff' : body.color} roughness={textures[`${id}-roughness`] ? 0.92 : 0.9}
           roughnessMap={textures[`${id}-roughness`]}
-          normalMap={textures[`${id}-normal`]} normalScale={new THREE.Vector2(id === 'earth' ? 0.12 : 0.35, id === 'earth' ? 0.12 : 0.35)}
+          normalMap={textures[`${id}-normal`]}
+          normalScale={new THREE.Vector2(
+            id === 'earth' ? 0.18 : id === 'jupiter' ? 0.58 : body.rocky ? 0.62 : 0.34,
+            id === 'earth' ? 0.18 : id === 'jupiter' ? 0.58 : body.rocky ? 0.62 : 0.34)}
           emissiveMap={id === 'titan' ? map : id === 'earth' ? undefined : textures[`${id}-emissive`]}
           // 没有 emissiveMap 的天体必须保持黑色自发光；否则白 emissive 会把月球、
           // 水星、金星、火星整颗渲染成没有纹理的白盘。
           emissive={id === 'earth' ? '#000000' : id === 'titan' ? '#ffb066'
             : id === 'sun' || textures[`${id}-emissive`] ? '#ffffff' : '#000000'}
-          emissiveIntensity={id === 'sun' ? 0.88 : id === 'titan' ? 0.06 : 1} metalness={0}
+          emissiveIntensity={id === 'sun' ? 1.06 : id === 'titan' ? 0.06 : 1} metalness={0}
           bumpMap={body.rocky && !textures[`${id}-normal`] ? map : undefined}
-          bumpScale={body.rocky && !textures[`${id}-normal`] ? 0.045 : 0} />
+          bumpScale={body.rocky && !textures[`${id}-normal`] ? 0.075 : 0} />
     </mesh>
     {id === 'earth' && <mesh ref={clouds} rotation={[0, 2.8, 0]}>
       <sphereGeometry args={[radius * 1.008, detail ? 80 : 24, detail ? 48 : 16]}/>
@@ -384,9 +391,9 @@ export function Planet({id, textures, clock, radius = 2.35, detail = true, faceF
           // 灰度云图重新拉开密度，保留白云与蓝海分离，避免整层半透明灰雾。
           shader.fragmentShader = shader.fragmentShader.replace('#include <alphamap_fragment>', `
             #ifdef USE_ALPHAMAP
-              diffuseColor.a *= smoothstep(0.10, 0.90, texture2D(alphaMap, vAlphaMapUv).g);
+              diffuseColor.a *= smoothstep(0.14, 0.86, texture2D(alphaMap, vAlphaMapUv).g);
             #endif`).replace('#include <opaque_fragment>', `
-              outgoingLight *= 1.45;
+              outgoingLight *= 1.30;
               #include <opaque_fragment>`);
         }}/>
     </mesh>}
@@ -395,8 +402,9 @@ export function Planet({id, textures, clock, radius = 2.35, detail = true, faceF
     {id === 'saturn' && <Rings radius={radius} texture={textures.rings}/>}
     {id === 'saturn' && <SaturnDust radius={radius}/>}
     {id === 'uranus' && <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <ringGeometry args={[radius * 1.6, radius * 1.62, 128]}/>
-      <meshBasicMaterial color="#b8d9db" transparent opacity={0.18} side={THREE.DoubleSide}/>
+      <ringGeometry args={[radius * 1.60, radius * 1.608, 160]}/>
+      <meshBasicMaterial color="#9fc6cc" transparent opacity={0.075} side={THREE.DoubleSide}
+        depthWrite={false}/>
     </mesh>}
   </group>;
 }
