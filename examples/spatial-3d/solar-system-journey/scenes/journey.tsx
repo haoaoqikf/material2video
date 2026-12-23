@@ -34,8 +34,12 @@ export default function Journey(config: CodeSceneProps) {
   const tailCredits = tail && frame >= tail.startFrame
     ? smooth((frame - Math.max(tail.startFrame + 50, config.durationInFrames - 260)) / 36) : 0;
   const outer = active === 'heliopause' || active === 'oort';
-  const labelStart = window ? window.startFrame + 12 : Infinity;
-  const labelEnd = shot && window ? Math.min(shot.endFrame - 14, window.endFrame + 56) : -Infinity;
+  // 木星初入画时盘面仍大，待其退到右栏后再淡入整组题注。
+  const labelStart = window ? window.startFrame + 12 + (active === 'jupiter' ? 30 : 0) : Infinity;
+  // 水星、木星退出时主体会横移到左栏；让题注先完整淡出，避免文字压在亮盘面上。
+  const labelLeadOut: Record<string, number> = {mercury: -76, venus: -64, jupiter: -37};
+  const labelEnd = shot && window ? Math.min(shot.endFrame - 14,
+    window.endFrame + (labelLeadOut[active] ?? 56)) : -Infinity;
   const panel = labelOpacity(shot, frame, labelStart, labelEnd);
   const tailLine = tail && frame >= tail.startFrame
     ? smooth((frame - tail.startFrame - 20) / 46) : 0;
@@ -75,24 +79,25 @@ export default function Journey(config: CodeSceneProps) {
       opacity: panel, textShadow}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 17}}>
         <span style={{width: 22, height: 1, background: 'rgba(211,187,147,0.75)'}}/>
-        <span style={{fontSize: 18, letterSpacing: '0.26em', color: '#c6b596', fontWeight: 400}}>
+        <span style={{fontSize: 38, letterSpacing: '0.16em', color: '#d4c5a4', fontWeight: 400}}>
           {body.english}
         </span>
       </div>
       <div style={{fontSize: outer ? 66 : 80, fontWeight: 300, lineHeight: 1.22, letterSpacing: '0.035em'}}>
         {body.name}
       </div>
-      <div style={{fontSize: outer ? 31 : 33, lineHeight: 1.65, marginTop: 23, color: '#e2dbcf',
-        fontWeight: 350, letterSpacing: '0.015em', maxWidth: 520}}>
-        {body.feature}
+      <div style={{fontSize: outer ? 36 : 46, lineHeight: outer ? 1.5 : 1.38, marginTop: 23,
+        color: '#f0eae1', fontWeight: 400, letterSpacing: '0.01em', maxWidth: outer ? 660 : 520}}>
+        {outer ? body.feature : body.feature.split('，').map((line, index, lines) =>
+          <span key={line} style={{display: 'block'}}>{line}{index < lines.length - 1 ? '，' : ''}</span>)}
       </div>
-      {active === 'oort' && <div style={{fontSize: 19, marginTop: 15, color: '#a9b7c5', letterSpacing: '0.08em'}}>
+      {active === 'oort' && <div style={{fontSize: 38, marginTop: 15, color: '#d0d8e3', letterSpacing: '0.045em', fontWeight: 400}}>
         推测性结构 · 艺术示意
       </div>}
     </div>}
     {tail && tailLine > 0 && <div style={{position: 'absolute', left: 88, top: 356, width: 760,
       opacity: tailLine, textShadow}}>
-      <div style={{fontSize: 16, letterSpacing: '0.30em', color: '#c6b596', marginBottom: 24}}>
+      <div style={{fontSize: 28, letterSpacing: '0.24em', color: '#d4c5a4', marginBottom: 24}}>
         LOOKING BACK
       </div>
       <div style={{fontSize: 58, fontWeight: 300, lineHeight: 1.46, letterSpacing: '0.035em', color: '#ece7dd'}}>
@@ -100,20 +105,20 @@ export default function Journey(config: CodeSceneProps) {
       </div>
     </div>}
     {openingCredits > 0 && <div style={{position: 'absolute', left: 88, bottom: 58,
-      opacity: openingCredits * 0.78, textShadow}}>
-      <div style={{fontSize: 20, color: '#abb6c4', letterSpacing: '0.06em'}}>
+      opacity: openingCredits * 0.94, textShadow}}>
+      <div style={{fontSize: 44, color: '#dde3eb', letterSpacing: '0.035em', fontWeight: 400}}>
         大小与距离分别压缩 · 非实时位置 · 三维艺术示意
       </div>
-      <div style={{fontSize: 16, color: '#8694a4', marginTop: 10, letterSpacing: '0.035em'}}>
+      <div style={{fontSize: 36, color: '#c5ceda', marginTop: 8, letterSpacing: '0.015em', fontWeight: 400}}>
         NASA / JPL / USGS · Solar System Scope (CC BY 4.0)
       </div>
     </div>}
     {tailCredits > 0 && <div style={{position: 'absolute', left: 88, bottom: 56,
-      opacity: tailCredits * 0.74, textShadow}}>
-      <div style={{fontSize: 19, color: '#aab5c3', letterSpacing: '0.05em'}}>
+      opacity: tailCredits * 0.94, textShadow}}>
+      <div style={{fontSize: 52, color: '#e0e6ee', letterSpacing: '0.025em', fontWeight: 400}}>
         三维艺术示意 · 大小与距离分别压缩 · 非实时位置
       </div>
-      <div style={{fontSize: 15, color: '#7f8d9d', marginTop: 11, letterSpacing: '0.035em'}}>
+      <div style={{fontSize: 44, color: '#c7d0dc', marginTop: 8, letterSpacing: '0.01em', fontWeight: 400}}>
         NASA / JPL / USGS · Solar System Scope (CC BY 4.0)
       </div>
     </div>}

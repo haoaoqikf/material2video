@@ -17,8 +17,8 @@
         "plateColor": "#0b0d12",
         "backing": {
           "mode": "adaptiveHalo",
-          "color": "#070a0e",
-          "maxOpacity": 0.32,
+          "color": "#dce9f5",
+          "maxOpacity": 0.42,
           "feather": 518
         }
       }
@@ -37,8 +37,8 @@
         "plateColor": "#0b0d12",
         "backing": {
           "mode": "adaptiveHalo",
-          "color": "#070a0e",
-          "maxOpacity": 0.32,
+          "color": "#dce9f5",
+          "maxOpacity": 0.42,
           "feather": 922
         }
       }
